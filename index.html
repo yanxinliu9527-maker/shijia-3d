@@ -56,7 +56,12 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid va
 #info span{font-size:13px;opacity:.75}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:light-dark(#5b6268,#8c959c);font-size:15px}
 aside h2.fold{cursor:pointer;user-select:none;display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-aside h2.fold::after{content:'▾';font-size:12px;opacity:.6}aside h2.fold.shut::after{content:'▸'}
+aside h2.fold::after{content:'收合 ▴';font-size:12px;font-weight:400;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:1px 7px}aside h2.fold.shut::after{content:'展開 ▾'}
+.floors.drop:not(.open) button[aria-pressed=false]{display:none}
+.floors.drop button{grid-template-columns:3.2em 1fr auto 1.2em}
+.floors.drop button::after{content:'';font-size:13px;text-align:right}
+.floors.drop:not(.open) button[aria-pressed=true]::after{content:'▾'}
+.floors.drop.open button[aria-pressed=true]::after{content:'▴'}
 .fhide{display:none!important}
 body.sideShut{grid-template-columns:minmax(0,1fr)}body.sideShut aside{display:none}
 #sideBtn{font-weight:700}
@@ -111,7 +116,7 @@ body.sideShut{grid-template-columns:minmax(0,1fr)}body.sideShut aside{display:no
   <p>第五輪修正（建築師／設計師／欄杆技師／營造四組交叉審查）：飾帶與女兒牆外皮統一對齊上下層外牆（消除 11 cm 凹槽）；陽台板緣 RC 翻邊＋欄杆立柱、頂 FL＋1.20；梯間北面改連續直條窗帶；門窗高度依 A6；欄杆 B／E／F、乙梯連續斜扶手；外露點封板。詳見第五輪審查彙整。</p>
   <p>無柱 L 型轉角梁：懸臂梁（如 2F 211 雨庇 x1.7／x8.41、5F 及 +1675 構架北側懸臂）改為伸到外緣邊梁外翼板切齊，邊梁改以大肚板接入懸臂梁腹板；2F／3F SB3 x8.57 與 Sb1 轉角同理。</p>
   <p>211 陽台外框依 A3-03 北向立面重做：深色仿石塗料連續「口」字框（外框 x1.60～8.78、+336～+661；東框 30、西框 15、頂帶 15、底帶 40），A3-03 西側另畫的寬 45 深色帶經業主確認無此構件，不建模；3F 雨遮板緣在外框頂以上改為白色仿石塗料，同 3F 外牆。點選構件時按 Ctrl（Mac 為 ⌘）可多選，再點一次取消。</p>
-  <p>介面：左側選單各段標題可點擊收合／展開；視角列最左「« 收合／☰ 選單」可收起整個側欄；收合狀態會記住。柱心距離標註在「全部樓層」時顯示於最底層柱底（1F），選單一樓層時顯示該層。</p>
+  <p>介面：左側選單各段標題可點擊收合／展開；視角列最左「« 收合／☰ 選單」可收起整個側欄；收合狀態會記住；樓層清單平時只顯示目前樓層，點一下展開，選完自動收合；剖切、爆炸視圖預設收合。柱心距離標註在「全部樓層」時顯示於最底層柱底（1F），選單一樓層時顯示該層。</p>
   <p>外露鋼材收邊（依 A4-05／A4-06／A5-02／A7-03 比照）：3F 雨遮板緣 6mm 鍍鋅烤漆鋼板＋2mm 鋁板＋滴水溝；+1675 構架梁內側與梁底比照外立板仿石塗料包覆；戶外柱改 RC 包覆＋仿石塗料；RF 北緣邊梁由女兒牆外皮下延封至帳板；4F 408 陽露台 RC 圍牆外皮下延至 3F 陽台天花 +1000，包住 SB2／Sb1 梁端。圖面未明示者均標「比照・待確認」。</p>
   <p>鋼構遮蔽：外牆為 15 cm RC 牆（A2-01、S3-07 詳15）；1F 柱腳 RC 包覆 650／450（S3-06 詳13、S3-07 詳14，頂高待確認）；柱身 6+6mm 矽酸鈣板方箱（半透明，可於「柱包覆」圖層關閉）；樓板為鍍鋅鋼承板 3W HI-FORM T=1.5 mm＋混凝土，總厚 15 cm（S3-08 詳21），鋼梁頂剪力釘 16φ×110L@300（詳23）。橘色＝待確認外露點。防火時效圖面未規定。</p>
   <p>立柱層位依 S1 慣例：N 層平面圖實線柱＝N→N+1 段、虛線＝止於本層；梁上柱自標 SC2A 之樓層起，坐在連續梁上（S3-07 詳16）。柱腳座板頂 ▽GL±0（S3-05 詳01，GL 須經業主確認）。甲梯為鋼梯（S3-09 詳24：PL-16×300 梯側板、PL-6 折板＋5 cm 混凝土），中間平台由平台梁 SB3 承托，1F、2F 平台梁西端以倒吊柱 H-150 吊於上層梁。<b style="color:#d9822b">橘色</b>構件（雨遮 SC3／T1／C 型鋼）僅見於舊稿 S1-04，待確認。</p>
@@ -1386,7 +1391,11 @@ document.getElementById('showAll').addEventListener('click',()=>setLay(k=>!['roo
 const fl=document.getElementById('floors');
 const rows=[{nm:'全部樓層',lv:'',k:F.length-1}].concat(F.slice().reverse().map((f,i)=>({nm:f.nm,id:f.id,lv:f.lv.split(' ')[1],k:F.length-1-i})));
 fl.innerHTML=rows.map((r,i)=>`<button data-k="${r.k}" data-all="${i==0?1:0}" aria-pressed="${i==0}"><b>${r.id||'ALL'}</b><small>${r.nm}</small><em>${r.lv}</em></button>`).join('');
+fl.classList.add('drop');   // 樓層清單：平時只顯示目前樓層，點一下展開選擇，選完自動收合
+fl.title='點選展開樓層清單';document.addEventListener('click',e=>{if(!fl.contains(e.target))fl.classList.remove('open')});
 fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(!fl.classList.contains('open')){fl.classList.add('open');return}
+ fl.classList.remove('open');
  [...fl.children].forEach(x=>x.setAttribute('aria-pressed',x==b));
  st.upto=+b.dataset.k;st.all=b.dataset.all=='1';
  if(st.cut=='y'&&b.dataset.all!='1'){st.pos=(F[st.upto].y+1.4-RNG.y[0])/(RNG.y[1]-RNG.y[0]);cp.value=st.pos}
@@ -1457,7 +1466,7 @@ document.getElementById('views').addEventListener('click',e=>{const b=e.target.c
 
 /* 左側選單收合：每個標題可點擊收合該段；☰ 收合整個側欄（狀態記在 localStorage） */
 {const KS='shijia_fold';let FS={};try{FS=JSON.parse(localStorage.getItem(KS)||'{}')}catch(e){}
- if(!('修正紀錄與說明' in FS))FS['修正紀錄與說明']=1;
+ for(const k of ['修正紀錄與說明','剖切','爆炸視圖'])if(!(k in FS))FS[k]=1;
  document.querySelectorAll('aside h2').forEach(h=>{h.classList.add('fold');const k=h.textContent.trim(),sib=[];
   for(let n=h.nextElementSibling;n&&n.tagName!='H2';n=n.nextElementSibling)sib.push(n);
   const set=on=>{h.classList.toggle('shut',on);sib.forEach(n=>n.classList.toggle('fhide',on));h.setAttribute('aria-expanded',!on)};
