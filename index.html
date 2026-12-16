@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>獅甲段住宅 3D 模型</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ecebe6,#15181b);--side:light-dark(#1d2226,#0e1012);--sink:#eef0f1;--mute:#9aa3aa;--line:#353c42;--acc:#e8462c;--chip:light-dark(#ffffffe8,#22272bea);--chipInk:light-dark(#1d2226,#e9ecee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);font:15px/1.5 "Noto Sans TC",system-ui,sans-serif;display:grid;grid-template-columns:330px minmax(0,1fr);height:100dvh;overflow:hidden}
+aside{background:var(--side);color:var(--sink);overflow:auto;padding:22px 20px 28px}
+main{position:relative;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+h1{font-size:30px;line-height:1.08;font-weight:900;margin:0 0 8px;letter-spacing:.01em}
+.sub{color:var(--mute);margin:0 0 18px;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:20px}
+.facts div{background:var(--side);padding:8px 10px}
+.facts b{display:block;font-size:22px;font-weight:700;line-height:1.1}
+.facts span{font-size:12px;color:var(--mute)}
+h2{font-size:14px;font-weight:700;margin:20px 0 8px;color:#fff}
+.floors{display:flex;flex-direction:column;border:1px solid var(--line)}
+.floors button{display:grid;grid-template-columns:3.2em 1fr auto;align-items:center;gap:8px;background:none;border:0;border-top:1px solid var(--line);color:var(--sink);font:inherit;text-align:left;padding:7px 10px;min-height:40px;cursor:pointer}
+.floors button:first-child{border-top:0}
+.floors button b{font-size:16px}
+.floors button small{color:var(--mute);font-size:13px}
+.floors button em{font-style:normal;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.floors button[aria-pressed=true]{background:var(--acc);color:#fff}
+.floors button[aria-pressed=true] small,.floors button[aria-pressed=true] em{color:#fff}
+.floors button.dim{opacity:.45}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line)}
+.seg button{background:none;border:0;border-left:1px solid var(--line);color:var(--sink);font:inherit;font-size:14px;min-height:40px;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px;margin:6px 0 0}
+input[type=range]:disabled{opacity:.35}
+.rl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.layers{display:flex;flex-wrap:wrap;gap:6px}
+.layers label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);padding:6px 10px;font-size:14px;cursor:pointer;min-height:38px}
+.secleg{margin:4px 0 8px;font-size:13px;line-height:1.5}.secleg div{display:flex;align-items:center;gap:6px}.secleg i{display:inline-block;width:14px;height:14px;border:1px solid #0003;flex:none}.secleg span{opacity:.75;margin-left:auto}
+.layers input{accent-color:var(--acc);width:16px;height:16px;margin:0}
+.note{color:var(--mute);font-size:13px;margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.note p{margin:0 0 6px}
+button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-offset:1px}
+.views{position:absolute;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:6px}
+.views button{background:var(--chip);color:var(--chipInk);border:0;font:inherit;font-size:14px;padding:0 14px;min-height:38px;cursor:pointer;box-shadow:0 1px 3px #0002}
+.views button[aria-pressed=true]{background:var(--acc);color:#fff}
+.views .vsep{width:1px;align-self:stretch;background:#8884;margin:0 2px}
+.views{right:12px}.views button{padding:0 11px;font-size:13px;min-height:34px}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:light-dark(#5b6268,#8c959c);pointer-events:none}
+#info{position:absolute;right:12px;bottom:12px;max-width:300px;background:var(--chip);color:var(--chipInk);padding:12px 14px;box-shadow:0 2px 10px #0003;display:none;border-left:4px solid var(--acc)}
+#info b{display:block;font-size:16px}
+#info span{font-size:13px;opacity:.75}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:light-dark(#5b6268,#8c959c);font-size:15px}
+aside h2.fold{cursor:pointer;user-select:none;display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+aside h2.fold::after{content:'▾';font-size:12px;opacity:.6}aside h2.fold.shut::after{content:'▸'}
+.fhide{display:none!important}
+body.sideShut{grid-template-columns:minmax(0,1fr)}body.sideShut aside{display:none}
+#sideBtn{font-weight:700}
+@media(max-width:820px){body.sideShut{grid-template-rows:100dvh}body.sideShut main{height:100dvh}}
+@media(max-width:820px){
+ body{grid-template-columns:minmax(0,1fr);grid-template-rows:62dvh auto;height:auto;overflow:auto}
+ main{order:-1;height:62dvh}
+ aside{overflow:visible}
+ .hint{display:none}
+}
+</style>
+</head>
+<body>
+<aside>
+ <h1>獅甲段住宅<br>3D 模型</h1>
+ <p class="sub">高雄市前鎮區　地下一層・地上五層<br>鋼構造 SN400B＋RC 地下室</p>
+ <div class="facts">
+  <div><b>21.7<small style="font-size:13px"> m</small></b><span>屋頂高度</span></div>
+  <div><b>10.65</b><span>短向 軸1–4 (m)</span></div>
+  <div><b>14.90</b><span>長向 軸A–C (m)</span></div>
+ </div>
+
+ <h2>樓層（顯示至該層）</h2>
+ <div class="floors" id="floors"></div>
+
+ <h2>剖切</h2>
+ <div class="seg" id="cut">
+  <button data-m="0" aria-pressed="true">無</button>
+  <button data-m="x">長向</button>
+  <button data-m="z">短向</button>
+  <button data-m="y">水平</button>
+ </div>
+ <input type="range" id="cutPos" min="0" max="1" step="0.01" value="0.4" disabled aria-label="剖切位置">
+ <div class="rl"><span id="cutA">—</span><span id="cutV"></span><span id="cutB">—</span></div>
+
+ <h2>爆炸視圖</h2>
+ <input type="range" id="exp" min="0" max="1" step="0.01" value="0" aria-label="樓層分離">
+ <div class="rl"><span>組合</span><span>分離</span></div>
+
+ <h2>圖層</h2>
+ <div class="layers" style="margin-bottom:6px"><label id="onlySteel" style="background:var(--acc);color:#fff;border-color:var(--acc)">只看鋼構</label><label id="showAll">全部顯示</label><label id="secCol">依斷面著色</label></div>
+ <div id="secLeg" class="secleg" hidden></div>
+ <div class="layers" id="layers"></div>
+
+ <h2 id="noteH">修正紀錄與說明</h2>
+ <div class="note">
+  <p>鋼構接頭：作法參考 XYS AdvanceSteel（梁端距柱面／主梁翼板邊依圖說 15 mm、柱翼內滿高大肚板＋凸出段、單側接頭主梁加勁板、柱內加勁板、弱軸背面直立板）；板厚、螺栓數量、孔距、邊距、孔徑依 S3-04～S3-08。含 1F 柱腳座板、梁上柱座板、柱頂蓋板（柱頂與梁頂齊平）、柱續接（樓板面 +1.2 m；3F 切整支長度超過 11 m 的柱，5F 只切通到屋突的柱，每段 ≤12 m；圖說未規定，依施工慣例）。剛接梁翼板延伸至柱面 GAP 6 mm 全滲透焊＋墊板 FB-9×32（腹板與剪力板端距 15 mm）；扇形孔未建模。</p>
+  <p>第三輪修正（建築師／鋼構 BIM／結構技師交叉審查）：屋頂 RC 女兒牆移至外牆面、立牆頂 +1820、壓頂頂 +1835；西簷依建築外緣縮至 −0.38（待 RFI）；陽台欄杆 A 改 FL＋1.10、欄杆 B 頂 14.95、欄杆 E 頂 19.88；陽台板緣／頂緣仿石塗料飾帶遮蔽邊梁；408 改 RC 圍牆 H=120；SC1 柱線外牆外皮移至柱心外 0.35；外角補齊；方箱、天花改不透明；補陽台、停車場、306、5F 挑空天花；+1675 構架外立板；柱腳包覆段剪力釘 184 支。甲乙梯間鋼構依 A7「刷漆」刻意外露。</p>
+  <p>第四輪修正（鋼構／RC／建築／鋼梯四組專家依 PDF、DXF 全面審查）：鋼柱 62 支、鋼梁 180 段與 S1 DXF 逐一比對位置誤差 ≤1 cm；5F 降板結構面 +1375（梁頂 13.60）、5F 挑空北緣 Sb1 補至 x6.1；甲梯中間平台改 PL-9 頂板＋PL-6 肋 @200＋四周側板、擱置於 SB3，梯井改扁鋼欄杆（取代中央扶手牆）；B1 RC 梯 19 級＋斜版；1F 樓版留梯間與電梯井開口、電梯機坑 PIT 140；B1 東外牆與採光井北牆依 S1 校正；RF、梯間屋頂版 T=15、RFL2 平台改鋼承板；5F 502／504／505 依 A2-03 重劃室內與露台，DW10 轉角窗、DW11、W18 移位；門窗 D1、D7、De、W8、W10、W12、W13 等依 A6 修正；214／308 南緣改實牆；+1675 構架立板 13.66～16.80。工具列「只看鋼構」一鍵切換。</p>
+  <p>天花重建（A7）：同一房間多個高度改以直線切分（原為逐塊取最近標註，交界呈鋸齒）；5～30 cm 描圖窄條與小縫併入周邊高度；高低差處補下垂立面；天花改為只朝下的單面，從室內與下方可見，從上方（樓層分離視圖）可看穿到房間。</p>
+  <p>第五輪補充：欄杆 A 高度依 A4-06 詳2 量法（翻邊頂＝完成面＋10，自翻邊頂起 10＋100，頂＝完成面＋120＝FL＋125）；欄杆轉角頂部橫桿連續交接、轉角共用立柱；乙梯／降板區短梯斜扶手與欄杆 B、5F 挑空欄杆連續；欄杆 E 平台段、斜段、下段同高連續。新增圖層「柱心＋柱尺寸」：每支鋼柱於柱底柱心畫十字中心線並標柱號與斷面，選單一樓層時於柱底高程標柱心連續尺寸與總長（mm；北側 x 向、西側 z 向）。視角：透視＋正投影的西北／東北／東南／西南正等角、北／南／東／西向立面、俯視（正北朝上），正投影視角自動框住整棟並避開按鈕列。「寫實渲染」：環境反射、ACES 色調映射、4096 柔和陰影、天空漸層、外牆仿石塗料與混凝土紋理，並切換為建築外觀圖層（再按一次還原）。</p>
+  <p>第五輪修正（建築師／設計師／欄杆技師／營造四組交叉審查）：飾帶與女兒牆外皮統一對齊上下層外牆（消除 11 cm 凹槽）；陽台板緣 RC 翻邊＋欄杆立柱、頂 FL＋1.20；梯間北面改連續直條窗帶；門窗高度依 A6；欄杆 B／E／F、乙梯連續斜扶手；外露點封板。詳見第五輪審查彙整。</p>
+  <p>無柱 L 型轉角梁：懸臂梁（如 2F 211 雨庇 x1.7／x8.41、5F 及 +1675 構架北側懸臂）改為伸到外緣邊梁外翼板切齊，邊梁改以大肚板接入懸臂梁腹板；2F／3F SB3 x8.57 與 Sb1 轉角同理。</p>
+  <p>211 陽台外框依 A3-03 北向立面重做：深色仿石塗料連續「口」字框（外框 x1.60～8.78、+336～+661；東框 30、西框 15、頂帶 15、底帶 40），A3-03 西側另畫的寬 45 深色帶經業主確認無此構件，不建模；3F 雨遮板緣在外框頂以上改為白色仿石塗料，同 3F 外牆。點選構件時按 Ctrl（Mac 為 ⌘）可多選，再點一次取消。</p>
+  <p>介面：左側選單各段標題可點擊收合／展開；視角列最左「« 收合／☰ 選單」可收起整個側欄；收合狀態會記住。柱心距離標註在「全部樓層」時顯示於最底層柱底（1F），選單一樓層時顯示該層。</p>
+  <p>外露鋼材收邊（依 A4-05／A4-06／A5-02／A7-03 比照）：3F 雨遮板緣 6mm 鍍鋅烤漆鋼板＋2mm 鋁板＋滴水溝；+1675 構架梁內側與梁底比照外立板仿石塗料包覆；戶外柱改 RC 包覆＋仿石塗料；RF 北緣邊梁由女兒牆外皮下延封至帳板；4F 408 陽露台 RC 圍牆外皮下延至 3F 陽台天花 +1000，包住 SB2／Sb1 梁端。圖面未明示者均標「比照・待確認」。</p>
+  <p>鋼構遮蔽：外牆為 15 cm RC 牆（A2-01、S3-07 詳15）；1F 柱腳 RC 包覆 650／450（S3-06 詳13、S3-07 詳14，頂高待確認）；柱身 6+6mm 矽酸鈣板方箱（半透明，可於「柱包覆」圖層關閉）；樓板為鍍鋅鋼承板 3W HI-FORM T=1.5 mm＋混凝土，總厚 15 cm（S3-08 詳21），鋼梁頂剪力釘 16φ×110L@300（詳23）。橘色＝待確認外露點。防火時效圖面未規定。</p>
+  <p>立柱層位依 S1 慣例：N 層平面圖實線柱＝N→N+1 段、虛線＝止於本層；梁上柱自標 SC2A 之樓層起，坐在連續梁上（S3-07 詳16）。柱腳座板頂 ▽GL±0（S3-05 詳01，GL 須經業主確認）。甲梯為鋼梯（S3-09 詳24：PL-16×300 梯側板、PL-6 折板＋5 cm 混凝土），中間平台由平台梁 SB3 承托，1F、2F 平台梁西端以倒吊柱 H-150 吊於上層梁。<b style="color:#d9822b">橘色</b>構件（雨遮 SC3／T1／C 型鋼）僅見於舊稿 S1-04，待確認。</p>
+  <p>依 A4-01～A4-03 各向剖面圖、S1-01～S1-02 結構平面圖建模。五樓挑空、降板、505 天井、屋頂層、一樓前院車道與停車坡道、地下室隔間、原土回填、汙水處理設施、採光井，以及 2F～5F 實際梁配置（含懸臂梁、降梁、梁上柱）已依圖補上。1F～5F 外牆門窗位置依 A2 平面圖的 W／DW 編號、尺寸依 A6 門窗表；窗台與窗頂高度優先採用剖面圖，剖面未標示者依門窗表推算（點選可看來源）。無門窗編號的外牆面為實牆。1F～5F 室內隔間、門洞與室名依 A2 平面圖（輕隔間與 RC／磚牆分別標示）。</p>
+  <p>鋼柱、鋼梁位置與規格已依 S1 結構平面圖 DXF（1150409）逐層校核：柱置於柱心線，梁位取自各層梁線與編號。</p>
+ </div>
+</aside>
+<main id="stage">
+ <div id="load">模型載入中…</div>
+ <div class="views" id="views">
+  <button id="sideBtn" title="收合／展開左側選單" aria-label="收合／展開左側選單">☰ 選單</button>
+  <button data-v="p" aria-pressed="true">透視</button>
+  <span class="vsep"></span>
+  <button data-v="inw" title="正等角（由西北看）">西北等角</button>
+  <button data-v="ine" title="正等角（由東北看）">東北等角</button>
+  <button data-v="ise" title="正等角（由東南看）">東南等角</button>
+  <button data-v="isw" title="正等角（由西南看）">西南等角</button>
+  <span class="vsep"></span>
+  <button data-v="n" title="短向立面（由北向南看）">北向立面</button>
+  <button data-v="s" title="短向立面（由南向北看）">南向立面</button>
+  <button data-v="e" title="長向立面（由東向西看）">東向立面</button>
+  <button data-v="w" title="長向立面（由西向東看）">西向立面</button>
+  <button data-v="t" title="正北朝上">俯視</button>
+  <span class="vsep"></span>
+  <button id="realBtn" data-r="1" title="開啟外牆、欄杆等建築構件，隱藏標註；加入環境反射、色調映射、柔和陰影與材質紋理">寫實渲染</button>
+ </div>
+ <div class="hint">拖曳旋轉・滾輪縮放・中鍵／右鍵平移・點選構件看規格</div>
+ <div id="info"><b id="infoT"></b><span id="infoS"></span></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+const T=THREE, stage=document.getElementById('stage');
+if(!window.THREE){document.getElementById('load').textContent='無法載入 3D 函式庫';throw 0}
+
+/* ---------- renderer / scene ---------- */
+const R=new T.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.outputEncoding=T.sRGBEncoding;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+stage.prepend(R.domElement);
+const scene=new T.Scene();
+const cam=new T.PerspectiveCamera(35,1,0.1,400);
+const ocam=new T.OrthographicCamera(-1,1,1,-1,0.1,400);let vc=cam;   // 立面／俯視用正投影相機（無透視變形，柱梁正交不歪斜）
+const ctl=new T.OrbitControls(cam,R.domElement);
+ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.minPolarAngle=0;ctl.maxPolarAngle=Math.PI;ctl.minAzimuthAngle=-Infinity;ctl.maxAzimuthAngle=Infinity;ctl.minDistance=1;ctl.maxDistance=140;
+ctl.screenSpacePanning=true;ctl.mouseButtons={LEFT:T.MOUSE.ROTATE,MIDDLE:T.MOUSE.PAN,RIGHT:T.MOUSE.PAN};   // 左鍵 360° 旋轉（含仰視）、中鍵／中鍵／右鍵平移、滾輪縮放
+R.domElement.addEventListener('mousedown',e=>{if(e.button==1)e.preventDefault()});   // 防止瀏覽器中鍵自動捲動
+const CEN=new T.Vector3(5.3,8,7.4);
+cam.position.set(-29,24,-26);ctl.target.copy(CEN);
+
+const hemi=new T.HemisphereLight(0xffffff,0xb9b3a7,.72);scene.add(hemi);
+const sun=new T.DirectionalLight(0xffffff,1.05);
+sun.position.set(-22,38,-14);sun.target.position.copy(CEN);scene.add(sun,sun.target);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-26,right:26,top:26,bottom:-26,near:1,far:110});
+sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
+
+/* ---------- materials ---------- */
+const mat=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0,side:T.DoubleSide},o));
+const M={
+ rc:mat(0xb7b3a9),steel:mat(0x3a4047,{metalness:.5,roughness:.45}),slab:mat(0xe6e3dc),
+ panel:mat(0xf5f4f0),part:mat(0xe9dfcf,{roughness:.85}),panel2:mat(0x8f8b84,{roughness:.7}),
+ glass:mat(0x7fb0c8,{transparent:true,opacity:.3,roughness:.06,metalness:.2,depthWrite:false}),
+ frame:mat(0x7a8087,{roughness:.5,metalness:.3}),stair:mat(0xd5d0c5),deck:mat(0xc9c0ad),fill:mat(0xa58c69,{transparent:true,opacity:.5,depthWrite:false}),gravel:mat(0x9d978c),tank:mat(0xcdd5d8),pave:mat(0xbdb6a8),planter:mat(0x7f9a6a),
+ soil:mat(0x9a8160,{transparent:true,opacity:.14,depthWrite:false}),
+ ground:mat(0xd9d5ca,{roughness:1,side:T.FrontSide}),car:mat(0xe8462c),
+ hi:mat(0xe8462c,{emissive:0x7a1608}),
+ ceil:mat(0xfbfaf6,{roughness:.9})
+};
+
+/* ============ 鋼構接頭：幾何作法參考 XYS AdvanceSteel（梁端退縮 10 mm、大肚板、柱內加勁板、背面直立板、底板）
+   板厚／螺栓／孔距依 S3-04~S3-08 詳圖 ============ */
+const BR=[],CR=[];
+const CLR=.015;  // 梁端與柱面／主梁翼板邊之間距 15 mm（依 S3-05／S3-06 詳圖）
+// 依次梁（被接梁）梁深：PL 接合板厚、螺栓、列數、孔距、邊距、自面起孔位、板寬、加勁板厚、柱內加勁板厚、詳圖
+const JS={
+ 500:{pt:.016,d:.024,n:4,p:.075,e:.05,gx:[.065,.14],W:.19,st:.016,cs:.016,ref:'S3-05 詳04／S3-06 詳11'},
+ 400:{pt:.014,d:.024,n:3,p:.075,e:.05,gx:[.065,.14],W:.19,st:.014,cs:.013,ref:'S3-05 詳05／S3-06 詳07、12'},
+ 350:{pt:.012,d:.022,n:3,p:.07,e:.045,gx:[.06,.13],W:.175,st:.012,cs:.011,ref:'S3-06 詳10'},
+ 300:{pt:.010,d:.022,n:3,p:.07,e:.045,gx:[.06,.13],W:.175,st:.010,cs:.009,ref:'S3-06 詳06、08、09'}};
+const jsOf=d=>JS[Math.round(d*1000)]||null;
+const HOLE=d=>(d*1000+1.5).toFixed(1);   // 摩阻型高強度螺栓孔徑 d+1.5 (S3-04 表3.6-1)
+const BOLTS=new Map();   // group -> {key:{r,info,list:[[x,y,z,ax,len]]}}
+function bolt(g,key,info,r,x,y,z,ax,len){let m=BOLTS.get(g);if(!m)BOLTS.set(g,m={});(m[key]=m[key]||{r,info,list:[]}).list.push([x,y,z,ax,len])}
+function flushBolts(){
+ const geo=new T.CylinderGeometry(1,1,1,6),mat=mat0(0x1d2226),q=new T.Quaternion(),e=new T.Matrix4(),sc=new T.Vector3(),p=new T.Vector3();
+ const AX={x:new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),Math.PI/2),y:new T.Quaternion(),z:new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.PI/2)};
+ BOLTS.forEach((m,g)=>Object.values(m).forEach(b=>{
+  const im=new T.InstancedMesh(geo,mat,b.list.length);
+  b.list.forEach(([x,y,z,ax,len],i)=>{p.set(x,y,z);sc.set(b.r,len,b.r);e.compose(p,AX[ax],sc);im.setMatrixAt(i,e)});
+  im.userData={cat:'conn',info:b.info};g.add(im)}));
+}
+function mat0(c){return new T.MeshStandardMaterial({color:c,roughness:.5,metalness:.4})}
+const MJ=mat0(0x6f7f8c),MS=mat0(0x8a6f4e),MB=mat0(0x55606a),MW=mat0(0xc9a227);
+// box in a local frame: a = along-axis coordinate, p = perpendicular coordinate
+function lb(g,ax,a0,a1,p0,p1,y0,y1,m,info){return ax=='x'?box(g,a0,y0,p0,a1,y1,p1,m,'conn',info):box(g,p0,y0,a0,p1,y1,a1,m,'conn',info)}
+const AT=(ax,a,p)=>ax=='x'?[a,p]:[p,a];
+function setBeamEnd(B,end,a){B[end]=a;const o=B.o,lo=Math.min(B.a1,B.a2),hi=Math.max(B.a1,B.a2);
+ if(B.ax=='x')o.position.x=lo;else o.position.z=lo;o.scale.y=Math.max(.01,hi-lo)}
+function buildJoints(){
+ const beams=BR.filter(b=>b.sz[0]>=.29).map(b=>{const ax=Math.abs(b.x2-b.x1)>Math.abs(b.z2-b.z1)?'x':'z';
+  return Object.assign(b,{ax,a1:ax=='x'?b.x1:b.z1,a2:ax=='x'?b.x2:b.z2,pc:ax=='x'?b.z1:b.x1})});
+ const cnt={cj:0,gj:0,bp:0,seat:0,sp:0,cap:0},cstiff=new Set(),gsides=[],weak=[];
+ // 柱頂：上方無柱者，柱頂與最高梁頂齊平，改用全斷面柱頂蓋板 (XYS colCap)
+ const colAt=(ex,ez,yT,d)=>CR.find(c=>{const hx=(c.rot?c.sz[0]:c.sz[1])/2,hz=(c.rot?c.sz[1]:c.sz[0])/2;
+  return Math.abs(ex-c.x)<=hx+.03&&Math.abs(ez-c.z)<=hz+.03&&c.y1<yT-d+.01&&c.y2>=yT-.01});
+ for(const C of CR){if(CR.some(D=>D!==C&&Math.hypot(D.x-C.x,D.z-C.z)<.03&&Math.abs(D.y1-C.y2)<.05))continue;   // 上方無柱：若有抬高梁 (+105 等) 落在柱斷面內，柱延伸至該梁頂
+  if(C.hanger||C.bear)continue;const hx=(C.rot?C.sz[0]:C.sz[1])/2,hz=(C.rot?C.sz[1]:C.sz[0])/2;let up=-1;
+  for(const B of beams)for(const a of [B.a1,B.a2]){const [ex,ez]=AT(B.ax,a,B.pc);if(Math.abs(ex-C.x)<=hx+.03&&Math.abs(ez-C.z)<=hz+.03&&B.yTop>C.y2+.01&&B.yTop<C.y2+1.3)up=Math.max(up,B.yTop)}
+  if(up>0){C.o.scale.y=up-C.o.position.y;C.y2=up;C.ext=1}}
+ for(const B of beams){if(!jsOf(B.sz[0]))continue;for(const a of [B.a1,B.a2]){const [ex,ez]=AT(B.ax,a,B.pc),C=colAt(ex,ez,B.yTop,B.sz[0]);if(C)C.jTop=Math.max(C.jTop??-99,B.yTop)}}
+ CR.forEach(C=>{if(C.bear){C.jTop=C.y2;C.capT=.016}});   // 承壓柱：柱頂＝上方連續梁梁底
+ CR.forEach(C=>{C.isTop=!C.hanger&&C.jTop!==undefined&&!CR.some(D=>D!==C&&Math.hypot(D.x-C.x,D.z-C.z)<.03&&Math.abs(D.y1-C.y2)<.05)});
+ const sty=g=>G.indexOf(g);
+ for(const B of beams){
+  const [d,bw,tw,tf]=B.sz,S=jsOf(d);if(!S)continue;
+  const nm=(B.info.match(/^\S+ (\S+)/)||[])[1]||'';
+  for(const end of ['a1','a2']){
+   const a=B[end],s=Math.sign((end=='a1'?B.a2:B.a1)-a)||1,[ex,ez]=AT(B.ax,a,B.pc),yT=B.yTop,ym=yT-d/2;
+   const webH=(S.n-1)*S.p+2*S.e,P0=B.pc+tw/2,P1=P0+S.pt,bInfo=`高強度螺栓 ${S.n*2}N-CNS-F10T-M${S.d*1000}・孔徑 φ${HOLE(S.d)}（摩阻型 d+1.5，S3-04）`;
+   const bolts=(face)=>S.gx.forEach(gx=>{for(let i=0;i<S.n;i++){const [x,z]=AT(B.ax,face+s*gx,B.pc+S.pt/2);bolt(B.g,'M'+S.d*1000,bInfo,S.d*.85,x,ym+(i-(S.n-1)/2)*S.p,z,B.ax=='x'?'z':'x',tw+S.pt+S.d*1.4)}});
+   // ---- 梁柱接頭
+   const C=CR.find(c=>{const hx=(c.rot?c.sz[0]:c.sz[1])/2,hz=(c.rot?c.sz[1]:c.sz[0])/2;
+    return Math.abs(ex-c.x)<=hx+.03&&Math.abs(ez-c.z)<=hz+.03&&c.y1<yT-d+.01&&c.y2>=yT-.01});
+   if(C){
+    const [cd,cb,ctw,ctf]=C.sz,dAx=C.rot?'x':'z',strong=dAx==B.ax,ac=B.ax=='x'?C.x:C.z,face=strong?cd/2:ctw/2,ref=strong?cd/2:cb/2;
+    setBeamEnd(B,end,ac+s*(ref+CLR));
+    {const ga=ac+s*(ref+.006),gb=ac+s*(ref+CLR),f0=ac+s*ref,f1=ac+s*(ref+.032);   // 剛接：翼板延伸至 GAP 6 mm＋全滲透焊＋墊板 (S3-05 詳04/05、S3-06 詳06)
+     for(const [y0,y1] of [[yT-tf,yT],[yT-d,yT-d+tf]]){
+      lb(B.g,B.ax,Math.min(ga,gb),Math.max(ga,gb),B.pc-bw/2,B.pc+bw/2,y0,y1,B.o.material,`${nm} 翼板端（延伸至柱面 GAP 6 mm）`);
+      lb(B.g,B.ax,Math.min(f0,ga),Math.max(f0,ga),B.pc-bw/2,B.pc+bw/2,y0,y1,MW,`${nm} 翼板現場全滲透開槽焊（GAP 6 mm、45° 開槽）・S3-05 詳04／05、S3-06 詳06`);
+      lb(B.g,B.ax,Math.min(f0,f1),Math.max(f0,f1),B.pc-bw/2-.01,B.pc+bw/2+.01,y0-.009,y0,MS,'墊板 FB-9×32（翼板全滲透焊背墊）・S3-05 詳04')}}
+    const pInfo=`剪力接合板 PL-${S.pt*1000}（${nm}↔柱，${strong?'強軸：焊柱翼板':'弱軸：焊柱腹板'}）・螺栓 ${S.n*2}N-F10T-M${S.d*1000}・孔距 ${S.p*1000}・邊距 ${S.e*1000}・板寬自柱面 ${(S.W*1000)}・腹板端距柱面 ${CLR*1000}、翼板 GAP 6 全滲透焊・${S.ref}`;
+    lb(B.g,B.ax,ac+s*ref,ac+s*(ref+S.W),P0,P1,ym-webH/2,ym+webH/2,MJ,pInfo);
+    const yt=yT-tf/2,yb=yT-d+tf/2;
+    if(!strong){lb(B.g,B.ax,ac+s*face,ac+s*ref,P0,P1,yb+S.cs/2,yt-S.cs/2,MJ,pInfo+'・柱翼內段（做到上下加勁板之間）');weak.push({C,s,B,P0,P1,ac,yt,yb,S})}
+    bolts(ac+s*ref);
+    // 柱內加勁板（連續板）：梁上下翼板高度、腹板兩側
+    const [cx,cz]=[C.x,C.z],dlo=-(cd/2-ctf),dhi=cd/2-ctf;
+    for(const yy of [yt,yb])for(const q of [1,-1]){const k=[cx,cz,yy.toFixed(3),q]+'';if(cstiff.has(k))continue;cstiff.add(k);
+     if(C.isTop&&yy>C.jTop-.05){C.capT=Math.max(C.capT||0,S.cs);continue}
+     const w0=q*ctw/2,w1=q*cb/2,cA=dAx=='x'?cx:cz,cP=dAx=='x'?cz:cx;
+     lb(B.g,dAx,cA+dlo,cA+dhi,cP+Math.min(w0,w1),cP+Math.max(w0,w1),yy-S.cs/2,yy+S.cs/2,MS,`柱內加勁板 PL-${S.cs*1000}T(B.S)・對應 ${nm} ${yy==yt?'上':'下'}翼板・${S.ref}`)}
+    cnt.cj++;continue;
+   }
+   // ---- 小梁接大梁（大肚板）
+   const near=M=>M!==B&&M.ax!=B.ax&&Math.abs(M.yTop-yT)<.06&&Math.abs(M.pc-a)<=M.sz[1]/2+.13&&B.pc>=Math.min(M.a1,M.a2)-.02&&B.pc<=Math.max(M.a1,M.a2)+.02;
+   // L 型轉角（無柱）：本梁端點伸出對方梁中心線之外、且對方梁的端點落在本梁中心線上 → 本梁為主梁，伸到對方梁外緣切齊；對方梁接進本梁腹板（例：211 雨遮懸臂 Sb1 與外緣 Sb1）
+   const Lc=beams.find(M=>M!==B&&M.ax!=B.ax&&Math.abs(M.yTop-yT)<.06&&Math.abs(M.pc-a)<=M.sz[1]/2+.13&&-s*(a-M.pc)>.01&&Math.min(Math.abs(M.a1-B.pc),Math.abs(M.a2-B.pc))<=bw/2+CLR+.03);
+   if(Lc){setBeamEnd(B,end,Lc.pc-s*Lc.sz[1]/2);B.corner=1;continue}
+   const Gd=beams.find(near);
+   if(Gd){
+    const [gd,gb,gtw,gtf]=Gd.sz,ag=Gd.pc;setBeamEnd(B,end,ag+s*(gb/2+CLR));
+    const yi0=yT-gd+gtf+.002,yi1=yT-gtf-.002;
+    const pInfo=`大肚接合板 PL-${S.pt*1000}（${nm}→主梁，柱翼內段滿高＋凸出段）・螺栓 ${S.n*2}N-F10T-M${S.d*1000}・孔距 ${S.p*1000}・邊距 ${S.e*1000}・板寬自主梁翼板邊 ${S.W*1000}・梁端距 ${CLR*1000}・${S.ref}`;
+    lb(B.g,B.ax,ag+s*gtw/2,ag+s*gb/2,P0,P1,yi0,yi1,MJ,pInfo);
+    lb(B.g,B.ax,ag+s*gb/2,ag+s*(gb/2+S.W),P0,P1,ym-webH/2,ym+webH/2,MJ,pInfo);
+    bolts(ag+s*gb/2);
+    gsides.push({Gd,s,pc:B.pc,P0,P1,ag,yi0,yi1,S,g:B.g,gtw,gb,nm});cnt.gj++;
+   }
+  }
+ }
+ // 主梁另一側加勁板（單側接頭）
+ for(const J of gsides){if(gsides.some(K=>K!==J&&K.Gd===J.Gd&&K.s!=J.s&&Math.abs(K.pc-J.pc)<.06))continue;
+  lb(J.g,J.Gd.ax=='x'?'z':'x',J.ag-J.s*J.gtw/2,J.ag-J.s*J.gb/2,J.P0,J.P0+J.S.st,J.yi0,J.yi1,MS,`主梁加勁板 PL-${J.S.st*1000}T（${J.nm} 單側接頭，焊於主梁腹板另一側）・${J.S.ref}`)}
+ // 弱軸剪力板背面直立加勁板
+ for(const J of weak){if(weak.some(K=>K!==J&&K.C===J.C&&K.s!=J.s&&Math.abs(K.yt-J.yt)<.05))continue;
+  const [cd,cb,ctw]=J.C.sz;lb(J.B.g,J.B.ax,J.ac-J.s*ctw/2,J.ac-J.s*cb/2,J.P0,J.P1,J.yb+J.S.cs/2,J.yt-J.S.cs/2,MS,`背面直立加勁板 PL-${J.S.pt*1000}（弱軸剪力板對側，焊柱腹板）`)}
+ // ---- 柱頂蓋板
+ for(const C of CR){if(!C.isTop)continue;const [cd,cb]=C.sz,t=C.capT||.012,hx=(C.rot?cd:cb)/2,hz=(C.rot?cb:cd)/2;
+  if(C.bear){const Bm=beams.find(B=>B.ax=='z'&&Math.abs(B.pc-C.x)<.05&&Math.abs(B.yTop-B.sz[0]-C.y2)<.03&&C.z>Math.min(B.a1,B.a2)&&C.z<Math.max(B.a1,B.a2));
+   box(C.g,C.x-hx,C.jTop-t,C.z-hz,C.x+hx,C.jTop,C.z+hz,MS,'conn',`柱頂承壓板 PL-16×200×200（承托 5F SB1 下翼板，SB1 支點；作法比照 S3-07 詳16，待 RFI）`);
+   if(Bm){const [bd,bb,btw,btf]=Bm.sz;for(const da of [-.094,.094])for(const q of [1,-1])lb(Bm.g,'z',C.z+da-.006,C.z+da+.006,Bm.pc+q*btw/2,Bm.pc+q*bb/2,C.y2+btf,Bm.yTop-btf,MS,'SB1 支點加勁板 PL-12t（腹板兩側，柱翼板正上方）');
+    for(const dz of [-.05,.05])for(const dx of [-.06,.06])bolt(C.g,'M20','承壓板螺栓 F10T-M20・孔徑 φ21.5',.017,C.x+dx,C.y2+btf/2-t/2,C.z+dz,'y',t+btf+.03)}
+   C.o.scale.y=C.jTop-t-C.o.position.y;C.topY=C.jTop;cnt.cap++;continue}
+  box(C.g,C.x-hx,C.jTop-t,C.z-hz,C.x+hx,C.jTop,C.z+hz,MS,'conn',`柱頂蓋板 PL-${Math.round(t*1000)}×${cb*1000}×${cd*1000}（全斷面，板面與梁頂齊平 +${Math.round(C.jTop*100)}；板厚取該層柱內加勁板厚，作法依 XYS，圖說未另示）`);
+  C.o.scale.y=C.jTop-t-C.o.position.y;C.topY=C.jTop;cnt.cap++}
+ // ---- 柱：底板／梁上柱座板／續接
+ for(const C of CR){
+  const [cd,cb,ctw,ctf]=C.sz,big=cd>.3,si=sty(C.g),dAx=C.rot?'x':'z',wAx=C.rot?'z':'x',cA=dAx=='x'?C.x:C.z,cW=wAx=='x'?C.x:C.z;
+  const pt3=(da,wa,y)=>dAx=='x'?[cA+da,y,cW+wa]:[cW+wa,y,cA+da];   // (depth, width) -> x,y,z
+  const below=CR.find(D=>D!==C&&Math.hypot(D.x-C.x,D.z-C.z)<.03&&Math.abs(D.y2-C.y1)<.05);
+  const fixBot=y=>{const t=C.o.position.y+C.o.scale.y;C.o.position.y=y;C.o.scale.y=t-y};
+  if(si==1&&!C.onBeam&&!C.hanger){   // 1F 柱腳：座板 + 錨栓 + 加勁板 (S3-05 詳02/03)
+   const t=big?.028:.020,L=big?.65:.45,rc=-(.05+t),y0=rc+.05,   /* 座板頂 ▽GL±0（S3-05 詳01；GL 依 S1 附註 7 須經業主確認） */an=big?.03:.024,rh=.25,rt=big?.021:.012;
+   const spec=big?'PL-28×650×650 座板・14N-φ30 基礎螺栓（孔徑 φ40）・PL-21 加勁板 H=250・無收縮水泥砂漿 5 cm（S3-05 詳02）':'PL-20×450×450 座板・8N-φ24 基礎螺栓（孔徑 φ29）・PL-12 加勁板 H=250・無收縮水泥砂漿 5 cm（S3-05 詳03）';
+   box(C.g,C.x-L/2-.03,rc,C.z-L/2-.03,C.x+L/2+.03,y0,C.z+L/2+.03,M.slab,'conn','無收縮水泥砂漿 5 cm');
+   box(C.g,C.x-L/2,y0,C.z-L/2,C.x+L/2,y0+t,C.z+L/2,MS,'conn','柱座板 '+spec);
+   const H=[];const e=L/2-.075;
+   if(big){for(const u of [-.25,-.075,.075,.25])H.push([u,-.25],[u,.25]);for(const v of [-.125,0,.125])H.push([-.25,v],[.25,v])}
+   else{for(const u of [-.15,0,.15])H.push([u,-.15],[u,.15]);H.push([-.15,0],[.15,0])}
+   for(const [u,v] of H){const [x,,z]=pt3(u,v,0);bolt(C.g,'A'+an*1000,'基礎錨錠螺栓 φ'+an*1000+'（'+(big?'14':'8')+'N，雙螺帽）・'+(big?'S3-05 詳02':'S3-05 詳03'),an/2,x,y0+t-.25,z,'y',.65)}
+   for(const q of [1,-1]){   // 翼板延伸加勁板 + 翼板端加勁板
+    const a=q*(cd/2-ctf/2);let [x0,,z0]=pt3(a-rt/2,cb/2,0),[x1,,z1]=pt3(a+rt/2,L/2,0);box(C.g,Math.min(x0,x1),y0+t,Math.min(z0,z1),Math.max(x0,x1),y0+t+rh,Math.max(z0,z1),MS,'conn','柱腳加勁板 PL-'+rt*1000+' H=250');
+    [x0,,z0]=pt3(a-rt/2,-cb/2,0);[x1,,z1]=pt3(a+rt/2,-L/2,0);box(C.g,Math.min(x0,x1),y0+t,Math.min(z0,z1),Math.max(x0,x1),y0+t+rh,Math.max(z0,z1),MS,'conn','柱腳加勁板 PL-'+rt*1000+' H=250');
+    for(const w of [1,-1]){[x0,,z0]=pt3(q*cd/2,w*(cb/2-rt/2)-rt/2,0);[x1,,z1]=pt3(q*L/2,w*(cb/2-rt/2)+rt/2,0);box(C.g,Math.min(x0,x1),y0+t,Math.min(z0,z1),Math.max(x0,x1),y0+t+rh,Math.max(z0,z1),MS,'conn','柱腳加勁板 PL-'+rt*1000+' H=250（翼板端）')}}
+   fixBot(y0+t);cnt.bp++;
+  }else if(!below&&si>1&&!C.hanger){   // 梁上柱 (S3-07 詳16)
+   const Bm=beams.filter(B=>B.yTop<=C.y1+.05&&B.yTop>C.y1-.7&&Math.abs(B.pc-(B.ax=='x'?C.z:C.x))<.12&&(B.ax=='x'?C.x:C.z)>=Math.min(B.x1+B.z1-B.pc,B.x2+B.z2-B.pc)-.05&&(B.ax=='x'?C.x:C.z)<=Math.max(B.x1+B.z1-B.pc,B.x2+B.z2-B.pc)+.05).sort((a,b)=>{const inn=B=>{const c=B.ax=='x'?C.x:C.z;return Math.min(Math.abs(c-(B.x1+B.z1-B.pc)),Math.abs(c-(B.x2+B.z2-B.pc)))>.3?1:0};return (b.yTop-a.yTop)||(inn(b)-inn(a))})[0];
+   if(!Bm){console.warn('梁上柱找不到承載梁',C.x,C.z);continue}
+   const yb=Bm.yTop,ca=Bm.ax=='x'?C.x:C.z,[bd,bb,btw,btf]=Bm.sz;
+   lb(C.g,Bm.ax,ca-.26,ca+.26,Bm.pc-.1,Bm.pc+.1,yb,yb+.015,MS,'梁上柱座板 PL-15×520×200・2×4N-CNS-F10T-M20 螺栓・孔徑 φ21.5・S3-07 詳16');
+   for(const da of [-.21,-.15,.15,.21])for(const dp of [-.05,.05]){const [x,z]=AT(Bm.ax,ca+da,Bm.pc+dp);bolt(C.g,'M20','梁上柱座板螺栓 F10T-M20・孔徑 φ21.5（S3-07 詳16）',.017,x,yb+.0075-btf/2,z,'y',.015+btf+.03)}
+   for(const da of [-.254,.254])for(const q of [1,-1])lb(Bm.g,Bm.ax,ca+da-.006,ca+da+.006,Bm.pc+q*btw/2,Bm.pc+q*bb/2,yb-bd+btf,yb-btf,MS,'梁加勁板 PL-12t（座板兩端，距柱心 ±254，腹板兩側，3 SIDE 焊）・S3-07 詳16');
+   fixBot(yb+.015);cnt.seat++;
+  }
+  // 續接：3F、5F 柱身（同位置下層有柱）續接高程 = 樓板面 +1.2 m
+  // 續接配置：每段 ≤12 m、2～3 層一節；3F+1.2 m（整支柱長 >11 m 者）、5F+1.2 m（通到屋突者）
+  const stk=(()=>{let lo=C,hi=C,n;while(n=CR.find(D=>D!==lo&&Math.hypot(D.x-lo.x,D.z-lo.z)<.03&&Math.abs(D.y2-lo.y1)<.05))lo=n;
+   while(n=CR.find(D=>D!==hi&&Math.hypot(D.x-hi.x,D.z-hi.z)<.03&&Math.abs(D.y1-hi.y2)<.05))hi=n;return {lo:lo.y1,hi:hi.y2}})();
+  if(below&&below.sz[0]==cd&&((F[si].id=='3F'&&stk.hi-stk.lo>11)||(F[si].id=='5F'&&stk.hi>20))){
+   let ys=C.y1+1.2;const sp=big?{fo:.012,fh:.47,fi:.015,fiw:.14,wt:.009,wh:.32,wd:.305,fb:[.075,.135],fy:[.045,.12,.195],wbD:[.0375,.1125],wy:[.045,.12],
+     txt:'SC1 柱續接：翼板外 2PL-12×470×400、內 4PL-15×470×140，2×24N-F10T-M22；腹板 2PL-9×320×305，16N-F10T-M22・孔徑 φ23.5・S3-08 詳19'}
+    :{fo:.006,fh:.32,fi:.008,fiw:.08,wt:.006,wh:.17,wd:.14,fb:[.06],fy:[.045,.12],wbD:[.03],wy:[.045],
+     txt:'SC2 柱續接：翼板外 2PL-6×320×200、內 4PL-8×320×80，2×8N-F10T-M22；腹板 2PL-6×170×140，4N-F10T-M22・孔徑 φ23.5・S3-08 詳20'};
+   // 續接板若與接到本柱的梁（如樓梯平台梁 SB3）相碰，續接下移至梁底下 15 cm
+   for(const Bm of BR){const d=Bm.sz[0],bt=Bm.yTop-d;if(!([[Bm.x1,Bm.z1],[Bm.x2,Bm.z2]].some(([x,z])=>Math.hypot(x-C.x,z-C.z)<.35)))continue;
+    if(bt<ys+sp.fh/2+.1&&Bm.yTop>ys-sp.fh/2-.1){ys=Math.min(ys,bt-sp.fh/2-.15);C.spMoved=1}}
+   C.spY=ys;
+   const B3=(d0,d1,w0,w1,y0,y1,inf)=>{const [x0,,z0]=pt3(d0,w0,0),[x1,,z1]=pt3(d1,w1,0);box(C.g,Math.min(x0,x1),y0,Math.min(z0,z1),Math.max(x0,x1),y1,Math.max(z0,z1),MJ,'conn',inf)};
+   for(const q of [1,-1]){
+    B3(q*cd/2,q*(cd/2+sp.fo),-cb/2,cb/2,ys-sp.fh/2,ys+sp.fh/2,sp.txt);
+    for(const w of [1,-1])B3(q*(cd/2-ctf),q*(cd/2-ctf-sp.fi),w*(cb/2),w*(cb/2-sp.fiw),ys-sp.fh/2,ys+sp.fh/2,sp.txt);
+    B3(-sp.wd/2,sp.wd/2,q*ctw/2,q*(ctw/2+sp.wt),ys-sp.wh/2,ys+sp.wh/2,sp.txt);
+    for(const w of sp.fb)for(const ws of [1,-1])for(const yy of sp.fy)for(const ys2 of [1,-1]){const [x,,z]=pt3(q*(cd/2-ctf/2),ws*w,0);bolt(C.g,'M22s','柱續接螺栓 F10T-M22・孔徑 φ23.5（S3-08）',.019,x,ys+ys2*yy,z,dAx,ctf+sp.fo+sp.fi+.03)}
+   }
+   for(const dd of sp.wbD)for(const s1 of [1,-1])for(const yy of sp.wy)for(const ys2 of [1,-1]){const [x,,z]=pt3(s1*dd,0,0);bolt(C.g,'M22s','柱續接螺栓 F10T-M22・孔徑 φ23.5（S3-08）',.019,x,ys+ys2*yy,z,wAx,ctw+2*sp.wt+.03)}
+   cnt.sp++;
+  }
+ }
+ flushBolts();
+ console.log('joints',JSON.stringify(cnt));window.__joints=cnt;
+}
+
+/* 天花板：依 A7 天花平面圖 H 標註，以 A2 牆體分區、區內取最近標註；[x1,z1,x2,z2,天花底標高] */
+const CL2={"B1":[[0.0,0.0,5.1,2.75,0.1],[5.25,0.0,8.55,1.15,-0.5],[5.25,1.15,6.3,1.65,-0.5],[6.45,1.15,8.55,1.65,-0.5],[5.25,1.85,8.55,2.75,-0.35],[2.25,2.75,2.35,2.85,0.1],[5.65,2.75,6.3,2.85,-0.35],[6.45,2.75,8.55,2.9,-0.35],[2.3,2.85,2.35,2.9,0.1],[5.75,2.85,6.3,2.9,-0.35],[2.4,2.9,5.1,2.95,-0.35],[5.25,2.9,5.6,2.95,-0.35],[5.75,2.9,8.55,3.2,-0.35],[2.4,2.95,5.6,4.15,-0.35],[5.75,3.2,8.6,4.15,-0.35],[2.4,4.15,8.6,4.55,-0.35],[2.4,4.55,8.3,4.7,-0.35],[8.55,4.55,8.6,4.7,-0.35],[2.4,4.7,8.5,4.75,-0.35],[2.4,4.9,8.5,5.65,-0.35],[2.85,4.75,8.5,4.9,-0.35],[2.3,5.65,8.5,5.8,-0.35],[2.3,5.8,6.8,5.85,-0.5],[2.3,9.65,6.8,9.85,-0.5],[6.8,5.8,8.5,6.45,-0.3],[2.4,5.85,6.8,9.65,-0.5],[2.4,9.85,6.8,12.0,-0.5],[6.8,6.45,8.6,6.6,-0.3],[6.8,6.6,9.2,6.85,-0.3],[6.8,7.05,9.2,12.0,-0.3],[9.2,6.6,10.6,6.85,0.1],[9.2,7.05,10.6,8.35,0.1],[6.8,6.85,9.0,7.05,-0.3],[10.45,6.85,10.6,7.05,0.1],[9.2,8.35,10.6,12.0,-0.5],[2.4,12.0,10.6,14.9,-0.7]],"1F":[[1.6,-1.35,8.5,0,2.85],[6.35,12.75,6.81,14.6,2.9],[6.2,4.5,8.6,7.6,3.05],[-0.2,4.5,6.0,14.9,2.9],[0.35,0.0,4.15,0.25,2.95],[0.35,3.8,4.15,4.5,2.95],[4.3,0.0,6.2,0.2,2.8],[6.35,0.0,8.55,0.25,2.8],[4.3,0.2,5.8,0.35,2.8],[0.25,0.25,4.15,0.35,2.95],[0.25,3.7,4.15,3.8,2.95],[6.25,0.25,8.55,0.35,2.8],[0.0,0.35,4.15,2.85,2.95],[0.0,2.9,4.15,3.7,2.95],[4.3,0.35,8.55,1.25,2.8],[4.3,1.25,6.25,1.5,2.8],[4.3,1.65,6.25,2.8,2.8],[6.25,1.25,8.55,2.85,3.05],[4.3,1.5,5.05,1.65,2.8],[5.75,1.5,6.25,1.65,2.8],[5.75,2.8,6.25,2.9,2.8],[0.0,2.85,4.3,2.9,2.95],[6.25,2.85,8.6,3.45,3.05],[5.85,2.9,6.25,3.45,2.8],[4.35,2.95,5.7,4.5,2.8],[5.85,3.45,8.6,4.2,2.8],[6.25,4.2,8.6,4.3,2.8],[6.35,4.3,8.6,4.5,2.8]],"2F":[[1.6,-1.35,8.5,0,6.4],[6.24,4.5,8.6,7.6,6.65],[4.4,12.75,6.0,14.9,6.4],[0.35,0.0,1.1,0.25,6.5],[1.1,0.0,5.7,0.25,6.4],[6.35,0.0,8.55,0.25,6.35],[0.25,0.25,1.1,0.35,6.5],[1.1,0.25,5.8,0.35,6.4],[6.25,0.25,8.55,0.35,6.35],[0.0,0.35,1.1,3.85,6.5],[1.1,0.35,5.95,0.5,6.4],[5.95,0.35,8.55,0.7,6.35],[1.1,0.5,3.5,2.75,6.35],[3.5,0.5,5.95,0.7,6.2],[3.5,0.7,3.95,2.75,6.2],[4.1,0.7,5.95,2.65,6.2],[5.95,0.7,8.55,2.65,6.5],[4.1,2.65,8.55,3.05,6.2],[1.1,2.75,3.95,3.1,6.2],[1.1,3.1,4.05,3.2,6.2],[1.1,3.2,4.55,3.85,6.2],[4.7,3.2,8.6,4.2,6.2],[2.2,3.85,4.55,3.95,6.2],[2.35,3.95,4.55,4.75,6.2],[0.0,4.0,0.2,4.75,6.2],[0.35,4.0,2.15,4.75,6.2],[4.7,4.2,5.8,4.3,6.2],[6.25,4.2,8.6,4.3,6.2],[4.7,4.3,5.7,4.7,6.2],[6.35,4.3,8.6,4.5,6.2],[4.7,4.7,5.55,4.75,6.2],[0.0,4.75,2.15,5.4,6.2],[2.35,4.75,5.55,4.85,6.2],[5.75,4.75,5.8,4.85,6.2],[2.35,4.85,6.0,5.4,6.2],[0.0,5.4,1.75,5.5,6.2],[4.6,5.4,6.0,5.55,6.2],[2.2,5.45,2.3,5.55,6.2],[0.0,5.5,1.6,5.85,6.2],[0.0,6.0,1.6,6.8,6.2],[1.8,5.55,6.0,5.65,6.2],[1.8,5.65,1.95,7.8,6.2],[1.95,5.65,4.35,7.8,6.05],[4.35,5.65,6.0,7.8,6.2],[4.35,7.95,6.0,10.1,6.2],[-0.6,6.8,1.6,7.8,6.2],[-0.6,7.8,0.15,8.0,6.2],[4.7,7.8,6.0,7.95,6.2],[0.35,7.95,1.95,8.0,6.2],[1.95,7.95,4.35,10.1,6.4],[-0.6,8.0,1.95,10.1,6.2],[-0.6,10.1,0.95,10.95,6.2],[0.95,10.1,3.15,11.0,6.4],[0.95,11.15,3.15,13.05,6.4],[3.15,10.1,6.0,11.0,6.2],[3.15,11.15,6.0,12.6,6.2],[-0.6,10.95,-0.2,11.1,6.2],[0.35,10.95,0.95,11.0,6.2],[4.5,11.0,6.0,11.15,6.2],[-0.6,11.1,-0.35,11.2,6.2],[-0.15,11.15,0.95,11.2,6.2],[0.0,11.2,0.95,13.05,6.2],[3.15,12.6,4.3,13.05,6.2],[4.5,12.6,5.35,12.75,6.2],[0.0,13.05,4.3,13.2,6.2],[0.75,13.2,2.55,13.35,6.2],[0.0,13.35,4.4,14.05,6.2],[0.0,14.05,0.7,14.6,6.2],[0.85,14.05,2.4,14.9,6.2],[2.6,14.05,4.4,14.55,6.2],[2.6,14.55,4.3,14.9,6.2]],"3F":[[0,-0.7,1.2,4.3,10.0],[6,0,8.6,2.3,10.0],[6.24,4.5,8.3,5.5,10.25],[3,13.4,6,14.9,10.0],[0,13.4,3,14.9,9.8],[0,12.35,4.15,13.2,9.8],[0,13.2,4.2,13.4,9.8],[1.2,-0.7,1.25,0.4,9.95],[3.15,-0.7,4.75,-0.65,9.95],[4.75,-0.7,4.85,-0.65,9.8],[1.45,-0.65,4.75,0.4,9.95],[4.75,-0.65,6.0,-0.3,9.8],[4.75,0.35,6.0,1.6,9.8],[4.75,-0.3,5.8,-0.2,9.8],[4.75,0.25,5.8,0.35,9.8],[4.75,-0.2,5.7,0.25,9.8],[1.2,0.4,4.75,1.6,9.95],[1.2,1.6,6.0,1.75,9.8],[1.2,1.75,3.75,1.85,9.8],[1.2,1.85,1.25,2.35,9.8],[1.45,1.85,3.65,2.2,9.8],[3.8,1.9,5.15,2.25,9.8],[5.3,1.9,6.0,2.2,9.8],[5.35,2.2,6.0,2.3,9.8],[3.7,2.25,5.15,2.35,9.8],[5.35,2.3,6.2,2.35,9.8],[6.2,2.3,8.35,2.35,10.0],[1.2,2.35,6.2,2.9,9.8],[6.2,2.35,8.5,2.55,10.0],[6.2,2.75,8.5,3.1,10.0],[6.2,2.55,8.6,2.75,10.0],[6.2,3.1,8.6,4.2,10.0],[1.2,2.9,6.2,4.15,9.95],[1.45,4.15,6.2,4.2,9.95],[4.85,4.2,5.8,4.3,9.95],[6.25,4.2,8.6,4.3,10.0],[0.4,4.3,1.1,4.35,9.95],[4.85,4.3,5.7,4.35,9.95],[6.35,4.3,8.6,4.45,10.0],[0.35,4.35,5.7,4.45,9.95],[0.35,4.45,3.9,4.75,9.95],[3.9,4.45,5.7,4.75,9.8],[6.35,4.45,8.6,4.5,9.8],[0.25,4.75,3.9,4.85,9.95],[3.9,4.75,5.8,4.85,9.8],[0.0,4.85,3.9,8.35,9.95],[3.9,4.85,6.0,8.35,9.8],[3.9,8.5,6.0,9.95,9.8],[0.0,8.5,3.9,9.95,10.05],[0.0,9.95,3.1,10.05,10.05],[4.05,9.95,5.35,10.05,9.8],[0.0,10.05,2.95,10.15,10.05],[4.15,10.05,5.35,10.1,9.8],[3.15,10.1,4.0,11.9,9.8],[4.15,10.1,6.0,11.95,9.8],[4.15,12.0,6.0,13.2,9.8],[0.0,10.15,2.95,12.35,9.8],[4.05,11.95,6.0,12.0,9.8],[4.2,13.2,5.05,13.4,9.8]],"4F":[[4.4,-0.8,6,1.55,13.6],[6,0,8.6,1.55,13.6],[6.24,4.5,8.3,5.5,13.85],[0.35,1.55,2.3,2.15,13.65],[0.35,2.15,2.3,2.7,13.1],[4.4,1.55,5.6,2.15,13.65],[4.4,2.15,5.6,2.4,13.1],[0.35,1.55,2.8,1.7,13.1],[0.35,4.0,2.8,4.55,13.1],[2.8,1.55,5.0,5.8,13.55],[5.0,1.55,6.2,1.65,13.1],[5.0,4.35,6.2,4.5,13.1],[6.35,1.55,6.45,1.7,13.1],[6.35,4.3,6.45,4.5,13.1],[6.45,1.55,7.45,4.5,13.55],[7.45,1.55,8.4,3.1,13.4],[5.0,1.65,5.8,1.8,13.1],[5.0,4.2,5.8,4.35,13.1],[5.0,4.7,5.8,4.85,13.1],[0.25,1.7,2.8,1.8,13.1],[0.25,3.9,2.8,4.0,13.1],[6.25,1.7,6.45,1.8,13.1],[6.25,4.2,6.45,4.3,13.1],[0.0,1.8,2.8,3.9,13.1],[5.0,1.8,6.45,4.2,13.1],[7.45,3.1,8.6,4.5,13.4],[5.0,4.5,6.0,4.7,13.1],[5.0,4.85,6.0,5.8,13.1],[0.35,4.55,2.8,4.75,13.7],[0.25,4.75,2.8,4.85,13.7],[0.0,4.85,2.8,10.8,13.7],[2.8,5.8,6.0,6.3,13.55],[2.8,9.35,6.0,10.8,13.55],[2.8,6.3,6.2,6.35,13.55],[2.8,6.35,6.35,6.5,13.55],[2.8,9.25,6.35,9.35,13.55],[2.8,6.5,6.7,9.25,13.55],[0.0,10.8,2.85,12.7,13.1],[2.85,10.8,6.0,12.7,13.05],[0.15,12.7,0.8,12.8,13.1],[0.15,12.95,0.8,13.15,13.1],[0.95,12.7,2.85,13.35,13.1],[2.85,12.7,4.6,12.75,13.05],[2.85,12.75,3.55,13.35,13.05],[3.65,12.75,4.6,12.8,13.05],[3.65,13.1,4.6,13.35,13.05],[0.0,12.8,0.8,12.95,13.1],[0.0,13.15,0.8,14.6,13.1],[3.65,12.8,6.0,12.95,13.05],[3.65,12.95,5.6,13.1,13.05],[4.75,13.1,5.6,13.15,13.05],[4.75,13.15,6.0,13.4,13.05],[0.95,13.35,1.55,13.45,13.1],[4.65,13.4,6.0,13.5,13.05],[0.95,13.45,1.4,14.6,13.1],[3.85,13.5,6.0,14.6,13.05],[1.0,14.6,1.4,14.7,13.1],[3.85,14.6,5.8,14.7,13.05],[1.1,14.7,1.4,14.9,13.1],[3.85,14.7,5.7,14.9,13.05]],"5F":[[1.1,9.0,5.0,12.85,16.85],[0,8.85,1.1,12.9,16.85],[0.05,1.55,0.85,1.7,16.85],[1.4,1.55,2.55,1.7,16.85],[2.55,1.55,5.85,1.7,16.9],[0.05,1.7,1.0,1.85,16.85],[1.25,1.7,2.55,1.85,16.85],[1.25,4.65,2.55,4.75,16.85],[2.55,1.7,6.0,2.9,16.9],[0.0,1.85,2.55,3.15,16.85],[2.55,2.9,6.35,2.95,16.9],[8.4,2.9,8.5,2.95,16.9],[2.55,2.95,8.5,3.15,16.9],[0.0,3.15,8.5,3.35,16.85],[0.0,3.35,8.6,4.2,16.85],[0.0,4.2,5.8,4.3,16.85],[0.0,14.6,5.8,14.7,16.85],[6.25,4.2,8.6,4.3,16.85],[0.0,4.3,1.0,4.45,16.85],[0.0,14.85,1.0,14.9,16.85],[1.25,4.3,5.7,4.4,16.85],[1.25,14.85,5.7,14.9,16.85],[6.35,4.3,8.6,4.5,16.85],[1.35,4.4,5.7,4.6,16.85],[0.0,4.45,0.85,6.0,16.85],[1.35,4.6,2.55,4.65,16.85],[2.55,4.6,5.7,4.75,17.1],[1.05,4.75,2.55,6.0,16.85],[2.55,4.75,5.8,4.85,17.1],[2.55,4.85,6.0,6.0,17.1],[0.0,6.2,1.45,8.8,16.9],[5.0,6.2,6.0,8.8,16.85],[0.0,8.8,3.0,9.9,16.9],[3.0,8.8,6.0,9.9,16.85],[0.0,12.45,6.0,12.9,17.5],[0.0,12.9,6.0,14.6,16.85],[0.0,14.7,5.7,14.85,16.85]]};
+const CLB={B1:-3.2,'1F':.4,'2F':3.6,'3F':7.2,'4F':10.8,'5F':14.4};
+function ceilExt(fl,r){   // 天花邊在外牆線上時，延伸到外牆內皮（外牆偏出柱心線 0.06～0.17）
+ const f=F.find(q=>q.id==fl);if(!f||!f.enc)return r;const R=f.enc.concat(f.bal||[],[CORE]);r=r.slice();
+ const out=(x,z)=>!inRects(R,x,z);const mz=(r[1]+r[3])/2,mx=(r[0]+r[2])/2,e=.03;
+ if(out(r[0]-e,mz))r[0]-=lineOff('x',r[0],fl)-.18;if(out(r[2]+e,mz))r[2]+=lineOff('x',r[2],fl)-.18;
+ if(out(mx,r[1]-e))r[1]-=lineOff('z',r[1],fl)-.18;if(out(mx,r[3]+e))r[3]+=lineOff('z',r[3],fl)-.18;return r}
+/* 天花（A7）：同一房間有兩個以上高度標註時，以直線在相鄰標註最大間距中點切分（不再逐塊取最近標註而成鋸齒）。原始資料為圖面描出的小塊（含 5～30 cm 窄條與小縫），以 5 cm 網格重建：
+   ① 窄於 30 cm 或小於 0.3 m² 的同高區塊併入周邊主要高度（描圖誤差，非實際降板）；② 0.6 m² 以下的小縫以周邊高度補滿；
+   ③ 合併成矩形，只做朝下的單面（從室內與下方看得到，從上方／分離視圖可看穿到房間）；④ 高低差處補下垂立面（窗簾盒、降板邊） */
+const MCEIL=new T.MeshStandardMaterial({color:0xfbfaf6,roughness:.9,side:T.FrontSide}),MCEILV=new T.MeshStandardMaterial({color:0xf3f1ec,roughness:.9,side:T.DoubleSide});
+function ceil2(g,fl){const RS=(CL2[fl]||[]).map(r=>ceilExt(fl,r));if(!RS.length)return;
+ const D=.05,x0=Math.min(...RS.map(r=>r[0]))-D,z0=Math.min(...RS.map(r=>r[1]))-D,NX=Math.ceil((Math.max(...RS.map(r=>r[2]))-x0)/D)+2,NZ=Math.ceil((Math.max(...RS.map(r=>r[3]))-z0)/D)+2;
+ const H=new Float32Array(NX*NZ).fill(NaN),id=(i,k)=>k*NX+i;
+ for(const r of RS){const i1=Math.round((r[0]-x0)/D),i2=Math.round((r[2]-x0)/D),k1=Math.round((r[1]-z0)/D),k2=Math.round((r[3]-z0)/D);
+  for(let k=k1;k<k2;k++)for(let i=i1;i<i2;i++){const c=id(i,k);if(isNaN(H[c]))H[c]=r[4]}}
+ const NB=[[1,0],[-1,0],[0,1],[0,-1]],eq=(a,b)=>(isNaN(a)&&isNaN(b))||Math.abs(a-b)<.005;
+ const comps=()=>{const lab=new Int32Array(NX*NZ).fill(-1),L=[];
+  for(let c0=0;c0<NX*NZ;c0++){if(lab[c0]>=0)continue;const h=H[c0],q=[c0],cells=[];lab[c0]=L.length;let i1=1e9,i2=-1,k1=1e9,k2=-1,edge=false;
+   while(q.length){const c=q.pop();cells.push(c);const i=c%NX,k=(c-i)/NX;i1=Math.min(i1,i);i2=Math.max(i2,i);k1=Math.min(k1,k);k2=Math.max(k2,k);if(i==0||k==0||i==NX-1||k==NZ-1)edge=true;
+    for(const [di,dk] of NB){const ii=i+di,kk=k+dk;if(ii<0||kk<0||ii>=NX||kk>=NZ)continue;const n=id(ii,kk);if(lab[n]<0&&eq(H[n],h)){lab[n]=L.length;q.push(n)}}}
+   L.push({h,cells,w:Math.min(i2-i1+1,k2-k1+1),edge})}return {lab,L}};
+ for(let it=0;it<6;it++){const {lab,L}=comps();let ch=0;
+  for(const C of L){const empty=isNaN(C.h),A=C.cells.length*D*D,thick=A/(Math.max(1,C.cells.length)/Math.max(1,C.w))/D;   // thick≈短邊格數
+   const bad=empty?(!C.edge&&(A<.6||C.w<=4)):(C.w<6||A<.3||C.cells.length/C.w<6&&C.w<8);if(!bad)continue;
+   const cnt=new Map();for(const c of C.cells){const i=c%NX,k=(c-i)/NX;for(const [di,dk] of NB){const ii=i+di,kk=k+dk;if(ii<0||kk<0||ii>=NX||kk>=NZ)continue;const n=id(ii,kk);if(lab[n]!==lab[c]&&!isNaN(H[n]))cnt.set(H[n],(cnt.get(H[n])||0)+1)}}
+   if(!cnt.size)continue;const best=[...cnt].sort((a,b)=>b[1]-a[1])[0][0];for(const c of C.cells)H[c]=best;ch++}
+  if(!ch)break}
+ // 合併矩形（朝下單面）
+ const used=new Uint8Array(NX*NZ),dz=fl=='5F'?null:CLB[fl];
+ for(let k=0;k<NZ;k++)for(let i=0;i<NX;i++){const c=id(i,k);if(used[c]||isNaN(H[c]))continue;const h=H[c];let i2=i;while(i2+1<NX&&!used[id(i2+1,k)]&&eq(H[id(i2+1,k)],h))i2++;
+  let k2=k;for(;;){if(k2+1>=NZ)break;let ok=true;for(let t=i;t<=i2;t++){const n=id(t,k2+1);if(used[n]||!eq(H[n],h)){ok=false;break}}if(!ok)break;k2++}
+  for(let kk=k;kk<=k2;kk++)for(let t=i;t<=i2;t++)used[id(t,kk)]=1;
+  const xa=x0+i*D,xb=x0+(i2+1)*D,za=z0+k*D,zb=z0+(k2+1)*D,low=fl=='5F'&&za>=12.85,base=low?13.75:CLB[fl];
+  const o=new T.Mesh(new T.PlaneGeometry(xb-xa,zb-za).rotateX(Math.PI/2),MCEIL);o.position.set((xa+xb)/2,h,(za+zb)/2);o.receiveShadow=true;
+  o.userData={cat:'ceil',info:`天花板 H=${Math.round((h-base)*100)}（天花底 +${Math.round(h*100)}）・依 A7 天花平面圖`+(low?'・降板區自 +1375 起算':'')};g.add(o)}
+ // 高低差下垂立面
+ const runs=(isX)=>{const N1=isX?NX-1:NZ-1,N2=isX?NZ:NX;for(let a=0;a<N1;a++){let s0=-1,hl=0,hh=0;
+   const flush=(b)=>{if(s0<0)return;const p=(isX?x0:z0)+(a+1)*D,q1=(isX?z0:x0)+s0*D,q2=(isX?z0:x0)+b*D;
+    const o=isX?box(g,p-.005,hl,q1,p+.005,hh,q2,MCEILV,'ceil','天花高低差下垂立面（窗簾盒／降板邊）'):box(g,q1,hl,p-.005,q2,hh,p+.005,MCEILV,'ceil','天花高低差下垂立面（窗簾盒／降板邊）');s0=-1};
+   for(let b=0;b<N2;b++){const c1=isX?id(a,b):id(b,a),c2=isX?id(a+1,b):id(b,a+1),h1=H[c1],h2=H[c2];
+    if(isNaN(h1)||isNaN(h2)||Math.abs(h1-h2)<.005){flush(b);continue}const l=Math.min(h1,h2),u=Math.max(h1,h2);
+    if(s0>=0&&(Math.abs(l-hl)>.005||Math.abs(u-hh)>.005))flush(b);if(s0<0){s0=b;hl=l;hh=u}}flush(N2)}};
+ runs(true);runs(false)}
+const UB=new T.BoxGeometry(1,1,1);
+const WL='RC 外牆 t=15 cm（A2-01 圖例白框＝RC 牆、A4-04 剖面混凝土、S3-07 詳15）・內側刷漆／矽酸鈣板、外側仿石塗料（模型含飾面約 18 cm）';
+const WLB='RC 外牆（梁位：外圈鋼梁靠牆半邊埋入 RC 牆，S3-07 詳17；室內側半邊由天花遮蔽）';
+function box(g,x1,y1,z1,x2,y2,z2,m,cat,info){
+ const o=new T.Mesh(UB,m);
+ o.scale.set(Math.max(Math.abs(x2-x1),.002),Math.max(Math.abs(y2-y1),.002),Math.max(Math.abs(z2-z1),.002));
+ o.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2);
+ o.castShadow=!m.transparent;o.receiveShadow=true;o.userData={cat,info};g.add(o);return o;
+}
+
+/* H-section geometry (extruded along +y), cached */
+const HG={};
+function hGeo(d,b,tw,tf){
+ const k=[d,b,tw,tf]+'';if(HG[k])return HG[k];
+ const s=new T.Shape(),x=b/2,y=d/2,w=tw/2;
+ s.moveTo(-x,-y);s.lineTo(x,-y);s.lineTo(x,-y+tf);s.lineTo(w,-y+tf);s.lineTo(w,y-tf);s.lineTo(x,y-tf);s.lineTo(x,y);
+ s.lineTo(-x,y);s.lineTo(-x,y-tf);s.lineTo(-w,y-tf);s.lineTo(-w,-y+tf);s.lineTo(-x,-y+tf);s.closePath();
+ const g=new T.ExtrudeGeometry(s,{depth:1,bevelEnabled:false});
+ g.rotateX(-Math.PI/2);return HG[k]=g;
+}
+function hCol(g,x,z,y1,y2,sz,rot,info){
+ const o=new T.Mesh(hGeo(...sz),M.steel);
+ o.position.set(x,y1,z);o.scale.y=y2-y1;o.rotation.y=rot?Math.PI/2:0;
+ o.castShadow=o.receiveShadow=true;o.userData={cat:'str',info};g.add(o);
+ CR.push({g,x,z,y1,y2,sz,rot,o,info});
+}
+/* H beam lying horizontal: top of beam at yTop */
+function hBeam(g,x1,z1,x2,z2,yTop,sz,info){
+ const geo=hGeo(...sz),L=Math.hypot(x2-x1,z2-z1),o=new T.Mesh(geo,M.steel);
+ // geometry: profile in XZ plane (after rotateX), length along +y -> lay down along x or z
+ const along=Math.abs(x2-x1)>Math.abs(z2-z1);
+ o.scale.y=L;
+ if(along){o.rotation.z=-Math.PI/2;o.rotation.y=0;o.position.set(Math.min(x1,x2),yTop-sz[0]/2,z1);o.rotation.x=Math.PI/2}
+ else{o.rotation.x=Math.PI/2;o.position.set(x1,yTop-sz[0]/2,Math.min(z1,z2))}
+ o.castShadow=o.receiveShadow=true;o.userData={cat:'str',info};g.add(o);
+ BR.push({g,x1,z1,x2,z2,yTop,sz,o,info});
+}
+
+/* H beam between two points with different top elevations (sloped) */
+function sBeam(g,x1,z1,y1,x2,z2,y2,sz,info){
+ const d=new T.Vector3(x2-x1,y2-y1,z2-z1),L=d.length(),o=new T.Mesh(hGeo(...sz),M.steel);
+ o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());
+ o.position.set(x1,y1-sz[0]/2,z1);o.scale.y=L;
+ o.castShadow=o.receiveShadow=true;o.userData={cat:'str',info};g.add(o);
+}
+
+/* ---------- text sprites ---------- */
+function sprite(text,size,circle){
+ const c=document.createElement('canvas'),x=c.getContext('2d'),fs=56,f=`700 ${fs}px "Noto Sans TC",sans-serif`;
+ x.font=f;const tw=x.measureText(text).width;
+ c.width=circle?96:Math.ceil(tw+fs*.9);c.height=circle?96:Math.round(fs*1.5);
+ x.font=f;x.textAlign='center';x.textBaseline='middle';
+ if(circle){x.fillStyle='#fff';x.beginPath();x.arc(48,48,44,0,7);x.fill();x.lineWidth=5;x.strokeStyle='#1d2226';x.stroke()}
+ else{x.fillStyle='rgba(255,255,255,.92)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#e8462c';x.fillRect(0,0,8,c.height)}
+ x.fillStyle='#1d2226';x.fillText(text,c.width/2+(circle?0:4),c.height/2+3);
+ const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;
+ const s=new T.Sprite(new T.SpriteMaterial({map:t,depthTest:false,transparent:true}));
+ s.scale.set(size*c.width/c.height,size,1);s.renderOrder=20;return s;
+}
+
+/* ---------- outline of union of rects ---------- */
+const inR=(rs,x,z)=>rs.some(r=>x>r[0]+1e-4&&x<r[2]-1e-4&&z>r[1]+1e-4&&z<r[3]-1e-4);
+function outline(rects,block=[]){
+ const all=rects.concat(block),out=[];
+ for(const r of rects){
+  for(const [x1,z1,x2,z2,nx,nz] of [[r[0],r[1],r[2],r[1],0,-1],[r[2],r[1],r[2],r[3],1,0],[r[2],r[3],r[0],r[3],0,1],[r[0],r[3],r[0],r[1],-1,0]]){
+   const L=Math.hypot(x2-x1,z2-z1),n=Math.max(1,Math.round(L/.05)),dx=(x2-x1)/n,dz=(z2-z1)/n;let s=null;
+   for(let i=0;i<=n;i++){
+    const keep=i<n&&!inR(all,x1+dx*(i+.5)+nx*.03,z1+dz*(i+.5)+nz*.03);
+    if(keep&&s===null)s=i;
+    if(!keep&&s!==null){out.push({x1:x1+dx*s,z1:z1+dz*s,x2:x1+dx*i,z2:z1+dz*i,nx,nz});s=null}
+   }
+  }
+ }
+ return out.filter(s=>Math.hypot(s.x2-s.x1,s.z2-s.z1)>.12);
+}
+/* box placed along a segment: a..b along it, o1..o2 along outward normal */
+let WO=0; // facade sits outside the column line (columns are on 柱心線)
+function lineOff(ax,v,fid){const k=F.findIndex(f=>f.id==fid),ids=k<0?[fid]:F.slice(0,k+1).map(f=>f.id);   // r14：本層或下方任一層同線有 SC1 柱 → 外皮 0.35（上下層外皮齊平）
+ return ids.some(id=>(CS[id]||[]).some(c=>c[2]=='SC1'&&Math.abs((ax=='x'?c[0]:c[1])-v)<.06))?.35:.24}
+function segOff(S,fid){return Math.abs(S.x1-S.x2)<1e-6?lineOff('x',S.x1,fid):Math.abs(S.z1-S.z2)<1e-6?lineOff('z',S.z1,fid):.24}
+const inRects=(R,x,z)=>R.some(r=>x>r[0]&&x<r[2]&&z>r[1]&&z<r[3]);
+/* 外角補塊：外牆偏出柱心線後，凸角處兩向牆之間的空隙（A2 外角閉合、A3 外牆連續） */
+function cornerFill(g,R,fid,y1,y2,m,info,add=0,skip){
+ const seen=new Set();
+ for(const r of R)for(const [px,pz] of [[r[0],r[1]],[r[2],r[1]],[r[0],r[3]],[r[2],r[3]]]){
+  const k=px.toFixed(3)+','+pz.toFixed(3);if(seen.has(k))continue;seen.add(k);
+  const e=.01,q=[[1,1],[1,-1],[-1,1],[-1,-1]].filter(([a,b])=>inRects(R,px+a*e,pz+b*e));
+  if(q.length!=1)continue;if(skip&&skip(px,pz))continue;
+  const [sx,sz]=q[0],ox=lineOff('x',px,fid)+add,oz=lineOff('z',pz,fid)+add;
+  const xa=px,xb=px-sx*ox,za=pz,zb=pz-sz*oz;
+  box(g,Math.min(xa,xb),y1,Math.min(za,zb),Math.max(xa,xb),y2,Math.max(za,zb),m,'wall',info);
+ }
+}
+function along(g,S,a,b,o1,o2,y1,y2,m,cat,info){
+ o1+=WO;o2+=WO;const L=Math.hypot(S.x2-S.x1,S.z2-S.z1),ux=(S.x2-S.x1)/L,uz=(S.z2-S.z1)/L;
+ const p=[S.x1+ux*a+S.nx*o1,S.z1+uz*a+S.nz*o1],q=[S.x1+ux*b+S.nx*o2,S.z1+uz*b+S.nz*o2];
+ return box(g,p[0],y1,p[1],q[0],y2,q[1],m,cat,info);
+}
+const rnd=(a,b,c)=>{const v=Math.sin(a*12.9898+b*78.233+c*37.719)*43758.5453;return v-Math.floor(v)};
+
+
+/* ---------- facade openings by drawing number (A4-01/02/03) ----------
+   ax:'x' → wall on x=v, a..b along z ; ax:'z' → wall on z=v, a..b along x
+   s/t = sill/head above floor level (m) ; k: w 窗 / f 固定窗 / d 門窗 */
+const O=(ax,v,a,b,s,t,k,tag,est,src)=>({ax,v,a,b,s,t,k,tag,est,src});
+const OP={
+ '1F':[O('z',0,0.27,4.07,0,2.4,'d','DWa',0,'A2h'),O('z',4.5,6.35,8.15,0.04,2.49,'d','D1',0,'sec'),O('z',0,6.35,8.15,0,2.45,'d','D1',0,'A2')],
+ '2F':[O('x',6,8.52,11.52,1.20,2.35,'w','W13',0,'A2'),O('x',0,13.47,13.92,1.15,2.35,'w','W8',0,'A2'),O('x',4.4,13.65,14.52,0.65,2.45,'w','W9',0,'A2'),O('x',4.4,12.75,13.65,0,2.35,'d','D7',0,'A2'),O('x',0,7.98,10.98,0.1,2.39,'d','DW2',0,'A2'),O('x',0,6.92,7.98,0.6,2.35,'w','W7',0,'A2'),O('x',0,2.94,3.84,1.19,2.39,'w','W6',0,'A2'),O('z',0,1.75,5.65,0,2.75,'d','DWb',0,'A2h'),O('z',0,6.35,8.35,0,2.75,'d','DW1',0,'A2h'),O('x',6,8.52,11.52,0.50,1.20,'f','',0,'sec'),O('z',4.5,6.36,6.97,0,2.4,'d','DW3',0,'sec')],
+ '3F':[O('x',0,9.04,9.95,1.93,2.8,'w','W11',0,'A2'),O('x',0,6.44,7.34,1.19,2.39,'w','W6',0,'A2'),O('x',0,12.55,13,1.19,2.39,'w','W8',0,'A2'),O('x',6,0.37,1.47,0,2.75,'d','DW4',0,'A2'),O('x',6,5.33,8.34,1.20,2.35,'w','W13',0,'A2'),O('x',1.2,0.37,1.87,0,2.75,'d','DW6',0,'A2'),O('x',1.2,2.32,4.17,0,2.75,'d','DW7',0,'A2'),O('z',2.3,6.38,8.3,0,2.75,'d','DW5',0,'A2'),O('z',-0.7,3.1,4.85,0.70,2.35,'w','W12',0,'A2h'),O('z',13.4,4.2,5.1,0,2.35,'d','D7',0,'A2'),O('x',3,13.4,14.61,0.7,2.4,'w','W9',0,'A2'),O('x',6,5.33,8.34,0.50,1.20,'f','',0,'sec'),O('z',4.3,0.35,1.1,0,2.35,'w','W10',0,'A2'),O('z',4.5,6.36,6.97,0,2.4,'d','DW3',0,'sec')],
+ '4F':[O('x',0,1.97,3.77,1.2,2.30,'w','W14',0,'A2'),O('x',0,7.34,8.24,1.19,2.38,'w','W6',0,'A2'),O('x',0,13.47,13.92,1.15,2.35,'w','W8',0,'A2h'),O('x',6.7,6.32,9.35,1.25,2.8,'w','W17',0,'A2'),O('x',6,13.11,14.56,1.05,1.65,'w','W15',0,'A2'),O('x',6,10.45,11.49,1.10,2.75,'w','W16',0,'A2'),O('z',1.55,0.3,5.7,0,2.75,'d','DW9',0,'A2'),O('z',1.55,6.36,8.31,0,2.75,'d','DW8',0,'A2'),O('x',6,10.45,11.49,0,1.10,'f','',0,'sec'),O('x',6.7,6.32,9.35,0.55,1.15,'f','',0,'sec'),O('z',4.5,6.36,6.97,0,2.4,'d','DW3',0,'sec')],
+ '5F':[O('x',0,13,13.9,0.13,1.33,'w','W6',0,'A2'),O('x',6,13.11,14.16,0.2,1.2,'w','W20',0,'A2'),O('x',6,6.17,10.46,1.10,2.35,'w','W19',0,'A2'),O('x',6,13.11,14.16,1.3,2.4,'f','',0,'sec'),O('x',0.9,4.77,5.40,1.10,2.45,'w','W18',0,'A2'),O('z',2.8,0.95,5.95,0.05,2.45,'d','DW10',0,'A2'),O('x',0.9,2.85,4.25,0.05,2.45,'d','DW10',0,'A2'),O('x',4.86,6.2,8.7,0.20,2.45,'d','DW11',0,'A2'),O('z',8.75,0.05,4.81,0.20,2.45,'d','DW11',0,'A2'),O('z',4.5,6.36,6.97,0,2.4,'d','DW3',0,'sec')]
+};
+const COREOP={'1F':[],'2F':[],'3F':[],'4F':[],'5F':[]};   // 梯間北面窗改為直條窗帶 coreStrip()（r14）
+/* 梯間北面直條窗帶（A3-03 北向、A6-02）：W1 +40～+245、W2 +301～+481、W3 +483～+843、W4 +845～+1203、W5 +1205～+1595、W2 +1597～+1777，接縫 2 cm */
+const CSTRIP=[[.40,2.45,'W1'],[3.01,4.81,'W2'],[4.83,8.43,'W3'],[8.45,12.03,'W4'],[12.05,15.95,'W5'],[15.97,17.77,'W2']],CSX=[8.95,9.55];
+const isCoreN=S=>Math.abs(S.z1-S.z2)<1e-6&&Math.abs(S.z1)<.01&&S.nz<0&&Math.min(S.x1,S.x2)<CSX[0]&&Math.max(S.x1,S.x2)>CSX[1];
+function stripCut(g,S,a,b,o1,o2,y1,y2,m,cat,info){   // 梯間北牆：窗帶範圍內挖空
+ if(!isCoreN(S))return along(g,S,a,b,o1,o2,y1,y2,m,cat,info);
+ const L=Math.hypot(S.x2-S.x1,S.z2-S.z1),ux=(S.x2-S.x1)/L,u1=(CSX[0]-S.x1)/ux,u2=(CSX[1]-S.x1)/ux,ua=Math.min(u1,u2),ub=Math.max(u1,u2);
+ if(a<ua)along(g,S,a,Math.min(b,ua),o1,o2,y1,y2,m,cat,info);
+ if(b>ub)along(g,S,Math.max(a,ub),b,o1,o2,y1,y2,m,cat,info);
+ const A=Math.max(a,ua),B=Math.min(b,ub);if(B-A<.005)return;
+ let cur=y1;for(const [s0,t0] of CSTRIP){const s1=Math.max(s0,y1),t1=Math.min(t0,y2);if(t1<=s1)continue;
+  if(s1>cur+.003)along(g,S,A,B,o1,o2,cur,s1,m,cat,info);cur=Math.max(cur,t1)}
+ if(y2>cur+.003)along(g,S,A,B,o1,o2,cur,y2,m,cat,info);
+}
+function coreStrip(){
+ const MSP=mat(0x4b5662,{roughness:.6,metalness:.3}),z0=-.35;
+ const ZB=[[2.95,3.60],[6.55,7.20],[10.15,10.80],[13.75,14.40],[17.05,17.70],[1.54,1.94],[4.94,5.34],[8.54,8.94],[12.14,12.54],[16.12,16.52]];   // 樓板梁帶＋平台梁 SB3（+194/+534/+894/+1254/+1652）
+ const gi=y=>{let k=1;for(let i=1;i<F.length;i++)if(F[i].y<=y+.01)k=i;return k};
+ for(const [y1,y2,tg] of CSTRIP){const g=G[gi(y1)],inf=`${tg}・梯間北面直條窗帶 FIX＋推射窗・鋁框粉體塗裝・寬 60・+${Math.round(y1*100)}～+${Math.round(y2*100)}（A3-03 北向、A6-02；接縫 2 cm）`;
+  box(g,CSX[0]+.02,y1+.02,z0+.10,CSX[1]-.02,y2-.02,z0+.12,M.glass,'wall',inf);
+  box(g,CSX[0],y1,z0+.08,CSX[0]+.02,y2,z0+.14,M.frame,'wall',inf);box(g,CSX[1]-.02,y1,z0+.08,CSX[1],y2,z0+.14,M.frame,'wall',inf);
+  box(g,CSX[0],y1,z0+.08,CSX[1],y1+.02,z0+.14,M.frame,'wall',inf);box(g,CSX[0],y2-.02,z0+.08,CSX[1],y2,z0+.14,M.frame,'wall',inf);
+  if(tg!='W1'&&y2-y1>1)box(g,CSX[0],y2-.47,z0+.08,CSX[1],y2-.45,z0+.14,M.frame,'wall',inf+'・上段推射窗 45 cm');
+  for(const [b1,b2] of ZB){const a1=Math.max(b1,y1+.02),a2=Math.min(b2,y2-.02);if(a2>a1)box(g,CSX[0]+.02,a1,z0+.13,CSX[1]-.02,a2,z0+.15,MSP,'wall','窗帶不透明背板・烤漆鋁板（遮蔽樓板梁／平台梁 SB3；背襯與層間防火填塞待 RFI）')}
+ }
+}
+const KN={w:'推拉／推射窗',f:'固定窗 FIX',d:'落地門窗'};
+const WSZ={"D1": "180×245 cm", "D2": "75×235 cm", "D3": "80×235 cm", "D7": "90×235 cm", "D8": "75×235 cm", "D4": "90×235 cm", "D5": "85×235 cm", "D6": "90×235 cm", "D9": "120×235 cm", "D10": "90×235 cm", "D11": "70×235 cm", "D12": "100×210 cm", "D13": "75×235 cm", "Da": "120×200 cm", "Db": "60×80 cm", "Dc": "120×235 cm", "Dd": "190×235 cm", "Df": "280×240 cm", "W4": "60×180 cm", "W5": "60×180 cm", "W7": "105×175 cm", "W3": "60×180 cm", "W6": "90×120 cm", "W1": "60×245 cm", "W2": "60×180 cm", "IW1": "130×50 cm", "De": "230×200 cm", "IW2": "660×140 cm", "W15": "145×60 cm", "W21": "270×110 cm", "W16": "105×275 cm", "W17": "280×235 cm", "W18": "65×135 cm", "W19": "430×125 cm", "W20": "105×230 cm", "W8": "45×120 cm", "W9": "125×180 cm", "W10": "75×235 cm", "W11": "90×90 cm", "W12": "175×160 cm", "W13": "300×185 cm", "W14": "180×120 cm", "DW10": "550×245 cm", "DW1": "200×275 cm", "DW2": "300×230 cm", "DW3": "70×235 cm", "DW4": "110×275 cm", "DW5": "200×275 cm", "DW6": "150×275 cm", "DW7": "185×275 cm", "DW8": "200×275 cm", "DW9": "540×275 cm", "DW11": "270×230 cm", "DW12": "160×275 cm", "DW13": "100×275 cm", "DWa": "380×240 cm", "DWb": "390×275 cm"}; // A6 門窗表 寬×高
+function opsFor(S,ops){
+ if(!ops)return [];
+ const vx=Math.abs(S.x1-S.x2)<.01,vz=Math.abs(S.z1-S.z2)<.01;
+ return ops.filter(o=>{
+  if(o.ax=='x'){if(!vx||Math.abs(S.x1-o.v)>.05)return false;return Math.min(o.b,Math.max(S.z1,S.z2))-Math.max(o.a,Math.min(S.z1,S.z2))>.1}
+  if(!vz||Math.abs(S.z1-o.v)>.05)return false;return Math.min(o.b,Math.max(S.x1,S.x2))-Math.max(o.a,Math.min(S.x1,S.x2))>.1;
+ });
+}
+function openWall(g,S,y0,h,ops,core){
+ const yTop=y0+h-.15,yb=y0+h-.65,L=Math.hypot(S.x2-S.x1,S.z2-S.z1),ux=(S.x2-S.x1)/L,uz=(S.z2-S.z1)/L,pm=core?M.panel2:M.panel;
+ const loc=ops.map(o=>{
+  const p=o.ax=='x'?[(o.a-S.z1)/uz,(o.b-S.z1)/uz]:[(o.a-S.x1)/ux,(o.b-S.x1)/ux];
+  return {...o,u1:Math.max(0,Math.min(...p)),u2:Math.min(L,Math.max(...p)),y1:y0+o.s,y2:Math.min(y0+o.t,yb-.03)};
+ });
+ along(g,S,0,L,-.18,0,yb,yTop,pm,'wall',WLB);
+ const cuts=[...new Set([0,L,...loc.flatMap(o=>[o.u1,o.u2])])].sort((a,b)=>a-b);
+ for(let i=0;i<cuts.length-1;i++){
+  const a=cuts[i],b=cuts[i+1];if(b-a<.005)continue;const m=(a+b)/2;
+  const here=loc.filter(o=>o.u1<m&&o.u2>m).sort((p,q)=>p.y1-q.y1);let cur=y0;
+  for(const o of here){if(o.y1>cur+.005)along(g,S,a,b,-.18,0,cur,o.y1,pm,'wall',WL);cur=Math.max(cur,o.y2)}
+  if(yb>cur+.005)along(g,S,a,b,-.18,0,cur,yb,pm,'wall',WL);
+ }
+ for(const o of loc){
+  const sz=WSZ[o.tag]?`・${WSZ[o.tag]}`:'';
+  const why=o.src=='A2'?'（位置依 A2 平面圖，高度依剖面圖）':o.src=='A2h'?'（位置依 A2 平面圖，高度依 A6 門窗表推算）':o.est?'（位置推估）':'（依剖面圖）';
+  const info=`${o.tag||KN[o.k]}・${KN[o.k]}${sz}・窗台 +${Math.round(o.s*100)} / 窗頂 +${Math.round(o.t*100)} cm${why}`;
+  const {u1:a,u2:b,y1,y2}=o,fw=.05;
+  along(g,S,a+fw,b-fw,-.12,-.1,y1+fw,y2-fw,M.glass,'wall',info);
+  along(g,S,a,a+fw,-.16,-.04,y1,y2,M.frame,'wall',info);along(g,S,b-fw,b,-.16,-.04,y1,y2,M.frame,'wall',info);
+  along(g,S,a,b,-.16,-.04,y1,y1+fw,M.frame,'wall',info);along(g,S,a,b,-.16,-.04,y2-fw,y2,M.frame,'wall',info);
+  if(o.k!='f'){const n=Math.max(1,Math.round((b-a)/1.2));for(let j=1;j<=n;j++){const u=a+(b-a)*j/(n+1);
+   along(g,S,u-.02,u+.02,-.17,-.03,y1,y2,M.frame,'wall',info)}}
+  if(o.tag){const sp=sprite(o.tag,.38),u=(a+b)/2;sp.material.depthTest=true;
+   sp.position.set(S.x1+ux*u+S.nx*(.35+WO),y2+.2,S.z1+uz*u+S.nz*.35);sp.userData={cat:'tag'};g.add(sp)}
+ }
+}
+
+/* exterior wall with modules */
+function walls(g,segs,y0,h,fi,opt={}){
+ const yTop=y0+h-.15,yb=y0+h-.65;
+ segs.forEach((S,si)=>{
+  WO=0;if(!opt.glassAll){const L0=Math.hypot(S.x2-S.x1,S.z2-S.z1),off=segOff(S,F[fi].id);stripCut(g,S,0,L0,0,off,y0-.15,y0,M.slab,'slab','樓板邊緣（埋入外牆）');WO=off}
+  const so=opsFor(S,opt.op);if(so.length){openWall(g,S,y0,h,so,opt.core);return}
+  const L=Math.hypot(S.x2-S.x1,S.z2-S.z1),n=Math.max(1,Math.round(L/(opt.mod||1.55))),w=L/n;
+  for(let i=0;i<n;i++){
+   const a=i*w+.0025,b=(i+1)*w-.0025,mx=(S.x1+S.x2)/2+S.nx*.3,mz=(S.z1+S.z2)/2+S.nz*.3;
+   let st;
+   if(opt.core){st=opt.a2?'solid':(i%3==1)?'slot':'solid'}
+   else if(opt.a2)st='solid';
+   else if(opt.glassAll)st='glass';
+   else if(opt.bal&&inR(opt.bal,mx,mz))st='glass';
+   else{
+    const r=rnd(fi,si,i),f=S.nz<0?[.5,.85]:S.nz>0?[.45,.8]:S.nx<0?[.22,.72]:[.08,.5];
+    st=r<f[0]?'glass':r<f[1]?'win':'solid';
+   }
+   const pm=opt.core?M.panel2:M.panel;
+   if(st=='solid'){(opt.core?stripCut:along)(g,S,a,b,-.18,0,y0,yTop,pm,'wall',WL);continue}
+   along(g,S,a,b,-.18,0,yb,yTop,pm,'wall',WLB);
+   if(st=='glass'){
+    along(g,S,a+.05,b-.05,-.1,-.08,y0,yb-.05,M.glass,'wall','落地玻璃門窗');
+    along(g,S,a,a+.05,-.14,-.02,y0,yb,M.frame,'wall','鋁框');
+    along(g,S,b-.05,b,-.14,-.02,y0,yb,M.frame,'wall','鋁框');
+    along(g,S,a,b,-.14,-.02,yb-.05,yb,M.frame,'wall','鋁框');
+   }else if(st=='win'){
+    along(g,S,a,b,-.18,0,y0,y0+.9,pm,'wall',WL);
+    const sd=Math.min(.32,(b-a)*.2);
+    along(g,S,a,a+sd,-.18,0,y0+.9,yb,pm,'wall',WL);
+    along(g,S,b-sd,b,-.18,0,y0+.9,yb,pm,'wall',WL);
+    along(g,S,a+sd,b-sd,-.12,-.1,y0+.9,yb,M.glass,'wall','窗（FIX／推射）');
+    along(g,S,a+sd,b-sd,-.16,-.04,y0+.9,y0+.95,M.frame,'wall','鋁框');
+    along(g,S,(a+b)/2-.025,(a+b)/2+.025,-.16,-.04,y0+.9,yb,M.frame,'wall','鋁框');
+   }else{ // slot
+    along(g,S,a,b,-.18,0,y0,yb,pm,'wall','梯間 '+WL);
+    along(g,S,a+(b-a)*.38,b-(b-a)*.38,-.19,.01,y0+.3,yb-.1,M.glass,'wall','採光窗');
+   }
+  }
+ });
+ WO=0;
+}
+
+/* 陽台自由邊：欄杆 A（FL＋1.10，A4-06 詳2）＋板緣飾帶（A3-01/03 仿石塗料，下緣封到邊梁梁底下，遮蔽陽台邊梁） */
+/* 陽台天花（A7）若低於飾帶下緣，飾帶與封底板一併下降到天花高度，避免天花板外緣懸空外露 */
+function ceilLow(fid,S,a,b,yb){const L=Math.hypot(S.x2-S.x1,S.z2-S.z1),ux=(S.x2-S.x1)/L,uz=(S.z2-S.z1)/L;let m=yb;
+ for(let t=a+.05;t<b;t+=.2)for(const k of [.08,.25]){const px=S.x1+ux*t-S.nx*k,pz=S.z1+uz*t-S.nz*k;
+  for(const r of CL2[fid]||[])if(px>r[0]&&px<r[2]&&pz>r[1]&&pz<r[3]&&r[4]<m&&r[4]>yb-.8)m=r[4]}
+ return m}
+function balEdge(g,f,y){
+ let segs=outline(f.bal,f.enc.concat([CORE]));
+ if(f.id=='4F')segs=segs.filter(S=>!(Math.min(S.x1,S.x2)>-.05&&Math.max(S.x1,S.x2)<6.05&&Math.min(S.z1,S.z2)>-.85&&Math.max(S.z1,S.z2)<1.6));   // 408：RC 圍牆
+ if(f.id=='4F'||f.id=='5F')segs=segs.filter(S=>!(Math.abs(S.x1-8.3)<.01&&Math.abs(S.x2-8.3)<.01));
+ if(f.id=='2F'||f.id=='3F'){segs=segs.filter(S=>!(Math.abs(S.z1-14.9)<.01&&Math.abs(S.z2-14.9)<.01));   // 214／308 南緣為 C 線全高外牆（A3-03 南向、A2-02）
+  if(f.id=='3F')segs=segs.filter(S=>!(Math.abs(S.x1-8.6)<.01&&Math.abs(S.x2-8.6)<.01&&Math.max(S.z1,S.z2)<.05));   // 309 東端 x8.6 短邊貼梯間牆角，不做飾帶（r14）
+  const x1=f.id=='2F'?4.40:3.00;box(g,x1,y-.15,15.07,6.35,y+3.45,15.25,M.panel,'wall',(f.id=='2F'?'214':'308')+' 陽台南緣 C 線外牆 t15・仿石塗料（A3-03 南向整面實牆；冷氣機位）')}   // 409／506 東側為電梯井牆（A2）
+ const inFr=S=>f.id=='5F'&&Math.max(S.x1,S.x2)<6.31&&Math.min(S.z1,S.z2)<1.56&&Math.max(S.z1,S.z2)<1.56;   // 5F 位於 +1675 構架立板內：不做飾帶，翻邊做在板內側
+ rails(g,segs,y,1.25,S=>inFr(S)?.045:.06-segOff(S,f.id),'A',{b0:.25});   // A4-06 詳2：翻邊頂（完成面＋10）起 10＋100
+ for(const S of segs.filter(inFr)){const L=Math.hypot(S.x2-S.x1,S.z2-S.z1);along(g,S,0,L,-.15,0,y,y+.15,M.panel,'wall','陽台 RC 翻邊 15（完成面起 10）・欄杆 A 立於其上（+1675 構架立板內側，立板在欄杆高度是否開口待 RFI）')}
+ for(const S of segs){if(inFr(S))continue;const L=Math.hypot(S.x2-S.x1,S.z2-S.z1),ux=(S.x2-S.x1)/L,uz=(S.z2-S.z1)/L;
+  let d=.3;for(const B of BR)if(B.g===g){const bl=Math.hypot(B.x2-B.x1,B.z2-B.z1);if(bl<.3)continue;
+   const par=Math.abs(((B.x2-B.x1)*ux+(B.z2-B.z1)*uz)/bl)>.98,dist=Math.abs((B.x1-S.x1)*S.nx+(B.z1-S.z1)*S.nz);
+   if(par&&dist<.35)d=Math.max(d,B.sz[0])}
+  const fb=F[F.indexOf(f)-1],bot=fb?ceilLow(fb.id,S,0,L,y-.15-d-.03):y-.15-d-.03;
+  const off=segOff(S,f.id),vx=Math.abs(S.x1-S.x2)<1e-6,eo=(px,pz)=>vx?lineOff('z',pz,f.id):lineOff('x',px,f.id);   // 轉角延伸量＝相鄰正交線的外皮偏移
+  let e1=eo(S.x1,S.z1),e2=eo(S.x2,S.z2);
+  if(f.id=='3F'&&!vx&&Math.abs(S.z1+.3)<.01){if(S.x2>S.x1)e2=.12;else e1=.12}   // 309 北緣東端收在 x8.72（與 3F 雨遮東封板成轉角）
+  along(g,S,-e1,L+e2,0,off,bot,y,M.panel,'wall',`陽台板緣飾帶 H${Math.round((y+.15-bot)*100)} 仿石塗料・外皮與上下層外牆齊平（A3-01／03；板緣封實，遮蔽陽台邊梁，下緣封至梁底下）`);
+  along(g,S,-e1,L+e2,off-.18,off,y,y+.15,M.panel,'wall','陽台板緣 RC 翻邊 寬 18（含仿石塗料）・頂＝完成面＋10（FL＋15）・欄杆 A 立柱錨定於翻邊中心（A4-06 詳1／2）・外緣滴水');
+  along(g,S,0,L,-.12,0,bot,bot+.02,M.panel,'wall','陽台邊梁封底板');
+ }
+}
+
+/* 陽台頂緣飾帶（BIM R2）：陽台上方為上一層樓板、但上一層同一線不是陽台自由邊時，於上層邊梁外側加飾帶（A3 外牆連續） */
+function headBands(){
+ for(let i=1;i<F.length-1;i++){const f=F[i],u=F[i+1];if(!f.bal||!f.bal.length||!u.enc)continue;
+  const g=G[i+1],UR=u.enc.concat(u.bal||[],[CORE]),useg=u.bal&&u.bal.length?outline(u.bal,u.enc.concat([CORE])):[];
+  for(const S of outline(f.bal,f.enc.concat([CORE]))){const L=Math.hypot(S.x2-S.x1,S.z2-S.z1),ux=(S.x2-S.x1)/L,uz=(S.z2-S.z1)/L;
+   for(let a=0;a<L-.05;a+=.5){const b=Math.min(L,a+.5),m=(a+b)/2,px=S.x1+ux*m,pz=S.z1+uz*m;
+    if(!inRects(UR,px-S.nx*.1,pz-S.nz*.1)||inRects(UR,px+S.nx*.1,pz+S.nz*.1))continue;   // 上層無樓板，或上層牆另有外牆
+    if(useg.some(T2=>{const l2=Math.hypot(T2.x2-T2.x1,T2.z2-T2.z1);const t=((px-T2.x1)*(T2.x2-T2.x1)+(pz-T2.z1)*(T2.z2-T2.z1))/l2/l2;
+      return t>=0&&t<=1&&Math.abs((px-T2.x1)*T2.nx+(pz-T2.z1)*T2.nz)<.05}))continue;   // 上層同線已有陽台飾帶
+    let d=.3;for(const B of BR)if(B.g===g){const bl=Math.hypot(B.x2-B.x1,B.z2-B.z1);if(bl<.3)continue;
+     if(Math.abs(((B.x2-B.x1)*ux+(B.z2-B.z1)*uz)/bl)>.98&&Math.abs((B.x1-S.x1)*S.nx+(B.z1-S.z1)*S.nz)<.35)d=Math.max(d,B.sz[0])}
+    const yb=ceilLow(f.id,S,a,b,u.y-.15-d-.03);
+    const off=segOff(S,u.id);
+    along(g,S,a,b,0,off,yb,u.y,M.panel,'wall','陽台頂緣飾帶・仿石塗料・外皮與上層外牆齊平（遮蔽陽台上方邊梁；A3 外牆連續）');
+    along(g,S,a,b,-.12,0,yb,yb+.02,M.panel,'wall','邊梁封底板');
+   }}
+ }
+}
+/* railings */
+/* 欄杆型式（A4-06 詳2～5、A4-07 詳1～4）：pk＝直柵斷面 [沿欄杆向, 垂直向]、p＝間距、b0＝底部淨空 */
+const MWOOD=mat(0x8a5a33,{roughness:.7}),MMESH=mat(0x5d636a,{transparent:true,opacity:.55,metalness:.4,roughness:.5});
+const RT={
+ A:{pk:[.01,.05],p:.10,b0:.10,cap:[.05,.01],info:'欄杆 A・不鏽鋼烤漆扁管直柵 50×10×1.2t @10（淨距 9）・立於板緣 RC 翻邊中心；依 A4-06 詳2 量法：翻邊頂＝止滑磁磚完成面＋10，自翻邊頂起 10（底部淨空）＋100，頂＝完成面＋120＝FL＋125（完成面 FL＋5，A4-06 詳1 2F +365）（A4-06 詳1／2、A3）'},
+ B:{pk:[.01,.03],p:.10,b0:.10,cap:[.06,.03],wood:1,info:'欄杆 B・30×10×1.2t 不鏽鋼烤漆扁管直柵＋實木頂蓋 T=3＋實木扶手 T=3（鋁件固定於 80 cm）・10＋70＋30＝110（A4-06 詳3）'},
+ C:{pk:null,round:.03,info:'欄杆 C・不鏽鋼烤漆圓管 ø3 cm，鎖於採光井 RC 矮牆外側，頂 FL＋85（A4-06 詳4／5）'},
+ D:{pk:[.0127,.0127],p:.10,b0:.10,cap:[.038,.038],info:'欄杆 D・不鏽鋼烤漆圓管扶手＋1/2" 不鏽鋼烤漆圓管直柵，立於 15×15 cm 墩座（水泥粉光刷漆），墩座與女兒牆間 W=30 淺溝；頂 +1895（A4-07 詳2）'},
+ G:{pk:[.03,.009],p:.23,b0:.02,cap:[.06,.03],wood:1,info:'乙梯扶手・烤漆鋼板立柱 T9×B30 每階 1 支（焊於梯側板）＋實木扶手 T=3，高 110（A5-01 詳5／6）'},
+ E:{pk:[.01,.05],p:.10,b0:.10,cap:[.05,.01],info:'欄杆 E・不鏽鋼烤漆扁管直柵，自 RFL2 完成面起 110，下有 25 cm RC 矮牆（A4-07 詳3／4）'}};
+function rails(g,segs,y,H=1.1,ins0=0,ty='A',opt={}){
+ const R=RT[ty],bal=g.userData.bal||(g.userData.bal={}),IN=S=>typeof ins0=='function'?ins0(S):ins0;
+ const jn=(S,px,pz,ux,uz)=>{for(const T2 of segs){if(T2===S)continue;   // 轉角接續：另一段在同端點且正交 → 回傳本段中心線至對方中心線的延伸量
+   if(!((Math.hypot(T2.x1-px,T2.z1-pz)<.02)||(Math.hypot(T2.x2-px,T2.z2-pz)<.02)))continue;
+   const d=ux*T2.nx+uz*T2.nz;if(Math.abs(d)<.9)continue;return (-IN(T2)-.03)*d}return null};
+ for(let S of segs){
+  const ins=IN(S),b0=opt.b0??R.b0;
+  const L0=Math.hypot(S.x2-S.x1,S.z2-S.z1),ux=(S.x2-S.x1)/L0,uz=(S.z2-S.z1)/L0;
+  const j1=jn(S,S.x1,S.z1,ux,uz),j2=jn(S,S.x2,S.z2,ux,uz),A0=j1==null?0:j1,B0=L0+(j2==null?0:j2);
+  if(A0||B0!=L0)S={...S,x1:S.x1+ux*A0,z1:S.z1+uz*A0,x2:S.x1+ux*B0,z2:S.z1+uz*B0};
+  const L=Math.hypot(S.x2-S.x1,S.z2-S.z1),cx1=j1==null?0:R.cap?.[0]/2||0,cx2=j2==null?0:R.cap?.[0]/2||0;
+  if(R.round){const r=R.round;along(g,S,0,L,-r-ins,-ins,y+H-r,y+H,M.frame,'rail',R.info);
+   for(let u=.6;u<L;u+=1.2)along(g,S,u-.015,u+.015,-r-ins,-ins,y+.30,y+H,M.frame,'rail',R.info);continue}
+  const [cw,ch]=R.cap,mid=-ins-.03;
+  along(g,S,-cx1,L+cx2,mid-cw/2,mid+cw/2,y+H-ch,y+H,R.wood?MWOOD:M.frame,'rail',R.info+(R.wood?'（實木頂蓋）':'')+(j1!=null||j2!=null?'・轉角頂部橫桿連續交接（同一轉角柱）':''));
+  along(g,S,-cx1,L+cx2,mid-R.pk[1]/2,mid+R.pk[1]/2,y+b0-.01,y+b0,M.frame,'rail',R.info);
+  if(ty!='G'){const np=Math.max(1,Math.ceil(L/1.0));for(let j=0;j<=np;j++){const u=Math.min(L-.025,Math.max(.025,j*L/np));
+   along(g,S,u-.025,u+.025,mid-.005,mid+.005,y+Math.max(0,b0-.10),y+H-ch,M.frame,'rail',R.info+'・立柱 50×10 @≤100 cm（含端部、轉角；50×150 底板＋2-M10 化學錨栓）')}}
+  if(R.wood)along(g,S,0,L,mid-.09,mid-.04,y+.80,y+.83,MWOOD,'rail',R.info+'（實木扶手 T=3）');
+  const n=Math.floor(L/R.p),a=(bal[ty]||(bal[ty]=[]));
+  for(let i=1;i<=n;i++){const u=Math.min(L-.01,(L-n*R.p)/2+(i-.5)*R.p);
+   a.push([S.x1+ux*u+S.nx*mid,y+b0+(H-ch-b0)/2,S.z1+uz*u+S.nz*mid,H-ch-b0,Math.abs(ux)>.5])}
+ }
+}
+/* 欄杆 F：505 天井開口網板（A4-07 詳1）：50×10 扁管框＋3 cm 角鐵＋鐵網烤漆，鎖於女兒牆屋面側；底距完成面 20、高 90 */
+function railF(g,segs,yb){const I='欄杆 F・50×10×1.2t 不鏽鋼烤漆扁管框＋3 cm 角鐵烤漆＋鐵網烤漆；以 20×10 cm 烤漆鋼板鎖固於女兒牆屋面側；網板底距完成面 20、高 90，頂 +1895（A4-07 詳1）';
+ for(const S of segs){const L=Math.hypot(S.x2-S.x1,S.z2-S.z1);
+  along(g,S,-.15,L+.15,-.255,-.245,yb+.20,yb+1.10,MMESH,'rail',I);
+  for(const [y1,y2] of [[yb+.20,yb+.25],[yb+1.05,yb+1.10]])along(g,S,-.15,L+.15,-.26,-.21,y1,y2,M.frame,'rail',I);
+  for(let u=-.15;u<=L+.15;u+=1.2)along(g,S,u-.005,u+.005,-.26,-.21,yb+.20,yb+1.10,M.frame,'rail',I)}}
+function finishRails(g){
+ const B=g.userData.bal;if(!B)return;
+ for(const ty in B){const b=B[ty];if(!b.length)continue;const R=RT[ty];
+  const geo=ty=='D'?new T.CylinderGeometry(R.pk[0]/2,R.pk[0]/2,1,8):new T.BoxGeometry(1,1,1);
+  const im=new T.InstancedMesh(geo,M.frame,b.length),m=new T.Matrix4();
+  b.forEach((p,i)=>{const sx=ty=='D'?1:(p[4]?R.pk[0]:R.pk[1]),sz=ty=='D'?1:(p[4]?R.pk[1]:R.pk[0]);m.makeScale(sx,p[3],sz);m.setPosition(p[0],p[1],p[2]);im.setMatrixAt(i,m)});
+  im.castShadow=true;im.userData={cat:'rail',info:R.info+`・直柵 ${b.length} 支`};g.add(im)}
+}
+
+function slab(g,rects,y,t,info,m=M.slab,cat='slab'){for(const r of rects)box(g,r[0],y-t,r[1],r[2],y,r[3],m,cat,info)}
+/* 鋼承板樓板（S3-08 詳21／22）：鍍鋅鋼承板 TYPE 3W HI-FORM T=1.5 mm、肋高 76、頂版 74 mm；肋向示意（沿 z），實際依鋼承板施工圖 */
+const MDECK=mat(0xa7aeb3,{metalness:.55,roughness:.4});
+const DPI='鍍鋅鋼承板 TYPE 3W HI-FORM T=1.5 mm・肋高 76 mm・肋內 2-#4・與鋼梁以剪力釘 16φ×110L@300 植焊（S3-08 詳21～23）・肋向為示意，依鋼承板施工圖';
+function deckSlab(g,rects,y,t,info){
+ const dh=.076;
+ for(const r of rects){
+  box(g,r[0],y-t+dh,r[1],r[2],y,r[3],M.slab,'slab',info+'・混凝土 4000 psi・肋上頂版 '+Math.round((t-dh)*1000)+' mm・上層筋 #4@15 雙向（S3-08 詳21）');
+  const W=r[2]-r[0],D=r[3]-r[1];if(W<.05||D<.05)continue;
+  const sh=new T.Shape(),P=.3,n=Math.max(1,Math.round(W/P)),p=W/n,k=p/.3;
+  sh.moveTo(0,dh+.002);sh.lineTo(0,dh);
+  for(let i=0;i<n;i++){const x=i*p;sh.lineTo(x+.065*k,dh);sh.lineTo(x+.09*k,0);sh.lineTo(x+.21*k,0);sh.lineTo(x+.235*k,dh);sh.lineTo(x+p,dh)}
+  sh.lineTo(W,dh+.002);sh.lineTo(0,dh+.002);
+  const geo=new T.ExtrudeGeometry(sh,{depth:D,bevelEnabled:false});
+  const o=new T.Mesh(geo,MDECK);o.position.set(r[0],y-t,r[1]);o.castShadow=o.receiveShadow=true;
+  o.userData={cat:'deck',info:DPI};g.add(o);
+ }
+}
+
+/* steel beams under a slab level */
+function beams(g,rects,y){
+ const seen=new Set(),top=y-.15;
+ const add=(x1,z1,x2,z2,sz,info)=>{const k=[x1,z1,x2,z2].map(v=>v.toFixed(2))+'';if(seen.has(k))return;seen.add(k);hBeam(g,x1,z1,x2,z2,top,sz,info)};
+ for(const r of rects){
+  const [x1,z1,x2,z2]=r,dx=x2-x1,dz=z2-z1;
+  if(dx<.9||dz<.9)continue;
+  const SB1=[.5,.2,.01,.016],SB2=[.4,.2,.008,.013],Sb1=[.3,.15,.0065,.009];
+  add(x1,z1,x2,z1,SB2,'鋼梁 SB2・H-400×200×8×13');add(x1,z2,x2,z2,SB2,'鋼梁 SB2・H-400×200×8×13');
+  const zs=dz>8?SB1:SB2,zi=dz>8?'鋼梁 SB1・H-500×200×10×16':'鋼梁 SB2・H-400×200×8×13';
+  add(x1,z1,x1,z2,zs,zi);add(x2,z1,x2,z2,zs,zi);
+  if(dx>=2.5&&dz>=2.5){const n=Math.round(dz/2.1);for(let i=1;i<n;i++){const z=z1+dz*i/n;add(x1,z,x2,z,Sb1,'小梁 Sb1・H-300×150×6.5×9')}}
+ }
+}
+
+/* ---------- beam schedule from S1-01 / S1-02 ---------- */
+const SEC={SB1:[.5,.2,.01,.016,'H-500×200×10×16'],SB2:[.4,.2,.008,.013,'H-400×200×8×13'],Sb4:[.4,.2,.008,.013,'H-400×200×8×13'],
+ SB3:[.3,.15,.0065,.009,'H-300×150×6.5×9'],Sb1:[.3,.15,.0065,.009,'H-300×150×6.5×9'],Sb2:[.35,.175,.007,.011,'H-350×175×7×11'],Sb5:[.2,.1,.0055,.008,'H-200×100×5.5×8']};
+const KIND={SB1:'大梁',SB2:'大梁',SB3:'大梁',Sb1:'小梁',Sb2:'小梁',Sb4:'小梁',Sb5:'樓梯小梁'};
+// [x1,z1,x2,z2,section,drop(m),note]
+const MAIN=['SB2:0,0,0,4.5','SB2:6,0,6,4.5','SB2:0,4.5,6,4.5','SB2:6,4.5,10.65,4.5','SB2:0,14.9,6,14.9','SB1:0,4.5,0,14.9','SB1:6,4.5,6,14.9',
+ 'SB2:8.6,0,10.65,0','SB2:10.65,0,10.65,4.5','SB3:8.6,4.5,8.6,6.6','SB3:10.65,4.5,10.65,6.6','SB3:8.6,6.6,10.65,6.6','Sb1:8.6,3.2,10.65,3.2'];
+/* beam layout read from S1 結構平面圖 DXF (1150409): each floor's beam lines + labels */
+const BM={
+ '2F':['SB2:-0.1,0,-0.1,4.5','SB2:6,0,6,4.46','SB2:10.75,0,10.75,4.46','SB2:6,-0.1,10.65,-0.1','SB2:0,4.5,6,4.5','SB2:6.1,4.46,10.65,4.46','SB1:-0.1,4.5,-0.1,14.9','SB1:6.1,4.5,6.1,14.9','SB2:0,15,6,15','Sb2:8.41,-0.1,8.41,4.46','Sb1:-0.1,2.3,6,2.3','Sb1:6,2.3,8.41,2.3','Sb1:8.41,3.22,10.75,3.22','Sb1:-0.1,6.62,6.1,6.62','SB3:6.1,6.62,8.57,6.62','SB3:8.6,6.62,10.75,6.62','SB3:10.77,4.5,10.77,6.6','SB3:8.58,4.46,8.58,6.6','SB3:8.57,6.62,8.57,7.66','Sb1:6.1,7.58,8.57,7.58','Sb1:-0.1,11.15,6.1,11.15','Sb1:-0.1,13.37,6.1,13.37','Sb1:-0.1,8.89,6.1,8.89','SB2:0,-0.1,6,-0.1','Sb1:1.7,-1.35,1.7,-0.1','Sb1:8.41,-1.35,8.41,-0.1','Sb1:1.7,-1.28,8.41,-1.28'],
+ '3F':['SB2:0,-0.1,6,-0.1','SB2:-0.1,0,-0.1,4.5','SB2:6.1,0,6.1,4.46','SB2:10.75,0,10.75,4.46','SB2:6,-0.1,10.65,-0.1','SB2:0,4.5,6,4.5','SB2:6.1,4.46,10.65,4.46','SB1:-0.1,4.5,-0.1,14.9','SB1:6.1,4.5,6.1,14.9','SB2:0,15,6,15','Sb2:8.6,-0.1,8.6,4.46','Sb1:-0.1,2.3,6.1,2.3','Sb1:6.1,2.3,8.6,2.3','Sb1:8.6,3.22,10.75,3.22','Sb1:-0.1,6.62,6.1,6.62','SB3:6.1,6.62,8.57,6.62','SB3:8.6,6.62,10.75,6.62','SB3:10.77,4.5,10.77,6.6','SB3:8.58,4.46,8.58,6.6','SB3:8.57,6.62,8.57,7.66','Sb1:6.1,7.58,8.57,7.58','Sb1:8.57,-1.35,8.57,-0.1','Sb1:-0.1,11.15,6.1,11.15','Sb1:-0.1,13.37,6.1,13.37','Sb1:-0.1,8.89,6.1,8.89'],
+ '4F':['Sb1:-0.1,-0.78,6.1,-0.78','SB2:-0.1,1.55,6.1,1.55','SB2:0,4.5,6,4.5','SB2:-0.1,0,-0.1,4.5','SB2:6.1,0.12,6.1,4.45','SB2:6.1,4.45,10.65,4.45','SB1:-0.1,4.5,-0.1,14.9','SB1:6.1,4.5,6.1,14.9','Sb1:-0.1,6.62,6.1,6.62','Sb1:-0.1,11.15,6.1,11.15','Sb1:-0.1,12.82,6.1,12.82','Sb1:-0.1,8.89,6.1,8.89','SB2:0,15,6,15','SB3:8.6,6.62,10.75,6.62','SB3:10.77,4.5,10.77,6.6','SB3:8.58,4.45,8.58,6.6','Sb1:8.6,3.22,10.75,3.22','SB2:8.6,0.12,8.6,4.45','SB2:10.75,0,10.75,4.45','SB3:6.1,0.12,8.6,0.12','Sb1:6.1,1.37,8.6,1.37','SB2:6.1,-0.85,6.1,0','SB2:-0.1,-0.85,-0.1,0','Sb1:6.1,5.52,8.58,5.52'],
+ '5F':['SB2:6.1,-0.85,6.1,1.55','SB2:6.1,1.55,6.1,4.45','SB2:6.1,4.45,10.65,4.45','SB1:6.1,4.5,6.1,14.9','SB3:8.6,6.62,10.75,6.62','SB3:10.77,4.5,10.77,6.6','SB3:8.58,4.45,8.58,6.6','Sb1:8.6,3.22,10.75,3.22','Sb1:6.1,5.52,8.58,5.52','SB2:8.6,0.12,8.6,4.45','SB2:10.75,0,10.75,4.45','Sb1:6.1,0.12,8.6,0.12','Sb1:6.1,2.97,8.6,2.97','SB2:0,15,6,15:-0.65:−90，S1-02 降板結構面 +1375（建築完成 +1385）','Sb1:-0.1,12.82,6.1,12.82:-0.65:−90，S1-02 降板結構面 +1375（建築完成 +1385）','SB2:0,4.5,6,4.5','SB2:-0.1,1.55,6.1,1.55','SB1:-0.1,4.5,-0.1,14.9','SB2:-0.1,1.55,-0.1,4.5','Sb4:1.1,1.55,1.1,4.5','Sb1:4.42,-0.85,4.42,1.55','Sb1:4.42,-0.7,6.1,-0.7','Sb1:5.8,12.82,5.8,15:-0.65:−90，S1-02 降板結構面 +1375（建築完成 +1385）','Sb1:0.16,12.82,0.16,15:-0.65:−90，S1-02 降板結構面 +1375（建築完成 +1385）','Sb1:-0.1,6.07,6.1,6.07','Sb1:-0.1,8.89,6.1,8.89','Sb1:4.42,1.55,4.42,4.5','Sb1:-0.1,-0.85,-0.1,1.55','Sb1:-0.1,-0.7,4.42,-0.7'],
+ 'RF':['SB2:6.1,1.55,6.1,4.5','SB1:6.1,4.63,6.1,14.9','SB3:8.6,6.63,10.75,6.63:1.05','SB3:10.78,4.5,10.78,6.6:1.05','Sb1:8.6,3.38,10.75,3.38:1.05','SB2:8.6,-0.1,8.6,6.6:1.05','SB2:8.6,-0.1,8.6,6.6','SB2:10.75,0,10.75,4.5:1.05','Sb1:6.1,1.55,8.6,1.55','Sb1:6.1,3.3,8.6,3.3','Sb1:1.1,6.08,6.1,6.08','Sb1:1.1,8.78,6.1,8.78','Sb1:1.1,11.86,6.1,11.86','SB2:1.1,4.5,6,4.5','SB2:1.1,1.55,6,1.55','SB1:1.1,4.5,1.1,15','Sb1:-0.32,6.08,1.1,6.08:懸臂端依建築外緣縮至 −0.32，結構 S1-03 為 −0.70，待 RFI','SB2:1.1,1.55,1.1,4.5','Sb1:1.1,3.3,6.1,3.3','Sb1:-0.32,8.78,1.1,8.78:懸臂端依建築外緣縮至 −0.32，結構 S1-03 為 −0.70，待 RFI','Sb1:-0.32,11.86,1.1,11.86:懸臂端依建築外緣縮至 −0.32，結構 S1-03 為 −0.70，待 RFI','SB2:1.1,15,6,15','Sb1:4.88,6.08,4.88,8.78','SB2:-0.32,15,1.1,15:懸臂端依建築外緣縮至 −0.32，結構 S1-03 為 −0.70，待 RFI','Sb1:6.1,4.63,8.6,4.63'],
+ 'TOP':['SB3:8.6,6.63,10.75,6.63','SB2:8.6,-0.1,8.6,6.6','SB3:8.6,-0.1,10.65,-0.1','SB2:10.75,0,10.75,6.6']
+};
+
+function beamList(g,list,y){
+ for(const e of list){
+  const [k,rest,ex,nt]=e.split(':'),[x1,z1,x2,z2]=rest.split(',').map(Number),S=SEC[k];
+  const drop=ex&&!isNaN(+ex)?+ex:0,note=nt?'（'+nt+'）':ex&&isNaN(+ex)?'（'+ex+'）':drop?'（'+(drop*100).toFixed(0)+'）':'';
+  hBeam(g,x1,z1,x2,z2,y-.15+drop,S,`${KIND[k]} ${k}${note}・${S[4]}・SN400B`);
+ }
+}
+
+function stairsRC(g,y,h){   // B1 RC 樓梯（A2-01、A4-04；19 級、級高 18.95：西跑 10 級／東跑 9 級，RC 斜版 t15）
+ const rise=h/19,yp=y+10*rise,I='B1 RC 樓梯踏階・級高 18.95 cm（A4-04）',SI='B1 RC 樓梯斜版 t=15 cm';
+ const W=[8.75,9.70],E=[9.80,10.75],d1=.233,d2=.25;
+ for(let i=1;i<=9;i++){const za=3.25-d1*i,zb=za+d1;box(g,W[0],y+rise*(i-1),za,W[1],y+rise*i,zb,M.stair,'stc',I)}
+ box(g,W[0],y+rise*9,1.15,W[1],yp,1.15+.02,M.stair,'stc',I);
+ incl(g,W[0],W[1],3.25,y-.12,1.15,yp-rise-.12,.15,M.stair,'stc',SI);
+ for(let i=1;i<=8;i++){const za=1.15+d2*(i-1);box(g,E[0],yp+rise*(i-1),za,E[1],yp+rise*i,za+d2,M.stair,'stc',I)}
+ incl(g,E[0],E[1],1.15,yp-.12,3.15,y+h-rise-.12,.15,M.stair,'stc',SI);
+ // 中間平台 RC t15（頂 −1.305），C1 柱處東界收至 10.20
+ box(g,8.75,yp-.15,-.15,10.20,yp,.40,M.stair,'plat','B1 樓梯中間平台・RC t=15 cm・頂 −1.305（RC 樓梯，非鋼梯）');
+ box(g,8.75,yp-.15,.40,10.75,yp,1.15,M.stair,'plat','B1 樓梯中间平台・RC t=15 cm・頂 −1.305（RC 樓梯，非鋼梯）'.replace('间','間'));
+ // 梯井扁鋼欄杆（10 cm 梯井）
+ sRail(g,W[1]-.01,3.25,1.15,z=>y+rise*Math.min(10,Math.max(1,Math.ceil((3.25-z)/d1))),1.0);
+ sRail(g,E[0]+.01,1.15,3.15,z=>yp+rise*Math.min(9,Math.max(1,Math.ceil((z-1.15)/d2))),1.0);
+}
+
+/* 梯井扁鋼欄杆（A4-04 詳3／詳5）：直柵 30×10、淨距 ≤10、扶手扁鋼 T10×B30、自踏緣垂直量高 100；Y(z) 為踏緣線 */
+function sRail(g,x,za,zb,Y,H,info){const I=info||'梯井欄杆・扁鋼直柵 30×10、淨距 ≤10 cm、扶手扁鋼 T10×B30、高 100（自踏緣垂直量；A4-04 詳3／詳5）';
+ const z1=Math.min(za,zb),z2=Math.max(za,zb);
+ for(let z=z1+.05;z<z2-.02;z+=.11){const yb=Y(z);box(g,x-.005,yb,z-.015,x+.005,yb+H-.01,z+.015,M.frame,'hwall',I)}
+ incl(g,x-.015,x+.015,za,Y(za)+H-.005,zb,Y(zb)+H-.005,.012,M.frame,'hwall',I)}
+/* inclined plate along z at fixed x-range: centreline from (za,ya) to (zb,yb), depth d measured vertically */
+function incl(g,x1,x2,za,ya,zb,yb,d,m,cat,info){
+ const L=Math.hypot(zb-za,yb-ya),ang=Math.atan2(yb-ya,zb-za),o=new T.Mesh(new T.BoxGeometry(x2-x1,d*Math.cos(ang),L),m);
+ o.position.set((x1+x2)/2,(ya+yb)/2,(za+zb)/2);o.rotation.x=-ang;o.castShadow=o.receiveShadow=true;o.userData={cat,info};g.add(o);return o}
+/* 甲梯 鋼梯（S3-09 詳24）：梯側板 PL-16×300、踏板/踢板 PL-6 折板＋5 cm 混凝土鋪平、平台 PL-6＋5 cm 混凝土＋平台側板 PL-16×300
+   配置依 A4-04：樓層平台(B 側)／梯段水平長 L／中間平台 105 cm(A 側，擱置於平台梁 SB3) */
+const STL={pan:mat(0x4f5a63,{roughness:.6,metalness:.4}),conc:mat(0xbdb8ae)};
+function steelStair(g,y,h,L){
+ // 級數：兩跑等分，使中間平台梁 SB3 梁頂與 S1 標註（+194／+534／+894／+1254／+1652）一致（A2 平面量得兩跑級數差 1 級，待 RFI）
+ const hh=h/2,n=Math.round(hh/.18),rise=hh/n,z0=1.1,z1=z0+L,run=L/(n-1),XW=[[8.70,9.60],[9.70,10.60]];   // 兩跑各寬 90、梯井 10（鋼構 r13x：西側讓開 x 8.6 樓面梁下翼板淨高；圖面 95 待 RFI）
+ const tread=(x1,x2,za,zb,yt,info)=>{box(g,x1,yt-.056,za,x2,yt-.05,zb,STL.pan,'stair','踏板 PL-6（鋼折板）・'+info);box(g,x1,yt-.05,za,x2,yt,zb,STL.conc,'stc','5 cm 混凝土鋪平＋點焊鋼絲網・'+info)};
+ for(let i=1;i<n;i++){
+  let za=z1-run*i,zb=z1-run*(i-1);tread(XW[0][0],XW[0][1],za,zb,y+rise*i,'甲梯第一跑');
+  box(g,XW[0][0],y+rise*(i-1)-.05,zb-.006,XW[0][1],y+rise*i-.05,zb,STL.pan,'stair','踢板 PL-6（鋼折板）');
+  za=z0+run*(i-1);zb=z0+run*i;tread(XW[1][0],XW[1][1],za,zb,y+hh+rise*i,'甲梯第二跑');
+  box(g,XW[1][0],y+hh+rise*(i-1)-.05,za,XW[1][1],y+hh+rise*i-.05,za+.006,STL.pan,'stair','踢板 PL-6（鋼折板）');
+ }
+ box(g,XW[1][0],y+h-rise-.05,z1-.006,XW[1][1],y+h-.05,z1,STL.pan,'stair','踢板 PL-6（鋼折板）');
+ box(g,XW[0][0],y+hh-rise-.05,z0,XW[0][1],y+hh-.05,z0+.006,STL.pan,'stair','踢板 PL-6（鋼折板）');
+ const sInfo='梯側板 PL-16×300（鋼梯斜梁）・上端 PL-16×100×235 接合板＋2N-F10T-M20・S3-09 詳24';
+ for(const [x1,x2] of XW)for(const xe of [x1,x2-.016]){
+  const fl=x1<9.65,ya=fl?y:y+hh,yb=fl?y+hh:y+h,za=fl?z1:z0,zb=fl?z0:z1;
+  incl(g,xe,xe+.016,za,ya+.05,zb,yb+.05-rise,.3,STL.pan,'stair',sInfo)}
+ if(y<1)for(const [x1,x2] of [XW[0]]){   // 梯腳座鈑 PL-16×300×300＋4-M20 錨栓（S3-09 VIEW-A）
+  box(g,x1,y,z1-.3,x2,y+.016,z1,MS,'conn','梯腳座鈑 PL-16×300×300＋4-M20 錨栓（S3-09 詳24 VIEW-A）')}
+ // 中間平台（S3-09 詳24 VIEW-C／E）：頂板 PL-9、板下 PL-6×150 肋 @200（沿 z）、四周 PL-16×300 側板、緣 L-75×75×6、上鋪 5 cm 混凝土＋鋼絲網
+ // 平台梁 SB3 梁頂依 S1；平台北緣擱置於 SB3 上翼板（z −0.165 起）；讓開柱 (10.65,0) 包覆與 (8.6,−0.1) 柱／倒吊柱
+ const yt=y+hh-.056,yc=yt+.009,PI='中間平台頂板 PL-9（擱置於平台梁 SB3 上翼板，擱置 14 cm）・S3-09 詳24 VIEW-C／E';
+ const xw=y<7?8.69:8.72,PR=[[xw,-.165,10.35,.30],[8.70,.30,10.60,z0]];
+ for(const r of PR){box(g,r[0],yt,r[1],r[2],yc,r[3],STL.pan,'stair',PI);box(g,r[0],yc,r[1],r[2],y+hh,r[3],STL.conc,'plat','中間平台 5 cm 混凝土鋪平＋點焊鋼絲網（PL-9 頂板上）')}
+ for(let x=8.80;x<10.56;x+=.20)box(g,x-.003,yt-.15,x>10.35?.30:-.02,x+.003,yt,1.084,STL.pan,'stair','平台加勁肋 PL-6×150 @200（S3-09 詳24 VIEW-C）');
+ box(g,8.70,yt-.30+.059,z0-.016,10.60,y+hh,z0,STL.pan,'stair','平台側板 PL-16×300・S3-09 詳24 VIEW-C');
+ box(g,8.70,yt-.30+.059,.30,8.716,y+hh,z0,STL.pan,'stair','平台側板 PL-16×300（西）・S3-09 詳24');
+ box(g,10.584,yt-.30+.059,.30,10.60,y+hh,z0,STL.pan,'stair','平台側板 PL-16×300（東）・S3-09 詳24');
+ (y>1?deckSlab:slab)(g,[[8.6,z1,10.65,4.6]],y,.15,y>1?'梯廳（樓層平台）DS1':'梯廳（樓層平台）RC 樓版 S1（CS）');
+ // 梯井扁鋼欄杆（取代原「中央扶手牆」；A4-04 詳3／詳5：梯井 10 cm）
+ sRail(g,XW[0][1]-.01,z1,z0,z=>y+rise*Math.min(n,Math.max(1,Math.ceil((z1-z)/run+.001))),1.0);
+ sRail(g,XW[1][0]+.01,z0,z1,z=>y+hh+rise*Math.min(n,Math.max(1,Math.ceil((z-z0)/run+.001))),1.0);
+ hBeam(g,8.6,-.1,10.65,-.1,yt,SEC.SB3,`大梁 SB3（於樓梯底：甲梯中間平台梁，梁頂 +${Math.round(yt*100)}）・H-300×150×6.5×9・SN400B`);
+ return yt;
+}
+const HANG=[.15,.15,.007,.01];
+/* 倒吊柱 (S3-09 詳24「採用倒吊柱支撐平台」)：自上層 A 線梁吊下承托平台梁西端 */
+function hanger(g,x,z,ybot,yGb,gd,gb,gtw,gtf){
+ hCol(g,x,z,ybot,yGb-.016,HANG,1,`倒吊柱 H-150×150×7×10・SN400B（S3-09 詳24 2N.H-150 倒吊柱支撐平台；平台梁西端無柱，待 RFI）・柱心 (${x}, ${z})`);CR[CR.length-1].hanger=1;
+ box(g,x-.1,yGb-.016,z-.1,x+.1,yGb,z+.1,MS,'conn','倒吊柱頂板 PL-16×200×200（鎖於上層梁下翼板）');
+ for(const dx of [-.05,.05])for(const dz of [-.06,.06])bolt(g,'M20','倒吊柱頂板螺栓 F10T-M20・孔徑 φ21.5',.017,x+dx,yGb+gtf/2-.008,z+dz,'y',.016+gtf+.03);
+ for(const da of [-.075,.075])for(const q of [1,-1])box(g,x+da-.006,yGb+gtf,z+Math.min(q*gtw/2,q*gb/2),x+da+.006,yGb+gd-gtf,z+Math.max(q*gtw/2,q*gb/2),MS,'conn','上層梁加勁板 PL-12t（倒吊柱位置，腹板兩側）');
+}
+const sg=(x1,z1,x2,z2,nx,nz)=>({x1,z1,x2,z2,nx,nz});
+/* sloped slab: flat bottom yb, top rises ya->yc along axis ax ('x' or 'z') from u1 to u2; spans w1..w2 across */
+function wedge(g,ax,u1,u2,w1,w2,yb,ya,yc,m,cat,info){
+ const sh=new T.Shape([new T.Vector2(u1,yb),new T.Vector2(u2,yb),new T.Vector2(u2,yc),new T.Vector2(u1,ya)]);
+ const o=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:w2-w1,bevelEnabled:false}),m);
+ if(ax=='x')o.position.z=w1;else{o.rotation.y=-Math.PI/2;o.position.x=w2}
+ o.castShadow=o.receiveShadow=true;o.userData={cat,info};g.add(o);return o;
+}
+const rampY=x=>.4*Math.min(Math.max(x,0),6)/6;   // 106 parking ramp: ±0 at grid 1 → +40 at grid 2
+/* straight flight along z (dir +1/-1) with optional per-step side rails */
+function bar(g,a,b,w,h,m,cat,info){const d=new T.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]),L=d.length();if(L<.005)return;
+ const o=new T.Mesh(UB,m);o.scale.set(L,h,w);o.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);
+ o.quaternion.setFromUnitVectors(new T.Vector3(1,0,0),d.normalize());o.castShadow=true;o.userData={cat,info};g.add(o);return o}
+/* 樓梯連續斜向扶手：踏緣起 110（A5-01 詳5／6、建技規）；G＝烤漆鋼板立柱 T9×B30 每階 1 支＋實木扶手，其餘＝扁鋼直柵 @≤10 */
+function slopeRail(g,rx,nx,z0,dir,run,y0,rise,n,rty,J={}){
+ const H=1.10,x=rx-nx*.03,za=z0,ya=y0+rise+H,zb=z0+dir*run*Math.max(1,n-1),yb=y0+rise*n+H,k=(yb-ya)/(zb-za);
+ const jinf='樓梯扶手與相鄰欄杆頂部橫桿連續交接';
+ if(J.bot){bar(g,[x,J.bot[1],J.bot[0]],[x,ya,za],.05,.05,rty=='G'?MWOOD:M.frame,'hwall',jinf);box(g,x-.0045,J.bot[1]-1.0,J.bot[0]-.025,x+.0045,J.bot[1],J.bot[0]+.025,M.frame,'hwall',jinf+'・端柱')}
+ if(J.top){bar(g,[x,yb,zb],[x,J.top[1],J.top[0]],.05,.05,rty=='G'?MWOOD:M.frame,'hwall',jinf);box(g,x-.0045,J.top[1]-1.1,J.top[0]-.025,x+.0045,J.top[1],J.top[0]+.025,M.frame,'hwall',jinf+'・端柱')}
+ const info=rty=='G'?RT.G.info+'・連續斜向扶手（踏緣起 110）':'樓梯欄杆・扁鋼直柵 @≤10＋連續斜向扶手（踏緣起 110；比照欄杆 B，A4-06 詳3）';
+ bar(g,[x,ya,za-(J.bot?0:dir*.15)],[x,yb,zb+(J.top?0:dir*.15)],.05,.05,rty=='G'?MWOOD:M.frame,'hwall',info);
+ for(let i=0;i<n;i++){const yt=y0+rise*(i+1);
+  if(rty=='G'){const z=z0+dir*run*(i+.5),yr=ya+k*(z-za);box(g,x-.0045,yt,z-.015,x+.0045,yr-.025,z+.015,M.frame,'hwall',info+`・立柱 ${i+1}/${n}`)}
+  else{const m=Math.max(1,Math.ceil(run/.10));for(let j=0;j<m;j++){const z=z0+dir*run*(i+(j+.5)/m),yr=ya+k*(z-za);box(g,x-.005,yt+.10,z-.025,x+.005,yr-.025,z+.025,M.frame,'hwall',info)}}
+ }
+}
+function flight(g,x1,x2,z0,dir,run,y0,rise,n,info,railX,rty='A',J){
+ for(let i=0;i<n;i++){
+  const za=z0+dir*run*i,zb=z0+dir*run*(i+1),yt=y0+rise*(i+1);
+  box(g,x1,yt-.009,Math.min(za,zb),x2,yt,Math.max(za,zb),STL.pan,'stair',info+'・踏板 9 mm 鋼折板（A5-01）');
+  box(g,x1,yt-rise,Math.min(za,za+dir*.009),x2,yt-.009,Math.max(za,za+dir*.009),STL.pan,'stair','踢板 9 mm 鋼折板');
+ }
+ if(railX)for(const [rx,nx] of railX)slopeRail(g,rx,nx,z0,dir,run,y0,rise,n,rty,J);
+ const zl=z0+dir*run*n;
+ for(const xe of [x1-.015,x2])incl(g,xe,xe+.015,z0,y0+.05,zl,y0+rise*n+.05-rise,.25,STL.pan,'stair',info+'・側板 PL-15（鎖固於鋼梁，A5-01）');
+}
+/* interior partitions from A2 平面圖 (vector wall lines paired into wall centrelines):
+   [ax ('h' runs along x at z=c / 'v' runs along z at x=c), c, thickness, from, to, kind ('k' 粗線 RC／磚牆, 'r' 細線 輕隔間)] */
+const PT2={"1F": [["h", 1.566, 0.1, 5.065, 5.7, "r"], ["h", 2.841, 0.12, 4.285, 5.68, "r"], ["v", 4.215, 0.1, -0.184, 0.316, "r"], ["v", 4.215, 0.1, 1.616, 2.781, "r"], ["v", 4.225, 0.12, 2.901, 4.716, "r"], ["v", 5.74, 0.12, 2.901, 3.416, "r"]], "2F": [["h", 3.896, 0.12, -0.199, 0.321, "k"], ["h", 3.896, 0.12, 1.071, 2.171, "k"], ["h", 5.455, 0.12, 1.741, 2.171, "k"], ["h", 5.895, 0.12, -0.199, 0.871, "k"], ["h", 7.855, 0.12, 0.276, 1.621, "k"], ["v", 1.681, 0.12, 5.515, 7.795, "k"], ["v", 2.231, 0.12, 3.956, 5.395, "k"], ["h", 3.116, 0.1, 4.04, 4.54, "r"], ["h", 3.116, 0.1, 5.75, 8.53, "r"], ["h", 5.465, 0.1, 2.291, 4.54, "r"], ["h", 7.865, 0.1, 2.246, 4.64, "r"], ["h", 11.045, 0.1, 0.276, 4.45, "r"], ["h", 13.254, 0.12, -0.199, 0.701, "r"], ["h", 13.254, 0.12, 2.54, 4.3, "r"], ["v", 0.761, 0.12, 14.064, 15.114, "r"], ["v", 2.481, 0.119, 14.064, 15.114, "r"], ["v", 3.99, 0.1, 0.716, 3.066, "r"], ["v", 4.59, 0.1, 3.166, 4.716, "r"]], "3F": [["h", 10.01, 0.12, 3.085, 3.985, "k"], ["h", 10.01, 0.12, 5.35, 6.2, "k"], ["h", 11.94, 0.12, 3.085, 3.985, "k"], ["h", 12.39, 0.12, -0.199, 2.965, "k"], ["v", 3.025, 0.12, 10.07, 11.88, "k"], ["v", 4.045, 0.12, 10.07, 10.522, "k"], ["v", 4.045, 0.12, 11.272, 11.88, "k"], ["v", 4.045, 0.12, 12.0, 12.45, "k"], ["h", 1.816, 0.1, 3.75, 5.15, "r"], ["h", 2.266, 0.1, 1.401, 3.65, "r"], ["h", 8.385, 0.1, -0.199, 4.15, "r"], ["h", 8.385, 0.1, 5.35, 6.2, "r"], ["v", 3.7, 0.1, 1.866, 2.216, "r"], ["v", 5.2, 0.1, 1.866, 2.216, "r"]], "4F": [["h", 13.024, 0.119, 5.6, 6.182, "k"], ["h", 13.399, 0.12, 1.536, 4.58, "k"], ["v", 0.861, 0.12, 12.765, 13.339, "k"], ["v", 1.476, 0.12, 13.459, 15.114, "k"], ["v", 3.725, 0.12, 14.359, 15.114, "k"], ["v", 4.64, 0.12, 13.084, 13.339, "k"], ["h", 12.74, 0.05, 5.6, 6.2, "r"], ["v", 3.555, 0.05, 12.74, 13.339, "r"]], "5F": [["h", 6.09, 0.15, 1.001, 4.95, "k"], ["v", 0.926, 0.15, 5.415, 6.015, "k"]]};
+const DR2={"1F": [["v", 4.215, 0.1, 0.32, 1.62, 2.35, "D3"], ["v", 5.74, 0.12, 3.42, 4.35, 2.35, "D2"]], "2F": [["h", 3.896, 0.12, 0.32, 1.07, 2.35, "D8"], ["h", 5.895, 0.12, 0.87, 1.62, 2.35, ""], ["h", 7.855, 0.12, 1.62, 2.25, 2.35, ""], ["h", 3.116, 0.1, 4.54, 5.75, 2.35, "D4"], ["v", 4.57, 0.12, 5.65, 7.95, 2.0, "De"]], "3F": [["h", 12.39, 0.12, 2.96, 3.98, 2.35, ""], ["v", 3.025, 0.12, 11.88, 13.21, 2.35, ""], ["v", 4.045, 0.12, 10.52, 11.27, 2.35, "D13"], ["v", 4.045, 0.12, 12.45, 13.21, 2.35, ""], ["h", 1.816, 0.1, 5.15, 6.2, 2.35, "D4"], ["h", 8.385, 0.1, 4.15, 5.35, 2.35, "Dc"]], "4F": [["v", 0.861, 0.12, 13.34, 14.59, 2.35, "D11"], ["v", 3.725, 0.12, 13.46, 14.36, 2.35, "D10"], ["h", 12.74, 0.05, 4.7, 5.6, 2.35, "D10"]], "5F": [["h", 6.09, 0.15, 4.95, 6.2, 2.35, ""], ["h", 6.09, 0.15, -0.2, 1.0, 2.35, ""], ["v", 0.926, 0.15, 4.7, 5.42, 2.35, ""]]};
+/* door openings found as gaps between wall ends: [ax,c,t,from,to,doorHeight,tag] */
+function parts2(g,fl,y,h){
+ const top=y+h-.15;
+ for(const [ax,c,t,a,b,k] of PT2[fl]||[]){
+  const info=`室內隔間・${k=='k'?'RC／磚牆':'輕隔間'}・厚 ${Math.round(t*100)} cm（依 A2 平面圖）`;
+  ax=='h'?box(g,a,y,c-t/2,b,top,c+t/2,M.part,'part',info):box(g,c-t/2,y,a,c+t/2,top,b,M.part,'part',info);
+ }
+ for(const [ax,c,t,a,b,dh,tg] of DR2[fl]||[]){
+  const info=`門${tg?' '+tg:''}・洞口 ${Math.round((b-a)*100)} cm${tg&&WSZ[tg]?'・'+WSZ[tg]:''}・門頂 +${Math.round(dh*100)}（依 A2 平面圖${tg?'／A6 門窗表':''}）`;
+  const y1=y+Math.min(dh,h-.3);
+  ax=='h'?box(g,a,y1,c-t/2,b,top,c+t/2,M.part,'part',info):box(g,c-t/2,y1,a,c+t/2,top,b,M.part,'part',info);
+  // frame
+  const fw=.04;
+  if(ax=='h'){box(g,a,y,c-t/2-.01,a+fw,y1,c+t/2+.01,M.frame,'part',info);box(g,b-fw,y,c-t/2-.01,b,y1,c+t/2+.01,M.frame,'part',info)}
+  else{box(g,c-t/2-.01,y,a,c+t/2+.01,y1,a+fw,M.frame,'part',info);box(g,c-t/2-.01,y,b-fw,c+t/2+.01,y1,b,M.frame,'part',info)}
+ }
+}
+/* (old, section-based estimate — superseded by PT2 for 1F–5F) interior partitions: [x1,z1,x2,z2, doorFrom, doorTo] (door range along the wall) — positions from room labels on A4 sections */
+const PT={
+ '1F':[[6,0,6,4.5,3.4,4.1,'103 客廳／102 梯廳 D2']],
+ '2F':[[4.0,3.9,8.6,3.9,4.9,5.79,'203 書房／205 更衣室 D4'],[0,5.4,6,5.4,.36,1.07,'204 臥室／208 和室 D8'],[0,7.86,6,7.86,4.64,5.54,'208／207 臥室'],
+  [0,11,6,11,4.9,5.8,'207 臥室／209'],[0,13.24,4.4,13.24,3.3,4.1,'209／210 浴廁'],[4.0,0,4.0,5.4,.05,.7,'204 臥室／203 書房・205（D6 位置推估）']],
+ '3F':[[1.2,2.25,6,2.25,5.3,6.0,'302 書房／303 起居室 D4'],[0,4.25,6,4.25,4.9,5.8,'303 起居室／304 臥室'],[0,8.37,6,8.37,4.9,5.8,'304 臥室／305 更衣室'],
+  [0,12.4,6,12.4,4.9,5.8,'305 更衣室／306 浴廁'],[6,0,6,2.25,0,0,'302 書房']],
+ '4F':[[1.47,12.82,1.47,14.9,0,0,'407 浴廁／406 儲藏室'],[3.69,12.82,3.69,14.9,0,0,'406 儲藏室／405 廚房'],[0,12.82,1.47,12.82,.1,.8,'407 浴廁 D11'],
+  [1.47,12.82,3.69,12.82,0,0,'406 儲藏室'],[3.69,12.82,6,12.82,4.7,5.6,'405 廚房 D10']],
+ '5F':[[1.2,2.85,6,2.85,0,0,'504 陽露臺／502 神明廳（玻璃隔間，x 範圍推估）']]
+};
+function parts(g,list,y,h){
+ const top=y+h-.15,dh=Math.min(2.1,h-.4),t=.06;
+ for(const [x1,z1,x2,z2,d1,d2,n] of list){
+  const ax=z1==z2?'x':'z',info=`室內隔間・${n}（位置依剖面室名推估）`;
+  const seg=(a,b,y1,y2)=>{if(b-a<.01)return;ax=='x'?box(g,a,y1,z1-t,b,y2,z1+t,M.part,'part',info):box(g,x1-t,y1,a,x1+t,y2,b,M.part,'part',info)};
+  const a=ax=='x'?x1:z1,b=ax=='x'?x2:z2;
+  if(d2>d1){seg(a,d1,y,top);seg(d1,d2,y+dh,top);seg(d2,b,y,top);
+   const o=ax=='x'?[d1,d2]:[d1,d2];
+   seg(o[0]-.04,o[0],y,y+dh);seg(o[1],o[1]+.04,y,y+dh);
+  }else seg(a,b,y,top);
+ }
+}
+const RM2={"1F": [["104 浴廁", 5.07, 5.12], ["101 梯間", 12.95, 3.57], ["103 客廳", 2.36, 0.78], ["102 梯廳", 7.15, 1.89], ["106 停車空間", 7.24, 9.21], ["105 儲藏室", 4.99, 2.55], ["107 前院", 9.53, -1.72]], "2F": [["206 浴廁", -1.88, 3.67], ["210 浴廁", 2.87, 15.57], ["201 梯間", 11.59, 3.56], ["207 臥室", 4.48, 9.52], ["214 陽台", 5.91, 13.03], ["212 陽台", 7.02, 6.13], ["211 陽台", 3.67, -0.68], ["203 書房", 6.61, 0.65], ["205 更衣室", 3.71, 4.36], ["208 和室", 3.27, 6.49], ["209 更衣室", 2.96, 11.4], ["202 走廊", 7.21, 3.4], ["204 臥室", 2.41, 0.08]], "3F": [["307 陽台", -1.88, 1.27], ["306 浴廁", 7.17, 11.12], ["301 梯間", 11.61, 3.56], ["310 陽台", 7.7, 5.98], ["303 起居室", 4.25, 3.29], ["304 臥室", 4.08, 5.73], ["308 陽台", 5.49, 13.91], ["309 陽台", 7.69, 0.45], ["302 書房", 3.13, 1.09], ["305 更衣室", 2.96, 8.76]], "4F": [["409 陽/露台", 9.21, 7.19], ["407 浴廁", 0.52, 15.55], ["406 儲藏室", 3.07, 15.55], ["405 廚房", 7.19, 13.41], ["401 梯間", 11.61, 3.56], ["404 餐廳", 4.38, 5.83], ["408 陽露臺", 5.01, 0.15], ["402 客廳", 6.93, 3.04], ["403 客廳", 4.38, 3.21]], "5F": [["506 陽/露台", 9.21, 7.19], ["501 梯間", 11.66, 3.29], ["502 神明廳", 3.44, 3.72], ["503 起居室", 3.34, 13.17], ["504 陽/露台", 5.13, 1.85], ["505 陽/露台", 0.82, 6.55]]}; // 室名與位置取自 A2 平面圖
+function room(g,t,x,z,y){const s=sprite(t,.42);s.position.set(x,y+1.1,z);s.userData={cat:'room'};g.add(s)}
+function level(g,t,y){const s=sprite(t,.5);s.position.set(-2.6,y,-1.2);s.userData={cat:'axis'};g.add(s)}
+
+/* ---------- building data ---------- */
+const CORE=[8.6,0,10.65,6.6];
+const BASE=[[0,0,10.65,6.6],[0,6.6,11.7,14.9]];   // east strip to C4 = light well
+const F=[
+ {id:'B1',nm:'地下一層',y:-3.2,h:3.6,lv:'B1FL −320'},
+ {id:'1F',nm:'一層',y:.4,h:3.2,lv:'1FL +40',enc:[[0,0,6,4.5],[6,0,8.6,4.5]],bal:[],
+  rooms:[['103 客廳',3,2.2],['102 梯廳',7.3,2.2],['106 停車空間',3.5,10],['107 前院',4.5,-1.1],['車道（斜坡）',9.8,-4.6]]},
+ {id:'2F',nm:'二層',y:3.6,h:3.6,lv:'2FL +360',enc:[[0,0,6,12.75],[0,12.75,4.4,14.9],[6,0,8.6,4.5]],bal:[[1.6,-1.35,8.5,0],[6,4.5,8.6,7.6],[4.4,12.75,6.75,14.9],[-.72,6.8,0,11.0]],
+  rooms:[['204 臥室',2,2],['205 更衣室',5,4.65],['208 和室',3,6.4],['207 臥室',3,9.2],['209 更衣室',3,12],['210 浴廁',3,14],['203 書房',6.2,1.8],['202 走廊',7.3,4.2],['212 陽台',7.3,6],['211 陽台',5,-.7],['214 陽台',5.5,13.8]]},
+ {id:'3F',nm:'三層',y:7.2,h:3.6,lv:'3FL +720',enc:[[1.2,-.7,6,4.3],[0,4.3,6,13.4],[0,13.4,3,14.9],[6,2.3,8.6,4.5]],bal:[[0,-.7,1.2,4.3],[6,-.3,8.6,2.3],[6,4.5,8.6,7.6],[3,13.4,6,14.9]],
+  rooms:[['302 書房',3.4,1.0],['303 起居室',4.5,3.3],['303 起居室',7.3,3.4],['309 陽露台',7.3,1.0],['304 臥室',3,6.7],['305 更衣室',3,10.7],['306 浴廁',1.5,13.9],['310 陽台',7.3,6],['308 陽台',4.6,14.2]]},
+ {id:'4F',nm:'四層',y:10.8,h:3.6,lv:'4FL +1080',enc:[[0,1.55,6,14.9],[6,1.55,8.6,4.5],[6,6.3,6.7,9.35]],bal:[[0,-.8,6,1.55],[6,0,8.6,1.55],[6,4.5,8.3,5.5]],
+  rooms:[['408 陽露台',3,.4],['403 客廳',3,2.6],['402',7.3,3],['409 陽台',7.3,5],['404 餐廳',3,6.3],['405 廚房',4.8,13.9],['406 儲藏室',2.6,13.9],['407 浴廁',.6,14.2]]},
+ {id:'5F',nm:'五層',y:14.4,h:3.3,lv:'5FL +1440',enc:[[0.9,2.8,6,6.15],[4.86,6.15,6,8.75],[0,8.75,6,14.9],[6,2.9,8.6,4.5]],   // A2-03：502 神明廳 x0.90～6、z2.80～6.15；504／505／西側為露台（r13 建築）
+  ter:[[0,1.55,0.9,8.75],[0.9,1.55,6,2.8],[0.9,6.15,4.86,8.75]],bal:[[4.4,-.76,6,1.55],[6,0,8.6,2.9],[6,4.5,8.3,5.5]],
+  slabs:[[0,1.55,6,9],[4.4,-.76,6,1.55],[6,0,8.6,4.5],[6,4.5,8.3,5.5],[6,6.46,6.8,9.26]],
+  rooms:[['502 神明廳',3,5.35],['502 神明廳',7.3,3.7],['504 陽露臺',3,2.2],['504 陽／露台',7.3,1.6],['506 露台',7.3,5],['505 陽露臺（天井）',3.2,7.5],['挑空',3,11],['503 起居室（−90）',3,13.9]]},
+ {id:'RF',nm:'屋頂層',y:17.7,h:4,lv:'RFL +1770'}
+];
+const G=F.map(f=>{const g=new T.Group();g.userData.f=f;scene.add(g);return g});
+const tag=(g,f)=>g.traverse(o=>{if(o.userData&&o.userData.info&&!o.userData.fl)o.userData.fl=f.nm});
+
+/* ---------- B1: foundation + basement ---------- */
+{
+ const g=G[0],f=F[0];
+ slab(g,[[-.4,-.4,11.7,15.3]],-4.6,.4,'筏基 FS1/FS2・T=40 cm・RC fc′=280 kgf/cm²・D19↑ SD420W／D16↓ SD280・底保護層 7.5 cm・下設 PC 層 fc′=140',M.rc,'base');
+ box(g,-.5,-5.1,-.5,11.8,-5.0,15.4,M.fill,'base','PC 層・基底混凝土 fc′=140 kgf/cm²・外伸 10 cm（厚度依慣例 10 cm）');
+ // foundation beams per S1-01 / DXF B1 plan
+ for(const [x1,z1,x2,z2,n] of [[-.4,-.4,11,0,'FB1・40×180'],[0,4.45,10.6,4.8,'FB1・40×180'],[6,6.75,10.4,7,'FB3・25×180'],[11,6.75,11.35,7,'FB2・25×180'],
+  [0,9.52,10.4,9.87,'Fb1・35×180'],[10.85,9.52,11.45,9.87,'Fb2・35×180'],[.4,14.95,10.25,15.3,'FB1・40×180'],[10.85,14.6,11.35,14.85,'FB2・25×180'],
+  [-.4,-.4,0,15.3,'FG2/FG1・40×180'],[2.03,0,2.33,14.95,'Fg1・30×180'],[5.6,0,6,14.9,'FG2/FG1・40×180'],[8.2,0,8.5,4.45,'Fg2・30×180'],
+  [8.45,4.8,8.7,6.4,'FG3・25×180'],[10.6,0,11,6.4,'FG6/FG5・40×180'],[10.4,7,10.8,14.5,'FG4・40×180'],[11.45,7,11.7,14.5,'FG7・25×180']])
+  box(g,x1,-4.6,z1,x2,-3.35,z2,M.rc,'base','基礎梁 '+n+' cm・fc′=280 kgf/cm²・主筋 SD420W・箍筋 SD280・保護層 7.5 cm（貼土）');
+ slab(g,[[0,0,10.65,4.8],[0,4.8,8.7,6.6],[0,6.6,11.7,14.9]],-3.2,.15,'地下室地坪 1S1・T=15 cm・fc′=280 kgf/cm²・SD280・保護層 底 7.5／頂 2 cm',M.slab,'base');
+ const lowTop=(x,z)=>(x<.01&&z>4.5)||(z>14.89&&x<6);
+ for(const S of outline(BASE)){
+  if((Math.abs(S.x1-11.7)<.01&&Math.abs(S.x2-11.7)<.01)||(Math.abs(S.z1-6.6)<.01&&Math.abs(S.z2-6.6)<.01&&Math.min(S.x1,S.x2)>10.6))continue;   // 採光井東牆／北牆另建（S1-01 C4／FG7、FB2 線）
+  const L=Math.hypot(S.x2-S.x1,S.z2-S.z1),ux=(S.x2-S.x1)/L,uz=(S.z2-S.z1)/L,c=[0,L];
+  if(ux==0){const t=(4.5-S.z1)/uz;if(t>0&&t<L)c.push(t)}else{const t=(6-S.x1)/ux;if(t>0&&t<L)c.push(t)}
+  c.sort((a,b)=>a-b);
+  for(let k=0;k<c.length-1;k++){const m=(c[k]+c[k+1])/2;
+   along(g,S,c[k],c[k+1],.15,.4,-4.6,lowTop(S.x1+ux*m,S.z1+uz*m)?-.02:.2,M.rc,'base','RC 地下室外牆・t=25 cm・fc′=280 kgf/cm²・D19↑ SD420W／D16↓ SD280・保護層 外 5(D16↓ 4)／內 2 cm・外側防水')}
+ }
+ box(g,11.45,-4.6,6.6,11.70,.2,14.9,M.rc,'base','RC 地下室外牆（採光井東側）・t=25 cm・對齊 C4／FG7 線（S1-01）');
+ box(g,11.0,-4.6,6.75,11.36,.2,7.0,M.rc,'base','採光井北牆・RC（S1-01 FB2 線，C2–C4 之間）');
+ const cols=[[0,0,.8,.8,'C1'],[6,0,.8,.8,'C1'],[10.6,0,.8,.8,'C1'],[0,4.5,.8,.8,'C1'],[6,4.5,.8,.8,'C1'],[10.6,4.4,.8,.8,'C1'],[0,14.9,.8,.8,'C1'],[6,14.9,.8,.8,'C1'],
+  [8.7,6.7,.6,.6,'C2'],[10.7,6.7,.6,.6,'C2'],[10.55,14.9,.6,.8,'C3'],[11.53,6.82,.35,.35,'C4'],[11.53,14.67,.35,.35,'C4']];
+ const dim={C1:'80×80',C2:'60×60',C3:'60×80',C4:'35×35'};
+ const MENC=new T.MeshStandardMaterial({color:0xa9a59c,transparent:true,opacity:.3,depthWrite:false});
+ for(const [x,z,sx,sz,n] of cols){const st=n=='C1'?-.078:n=='C2'?-.07:null;   // 鋼柱座板頂 ▽GL±0：RC 柱頂＝砂漿底
+  if(st!==null)box(g,x-sx/2,st,z-sz/2,x+sx/2,x==0&&z>=4.5?0:.2,z+sz/2,MENC,'base','柱頭包覆混凝土（鋼柱座板埋入 1F 樓版梁柱接頭；座板頂 ▽GL±0＝模型 0，S3-05 詳01～03；GL 依 S1 附註 7 須經業主確認）');
+  box(g,x-sx/2,-3.2,z-sz/2,x+sx/2,st!==null?st:(x==0&&z>=4.5?-.02:.2),z+sz/2,M.rc,'base',`RC 柱 ${n}・${dim[n]} cm・fc′=280 kgf/cm²・主筋 SD420W・箍筋 SD280・保護層 4 cm・柱心 (${x}, ${z})`)}
+ // B1 ceiling beams (under 1F slab)
+ // [x1,z1,x2,z2,top]  beams under the ramp drop to stay below it
+ for(const [x1,z1,x2,z2,t,d,n] of [[.4,-.4,10.1,0,.2,.6,'B1 40×60'],[.4,4.3,5.6,4.7,-.02,.6,'B1 40×60'],[6.4,4.3,10.05,4.7,.2,.6,'B1 40×60'],
+  [6.2,6.75,8.4,7,.2,.6,'B2 40×60'],[9,6.75,10.4,7,.2,.4,'B3 25×40'],[11,6.75,11.35,7,.2,.6,'B2 40×60'],[0,9.52,5.8,9.87,-.02,.55,'b1 35×55'],[6.2,9.52,10.4,9.87,.2,.55,'b1 35×55'],
+  [.4,14.9,5.6,15.3,-.02,.6,'B1 40×60'],[6.4,14.5,10.25,14.9,.2,.6,'B1 40×60'],[10.85,14.5,11.35,14.75,.2,.6,'B2 40×60'],
+  [-.4,.4,0,4.1,.2,.7,'G2 40×70'],[-.4,4.9,0,14.5,-.02,.7,'G1 40×70'],[5.6,.4,6,4.1,.2,.7,'G2 40×70'],[5.8,4.9,6.2,14.5,.2,.7,'G1 40×70'],[8.15,0,8.5,4.3,.2,.5,'g2 30×50'],
+  [8.4,4.7,8.65,6.4,.2,.4,'G3 25×40'],[10.6,.4,11,4,.2,.7,'G6 40×70'],[10.65,4.8,11,6.4,.2,.7,'G5 40×70'],[10.4,7,10.8,14.5,.2,.7,'G4 40×70'],[11.45,7,11.7,14.5,.2,.4,'G7 25×40']])
+  box(g,x1,t-d,z1,x2,t,z2,M.rc,'base','RC 梁 '+n+' cm・fc′=280 kgf/cm²・主筋 SD420W・箍筋 SD280・保護層 4 cm');
+ stairsRC(g,-3.2,3.6);
+ basement(g);ceil2(g,'B1');
+ [['B104 起居室',6,10],['B103 儲藏室',2.8,1.3],['B105 酒櫃室',3.9,3.6],['B106 浴廁',7.2,.8],['B101 梯間',9.6,2.2],['B102 梯間',7.2,3.6],['汙廢水井',1.0,4.2],['原土回填',1.0,7.7],['汙水處理設施',1.1,12.4],['採光井',11.1,10.5]].forEach(r=>room(g,r[0],r[1],r[2],f.y));
+ level(g,f.lv,f.y);level(g,'筏基 −500',-5);
+ tag(g,f);
+}
+
+/* ---------- superstructure ---------- */
+const SC1=[.4,.4,.013,.021],SC2=[.2,.2,.008,.012];
+const I1='鋼柱 SC1・H-400×400×13×21・SN400B',I2='鋼柱 SC2・H-200×200×8×12・SN400B';
+
+/* columns per story, centred on 柱心線 as drawn in the S1 DXF. a story's columns are the ones drawn on the plan of the floor above it */
+const C1=(x,z,n='SC1')=>[x,z,'SC1',n],C2=(x,z,n='SC2',b)=>[x,z,'SC2',n,b];
+const MAINC=[C1(0,0),C1(6,0),C1(10.65,0),C1(10.65,4.5),C1(0,4.5,'SC1A'),C1(6,4.5,'SC1A'),C1(0,14.9,'SC1A'),C1(6,14.9,'SC1A'),C2(8.6,6.6),C2(10.75,6.6)];
+const CS={   // 依 S1 慣例：N 層平面圖實線柱＝N→N+1 段（虛線＝柱止於本層）；梁上柱自第一次出現（標 SC2A）的樓層起
+ '1F':MAINC,
+ '2F':MAINC,
+ '3F':MAINC.concat([C2(8.6,-.1,'SC2A',1)]),
+ '4F':MAINC.filter(c=>c[1]!=0||c[0]>7).concat([C2(8.6,-.1,'SC2A'),C2(-.1,1.55,'SC2A',1),C2(6.1,1.55,'SC2A',1),C2(-.1,12.85,'SC2A',1),C2(6.1,12.85,'SC2A',1)]),
+ '5F':[C2(1.1,1.55,'SC2A',1),C2(1.1,4.5,'SC2',1),C2(1.1,15,'SC2',1),C2(6.1,1.55),C1(6,4.5,'SC1A'),C1(6,14.9,'SC1A'),C2(8.6,-.1,'SC2A'),C2(8.6,6.6),C1(10.65,0),C1(10.65,4.5),C2(10.75,6.6)],
+ 'RF':[C2(8.6,-.1,'SC2A'),C2(8.6,6.6),C1(10.65,0),C2(10.75,6.6)]
+};
+const WEBX=new Set(['0,0','6,0','10.65,0','10.65,4.5','8.6,-0.1','6.1,1.55','1.1,1.55','-0.1,12.85','6.1,12.85','-0.1,1.55']);   // (−0.1,1.55) 4F→5F 段依四層圖 H 向（rot1）
+function colPut(g,[x,z,k,n,onBeam],y1,y2,extra='',rot){
+ if(rot===undefined)rot=WEBX.has(x+','+z)?1:0;
+ const s=k=='SC1'?SC1:SC2,sz=k=='SC1'?'H-400×400×13×21':'H-200×200×8×12';
+ hCol(g,x,z,y1,y2,s,rot,`鋼柱 ${n}${onBeam?'（梁上柱）':''}${extra}・${sz}・SN400B・柱心 (${x}, ${z})`);
+ CR[CR.length-1].onBeam=!!onBeam;
+}
+F.forEach((f,i)=>{
+ if(i==0)return;
+ const g=G[i],y=f.y,top=y+f.h;
+ if(f.id=='RF'){
+  const P=[[1.0,1.45,6,5.95],[0,5.95,1.40,8.90],[4.90,5.95,6,8.90],[0,8.90,6,14.9],[6,1.45,8.35,4.55]];  // DXF 屋突層 4_SLAB；505 天井開口依 A4-07 改為 [1.40,5.95,4.90,8.90]
+  const HOLE=[1.40,5.95,4.90,8.90],PE=P.concat([[-.14,5.95,0,14.9]]);   // 西簷：女兒牆外皮 −0.38、壓頂外緣 −0.50（A4-06 詳1、A3）
+  deckSlab(g,P,y,.15,'屋頂版 DS1・T=15 cm');beamList(g,BM.RF,y);
+  deckSlab(g,[[-.38,5.95,0,14.9]],y,.15,'屋頂西側懸臂簷（依建築外緣縮至 −0.38；結構 S1-03 為 −0.70～−0.83，待 RFI）');
+  box(g,-.38,17.23,5.95,-.06,17.25,14.9,M.panel,'wall','西簷簷底封板（仿石塗料）');
+  slab(g,P,y+.15,.15,'屋頂鋪面（完成面 +1785）',M.deck);
+  const PI='屋頂 RC 女兒牆 t=15・外皮與下層外牆齊平包住邊梁外側・立牆頂 +1820（自版頂 50）（A4-06 詳1、A4-07；S4-09 W15 插筋生根於屋頂版緣）・仿石塗料＋滴水條';
+  const RS=[],RH=[];
+  for(const S of outline(PE,[CORE])){const L=Math.hypot(S.x2-S.x1,S.z2-S.z1),mx=(S.x1+S.x2)/2,mz=(S.z1+S.z2)/2;
+   if(Math.abs(S.x1-8.35)<.01&&Math.abs(S.x2-8.35)<.01)continue;            // 與梯間牆重疊（A2-04）
+   if(Math.abs(S.z1-4.55)<.01&&Math.abs(S.z2-4.55)<.01&&mx>6)continue;       // 與 RFL2 RC 圍牆 H210 重疊
+   const hole=mx+S.nx*.1>HOLE[0]&&mx+S.nx*.1<HOLE[2]&&mz+S.nz*.1>HOLE[1]&&mz+S.nz*.1<HOLE[3];
+   if(Math.abs(S.z1-1.45)<.01&&Math.abs(S.z2-1.45)<.01&&mx>6){along(g,S,0,L,.06,.24,17.55,18.15,M.panel,'wall','RFL2 北側低女兒牆（完成面＋30，無欄杆；A4-07 詳4）');continue}
+   if(hole){along(g,S,-.15,L+.15,-.15,0,17.55,18.20,M.panel,'wall','505 天井開口 RC 女兒牆（A4-07）');along(g,S,-.15,L+.15,-.15,.15,18.20,18.35,M.slab,'wall','女兒牆壓頂（頂 +1835；不往屋面側挑出，欄杆 F 鎖於女兒牆屋面側）');RH.push(S);continue}
+   const off=Math.abs(S.x1+.14)<.01&&Math.abs(S.x2+.14)<.01?.24:Math.abs(S.x1-1.0)<.01&&Math.abs(S.x2-1.0)<.01&&Math.min(S.z1,S.z2)<6?.34:segOff(S,'5F'),yb=S.x1<0&&S.x2<0?17.23:17.55;
+   along(g,S,0,L,off-.18,off,yb,18.20,M.panel,'wall',PI);
+   along(g,S,-.02,L+.02,off-.33,off+.12,18.20,18.35,M.slab,'wall','女兒牆壓頂 寬 45・頂 +1835・1/50 洩水（A4-06 詳1）');RS.push(S);
+  }
+  cornerFill(g,PE,'5F',17.23,18.20,M.panel,PI,0,(x,z)=>(x>6.2&&z<4.6));
+  cornerFill(g,PE,'5F',18.20,18.35,M.slab,'女兒牆壓頂（轉角）',.12,(x,z)=>(x>6.2&&z<4.6));
+  for(const S of RS){const off=Math.abs(S.x1+.14)<.01&&Math.abs(S.x2+.14)<.01?.24:Math.abs(S.x1-1.0)<.01&&Math.abs(S.x2-1.0)<.01&&Math.min(S.z1,S.z2)<6?.34:segOff(S,'5F'),c=off-.18-.375,L=Math.hypot(S.x2-S.x1,S.z2-S.z1);   // 墩座中心：女兒牆內皮往內 30 淺溝＋7.5
+   along(g,S,0,L,c-.075,c+.075,17.70,17.87,M.slab,'wall','欄杆 D 墩座 15×15・水泥粉光刷漆（A4-07 詳2）');
+   rails(g,[S],y+.15,1.1,-c-.03,'D')}   // 欄杆 D：頂 18.95
+  railF(g,RH,y+.15);   // 欄杆 F：505 天井開口四周
+  // stair from core up to RFL2 landing, door D12, exterior steps down to the roof deck
+  const r2=18.75;
+  deckSlab(g,[[8.6,3.3,10.65,6.6]],r2,.15,'RFL2 梯間平台 +1875・鋼承板＋15 cm 混凝土（A4-07 詳4；Sb1/SB3/SB2 +105 承托）');
+  box(g,8.54,r2,3.5,8.62,r2+2.1,4.45,M.frame,'wall','D12 屋頂出入門');
+  box(g,7.37,17.85,3.35,8.35,r2,4.59,M.slab,'plat','RFL2 室外平台・實心 RC（A2-04；結構圖未示承托，待 RFI）');
+  for(let i=0;i<4;i++){const xb=7.37-.2925*i,xa=xb-.2925;box(g,xa,17.85,3.35,xb,17.85+.18*(4-i),4.59,M.slab,'stc','RFL2 室外樓梯・RC 踏階 級高 18、踏深 29（A2-04）')}
+  {const EI=RT.E.info;   // 欄杆 E（A4-07 詳3／4）：平台段立於 RC 矮墩 15×25，頂 19.88；梯段斜向（踏緣起 110）；下端水平 0.9 m 頂 18.95
+   box(g,7.37,r2,3.35,8.35,r2+.25,3.50,M.slab,'wall','欄杆 E RC 矮墩 15×25・水泥粉光刷漆（A4-07 詳3／4）');
+   rails(g,[sg(7.37,3.35,8.35,3.35,0,-1)],r2+.25,.85,.045,'E');   // 頂 19.85＝RFL2 +1875 起 110（A4-07 詳3）
+   rails(g,[sg(5.30,3.35,6.20,3.35,0,-1)],17.85,1.28,.045,'E');   // 下段水平與斜段下端同高 19.13，連續（A4-07 詳3）
+   const z=3.425,yA=19.13,yB=19.85;bar(g,[6.20,yA,z],[7.37,yB,z],.05,.03,M.frame,'rail',EI+'・梯段斜向扶手');
+   for(let x=6.25;x<7.37;x+=.10){const i=Math.min(3,Math.floor((7.37-x)/.2925)),st=17.85+.18*(4-i),yr=yA+(yB-yA)*(x-6.20)/1.17;box(g,x-.005,st+.10,z-.025,x+.005,yr-.02,z+.025,M.frame,'rail',EI)}
+   for(const x of [6.20,7.37])box(g,x-.025,x<7?17.85:r2+.25,z-.005,x+.025,(x<7?yA:yB),z+.005,M.frame,'rail',EI+'・立柱 50×10')}
+  box(g,6,y,4.5,8.6,19.85,4.7,M.rc,'wall','RFL2 女兒牆 +1985（軸B）');
+  // core top
+  walls(g,outline([CORE]),y,f.h,i,{core:1,mod:1.0,a2:1});cornerFill(g,[CORE],'RF',y-.15,y+f.h-.15,M.panel2,'梯間外牆轉角');
+  deckSlab(g,[CORE],top,.15,'梯間屋頂版 DS1・T=15 cm');
+  for(const S of outline([CORE])){const L=Math.hypot(S.x2-S.x1,S.z2-S.z1),o=segOff(S,F[i].id);
+   along(g,S,-o,L+o,o-.18,o,top,top+.28,M.panel2,'wall','梯間女兒牆（至 +2198）・外皮與梯間外牆齊平');
+   along(g,S,-o,L+o,0,o,top-.15,top,M.panel2,'wall','梯間屋頂版緣封邊（遮蔽鋼承板端）')}
+  for(const c of CS.RF)colPut(g,c,y,top);
+  beamList(g,BM.TOP,top);
+  level(g,f.lv,y);level(g,'RFL2 +1875',18.75);level(g,'屋頂 +2170',top);
+  const s=sprite('屋頂平台',.42);s.position.set(3,y+1.2,11.5);s.userData={cat:'room'};g.add(s);
+  finishRails(g);tag(g,f);return;
+ }
+ // slabs
+ if(f.id=='1F'){
+  slab(g,[[0,0,8.6,4.5],[6,4.5,8.6,6.6],[6,6.6,10.65,14.9]],y,.2,'一樓樓版 S1・RC T=20 cm・fc′=280 kgf/cm²・SD280・保護層 2 cm（露天面 4 cm）');
+  wedge(g,'x',0,6,4.5,14.9,-.02,rampY(0),rampY(6),M.slab,'slab','106 停車空間坡道 斜S1・±0（軸1）→ +40（軸2）');
+  frontYard(g);
+  {const BI='106 停車場天花周邊飾帶（鋁企口天花 H245 至 2F 外牆底，A7-01、A4-01/02；遮蔽周邊鋼梁）';
+   box(g,-.35,2.90,14.9,6.35,3.60,15.25,M.panel,'wall',BI);box(g,-.35,2.90,4.5,-.06,3.60,14.9,M.panel,'wall',BI);box(g,6.0,2.90,4.5,6.35,3.60,14.6,M.panel,'wall',BI)}
+  box(g,8.95,y,4.85,10.3,y+2.3,6.35,M.car,'part','電梯車廂・6 人份 450 kg');
+ }else{
+  deckSlab(g,f.slabs||f.enc.concat(f.bal),y,.15,'鋼承板樓板 DS1・T=15 cm');
+  if(f.id=='2F')box(g,0,3.6,5.5,6,3.89,7.8,M.deck,'part','208 和室架高木地板 +29');
+  if(f.id=='3F'){deckSlab(g,[[1.6,-1.35,8.5,-.1]],y,.15,'3F 雨遮 DS1（211 陽台上方）');
+   const MAL=M.panel,RT='【依 A3-03 立面：外框頂 +661 以上與 3F 外牆同為白色仿石塗料；構造比照 A5-02 詳8・待確認】3F 雨遮（211 上方）板緣封板：T=6mm 鋼板熱浸鍍鋅烤漆＋T=2mm 鋁板＋底部滴水溝，自 211 天花（+640）封至版頂上 3 cm，遮蔽鋼承板肋與 Sb1 梁端。A5-02 詳6～8 原為 1F 前院雨遮，3F 雨遮本身無詳圖';
+   const yb=6.38,yt=y+.03;
+   box(g,1.54,yb,-1.43,8.72,yt,-1.35,MAL,'cover',RT);            // 北緣
+   box(g,1.54,yb,-1.35,1.62,yt,0,MAL,'cover',RT);                // 西緣
+   box(g,8.66,yb,-1.43,8.72,yt,-.30,MAL,'cover',RT+'・東緣（包住 Sb1 梁端，r14）');   // 東緣
+   box(g,8.48,yb,-1.43,8.66,yb+.02,-.30,MAL,'cover','3F 雨遮東端 封底板');box(g,8.48,y-.15,-1.43,8.66,yt,-.30,MAL,'cover','3F 雨遮東端 收頭（版緣延至 x8.72）');
+   box(g,1.54,yt,-1.43,8.72,yt+.004,-1.25,MAL,'cover',RT+'・頂緣 2mm 鋁板收頭');
+   box(g,1.62,yb,-1.35,8.48,yb+.02,-1.30,M.frame,'cover','3F 雨遮 滴水溝（A5-02 詳8 比照）')}
+  if(BM[f.id])beamList(g,BM[f.id],y);else beams(g,f.slabs||f.enc.concat(f.bal),y);
+ }
+ // columns: N 層平面圖實線柱＝N→N+1 段；降板區 (−0.1/6.1,12.85) 4F 段柱頂至 +1375 承托 5F SB1
+ for(const c of CS[f.id]||[]){const br=f.id=='4F'&&Math.abs(c[1]-12.85)<.01;colPut(g,c,f.id=='1F'&&c[0]==0&&c[1]>=4.5?rampY(0):(f.id=='5F'&&c[1]>12.8&&c[0]<5?13.75:y),br?13.75:top);if(br)CR[CR.length-1].bear=1}
+ // envelope
+ walls(g,outline(f.enc,[CORE]),y,f.h,i,{bal:f.bal,op:OP[f.id],a2:!!PT2[f.id]});
+ walls(g,outline([CORE],f.enc),y,f.h,i,{core:1,mod:1.0,op:COREOP[f.id],a2:!!COREOP[f.id]});
+ cornerFill(g,f.enc.concat([CORE]),f.id,y-.15,y+f.h-.15,M.panel,'外牆轉角（補齊兩向外牆之間空隙）');
+ if(f.bal.length)balEdge(g,f,y);
+ {const EI='電梯井牆（層門兩側，A2）';box(g,8.60,y,4.50,9.10,y+f.h-.15,4.65,M.panel2,'wall',EI);box(g,10.00,y,4.50,10.45,y+f.h-.15,4.65,M.panel2,'wall',EI);box(g,9.10,y+2.10,4.50,10.00,y+f.h-.15,4.65,M.panel2,'wall','電梯層門門楣')}
+ {const H=f.id=='5F'?18.75-y:f.h,yl=steelStair(g,y,H,f.id=='5F'?2.2:2.05);   // 5F 梯段直上 RFL2 +1875（A4-04）
+  if(f.id=='1F'||f.id=='2F')hanger(g,8.6,-.1,yl-.35,y+f.h-.55,.4,.2,.008,.013)}   // 上層 A 線 SB2 梁底
+ ceil2(g,f.id);
+ if(PT2[f.id])parts2(g,f.id,y,f.h);else if(PT[f.id])parts(g,PT[f.id],y,f.h);
+ (RM2[f.id]||f.rooms).forEach(r=>room(g,r[0],r[1],r[2],y));
+ level(g,f.lv,y);
+ if(f.id=='4F')extra4F(g,f);
+ if(f.id=='5F')extra5F(g,f);
+ finishRails(g);tag(g,f);
+});
+
+/* B1 interior: partitions, backfill, sewage tank, light well */
+function basement(g){
+ const B=-3.2,W=(x1,z1,x2,z2,t,m,info)=>box(g,x1,B,z1,x2,t,z2,m,'base',info);
+ // RC retaining wall holding the west backfill strip (grid 1 – x 2.26)
+ W(2.16,2.8,2.36,4.5,.2,M.rc,'RC 擋土牆（原土回填側）・t=20 cm・fc′=280 kgf/cm²・保護層 貼土側 5(D16↓ 4)／室內側 2 cm・防水');W(2.16,4.5,2.36,14.6,-.02,M.rc,'RC 擋土牆（原土回填側）・t=20 cm・fc′=280 kgf/cm²・保護層 貼土側 5(D16↓ 4)／室內側 2 cm・防水');
+ // B103 storage / B105 wine room / B106 bath
+ W(.3,2.72,5.7,2.88,.2,M.panel,'B103 儲藏室隔間牆');
+ W(5.6,2.88,5.72,4.1,.2,M.panel,'B105 酒櫃室隔間牆・t=12 cm（依 A2-01，止於 RC 柱）');
+ // B103 east wall / B106 bath per A2-01: wall x 5.14 (z 0–1.73), D4 opening z 1.73–2.81; bath wall z 1.73 with D5 opening x 6.34–7.30
+ W(5.08,.3,5.2,1.73,.2,M.panel,'B103 儲藏室／B106 浴廁隔間牆・t=12 cm（依 A2-01）');
+ W(5.08,2.72,5.2,2.81,.2,M.panel,'B103 儲藏室隔間牆');
+ box(g,5.06,B,1.82,5.22,B+2.35,2.72,M.frame,'base','D4 門・木門 90×235（B1 儲藏室，依 A2-01／A6）');
+ box(g,5.08,B+2.35,1.73,5.2,.2,2.81,M.panel,'base','D4 門楣');
+ W(5.2,1.67,6.34,1.79,.2,M.panel,'B106 浴廁隔間牆・t=12 cm（依 A2-01）');W(7.3,1.67,8.6,1.79,.2,M.panel,'B106 浴廁隔間牆・t=12 cm（依 A2-01）');
+ W(6.28,1.17,6.4,1.67,.2,M.panel,'B106 浴廁內短牆（依 A2-01）');
+ box(g,6.38,B,1.65,7.26,B+2.35,1.81,M.frame,'base','D5 門・木滑門 85×235（B1 廁所，依 A2-01／A6）');
+ box(g,6.34,B+2.35,1.67,7.3,.2,1.79,M.panel,'base','D5 門楣');
+ // Df folding glass door across the wine room front (z 4.5)
+ box(g,2.83,B,4.76,5.57,-.72,4.84,M.glass,'base','Df 摺疊玻璃門（B105 酒櫃室）');
+ for(let i=0;i<=4;i++){const x=2.83+i*(5.57-2.83)/4;box(g,x-.025,B,4.74,x+.025,-.72,4.86,M.frame,'base','Df 門框')}
+ // stair core + elevator shaft walls
+ W(8.55,.3,8.7,3.4,.2,M.panel2,'B102 梯間牆');
+ W(8.55,4.55,8.7,6.6,.2,M.panel2,'電梯井牆');W(8.6,4.5,9.1,4.65,.2,M.panel2,'電梯井牆');W(10,4.5,10.35,4.65,.2,M.panel2,'電梯井牆');
+ box(g,9.1,B+2.2,4.5,10,.2,4.65,M.panel2,'base','電梯井牆');
+ // backfill between foundation beams (原土回填)
+ box(g,.3,-4.58,.3,10.35,-3.37,4.8,M.fill,'base','原土回填（筏基與地坪之間）');box(g,.3,-4.58,4.8,8.55,-3.37,6.6,M.fill,'base','原土回填（筏基與地坪之間）');
+ // 電梯機坑 PIT=140（A4-04），坑底＝筏基頂 −4.60；集水坑 25 未建模
+ for(const [x1,z1,x2,z2] of [[8.55,4.8,8.7,6.6],[10.6,4.8,10.75,6.6],[8.55,6.6,10.75,6.75]])box(g,x1,-4.6,z1,x2,-3.2,z2,M.rc,'base','電梯機坑 RC 坑壁・PIT 140（A4-04）');
+ W(8.6,6.75,10.65,7.0,.2,M.rc,'B1 電梯井南牆・RC t=25（S1-01 FB3 線）');
+ box(g,.3,-4.58,6.6,11.4,-3.37,14.6,M.fill,'base','原土回填（筏基與地坪之間）');
+ // west strip backfill with the buried sewage tank
+ const F='原土回填（軸1 側）';
+ // west strip split by two RC walls (A2-01): 汙廢水井 (z 2.88–5.59) / 原土回填 (5.84–9.59) / 汙水處理設施 (9.84–14.6)
+ for(const z of [5.59,9.59])W(-.15,z,2.16,z+.25,.2,M.rc,'RC 隔牆・t=25 cm（依 A2-01）');
+ box(g,-.15,B,2.88,2.16,B+.5,5.59,M.glass,'base','汙廢水井（積水示意）・人孔蓋＋爬梯（依 A2-01）');
+ for(const x of [.86,1.22])box(g,x-.02,B,2.92,x+.02,.2,2.96,M.frame,'base','汙廢水井 爬梯');
+ for(let y=B+.3;y<.2;y+=.3)box(g,.84,y,2.92,1.24,y+.025,2.96,M.frame,'base','汙廢水井 爬梯');
+ box(g,.74,.36,3.52,1.34,.42,4.12,M.frame,'slab','汙廢水井 人孔蓋 60×60（依 A2-01）');
+ box(g,-.15,B,5.84,2.16,-.05,9.59,M.fill,'base',F);
+ box(g,.4,B,10.62,1.8,B+2.0,14.17,M.tank,'base','10 人份汙水處理設施・W355×D140×H200 cm（位置依 A2-01）');
+ box(g,-.15,B,9.84,2.16,-.05,10.62,M.fill,'base',F);
+ box(g,-.15,B,14.17,2.16,-.05,14.6,M.fill,'base',F);
+ box(g,-.15,B+2.0,10.62,2.16,-.05,14.17,M.fill,'base',F);
+ box(g,-.15,B,10.62,.4,B+2.0,14.17,M.fill,'base',F);box(g,1.8,B,10.62,2.16,B+2.0,14.17,M.fill,'base',F);
+ // east light well: IW1 glazing, gravel floor, grating at 1F
+ box(g,10.6,B,6.9,10.66,-.72,14.6,M.glass,'base','IW1 採光窗');
+ for(let z=6.9;z<=14.61;z+=1.284)box(g,10.58,B,z-.025,10.68,-.72,z+.025,M.frame,'base','IW1 窗框');
+ box(g,10.7,B,6.7,11.45,B+.12,14.8,M.gravel,'base','採光井碎石鋪面');
+ box(g,10.60,.40,6.6,10.75,.90,14.9,M.slab,'slab','採光井 RC 矮牆・頂 FL＋50（A4-06 詳4／5）');
+ box(g,10.75,.92,6.6,11.95,.94,14.9,M.glass,'wall','採光井頂蓋・6+6 mm low-e 鍍膜玻璃，1/100 斜向，端部嵌入牆面刻溝 silicon 填縫（A4-06 詳5）');
+ rails(g,[sg(10.53,6.6,10.53,14.9,1,0)],.40,.85,0,'C');
+}
+
+/* 1F outside: 107 front yard, access lane ramp, gate + canopy, dog house, west grille, RC boundary wall */
+function frontYard(g){
+ const P=M.pave;
+ box(g,.16,0,-2.12,12.05,.4,0,P,'slab','107 前院鋪面 1S1・+40');
+ wedge(g,'z',-6.9,-2.12,8.67,10.95,0,0,.4,P,'slab','車道坡道 斜1S1・±0（臨路）→ +40');
+ box(g,10.95,0,-6.6,12.05,.5,-2.12,M.planter,'slab','側邊植栽帶（示意）');
+ box(g,12.05,0,-6.9,12.25,2.6,15.5,M.rc,'wall','二次 RC 圍牆 H=260（F1）');
+ const TBC=mat(0xd9822b,{roughness:.5,metalness:.3});
+ hBeam(g,10.85,0,12.15,0,2.95,[.1,.1,.006,.008],'【待確認】雨遮梁 T1 斜樑（軸A、SC1 東側懸臂）・H-100×100×6×8・SN400B・僅見於舊稿 S1-04（3/31），現行 S1-01 無；建築 A2-02 註「雨遮（二次施工）」');BR[BR.length-1].o.material=TBC;
+ // lane gate + entrance canopy (入口雨遮詳 6/A5-01)
+ rails(g,[sg(8.67,-6.6,10.95,-6.6,0,-1)],0,2.4);
+ // canopy structure：僅見於舊稿 S1-04（3/31）SC3 管柱、T1 梁、C 型鋼 —— 保留並標示【待確認】
+ for(const [x,z] of [[8.78,-2.85],[10.77,-2.85],[8.78,-5.96],[8.78,-5.67],[11.87,-5.67],[8.78,-6.78],[10.76,-6.78]]){
+  const o=new T.Mesh(new T.CylinderGeometry(.04,.04,2.85,16),TBC);o.position.set(x,2.85/2,z);o.castShadow=true;
+  o.userData={cat:'str',info:'【待確認】雨遮柱 SC3・鋼管 ∅80×4.5・STK400・僅見於舊稿 S1-04'};g.add(o)}
+ for(const [z,x2] of [[-2.85,11.95],[-5.67,11.87],[-6.78,10.95]]){hBeam(g,8.78,z,x2,z,2.95,[.1,.1,.006,.008],'【待確認】雨遮梁 T1 斜樑・H-100×100×6×8・SN400B（僅見於舊稿 S1-04；斜度未提供）');BR[BR.length-1].o.material=TBC}
+ for(const [x,z1,z2] of [[8.63,-7,-1.35],[9.43,-7,-1.35],[10.23,-7,-1.35],[10.95,-7.1,-1.35],[11.95,-5.85,-2.85]])box(g,x-.025,2.95,z1,x+.025,3.05,z2,TBC,'str','【待確認】雨遮 C 型鋼檁條（舊稿 S1-04）');
+ box(g,8.63,3.05,-7.0,10.95,3.08,-1.35,M.frame,'wall','入口雨遮版・+305');box(g,10.95,3.05,-5.86,11.95,3.08,-1.35,M.frame,'wall','入口雨遮版・+305');
+ // dog house by the core (狗屋詳 3/A5-01)
+ box(g,9.1,.35,-1.95,10.8,1.35,-.15,M.panel2,'wall','狗屋（示意）');
+ for(let i=0;i<6;i++)box(g,9.08,.45+i*.15,-1.97,10.82,.5+i*.15,-1.93,M.frame,'wall','狗屋百葉');
+ // west side: aluminium grille gate along the parking + metal plate fascia
+ rails(g,[sg(-.4,4.6,-.4,14.8,-1,0)],0,2.5);
+ box(g,-.6,2.95,4.5,0,3.05,14.9,M.frame,'wall','金屬板飾帶');
+}
+
+/* 4F: 乙梯 up through the 5F void to the −90 level at the C end */
+function extra4F(g,f){
+ box(g,-.35,9.98,-.94,6.39,12.00,-.66,M.panel,'wall','408 陽露台 RC 圍牆 H=120（A2-03；北面；外皮與 3F 外牆 z−0.94 齊平）・外皮仿石塗料下延至 3F 陽台天花 +1000，包住 Sb1 邊梁與 SB2 梁端（A3 外牆連續、比照陽台頂緣飾帶）');
+ box(g,-.35,9.98,-.94,-.17,12.00,1.55,M.panel,'wall','408 陽露台 RC 圍牆 H=120（A2-03；西面；外皮與 4F 外牆 x−0.35 齊平）・外皮下延至 3F 陽台天花 +1000，包住 SB2 邊梁');
+ box(g,-.35,9.98,1.55,-.17,10.80,4.30,M.panel,'wall','3F 陽台（x0～1.2）西緣頂緣飾帶・仿石塗料・外皮與 4F 外牆 x−0.35 齊平（A3 外牆連續），包住 SB2 邊梁');
+ box(g,6.23,10.30,-.66,6.39,12.00,.19,M.panel,'wall','408 陽露台 RC 圍牆 H=120（A2-03；東面）');
+ flight(g,.22,1.1,8.99,1,.23,f.y,(13.75-f.y)/17,17,'乙梯（4F→5F 降板區，A5-01：17 級 @17.4、16 踏 @23）',[[1.1,1]],'G',{top:[12.93,14.95]});   // 上端水平接欄杆 B（頂 14.95）
+}
+/* 5F: void, −90 split level, 505 open court, +1675 frame */
+function extra5F(g,f){
+ const y=f.y,lo=13.75;
+ deckSlab(g,[[0,12.9,6,14.9]],lo,.15,'五樓降板區 DS1・SB2(−90)・完成面 +1375');
+ box(g,0,14.2,14.72,6,14.45,14.9,M.panel,'wall',WL);
+ box(g,0,14.2,12.9,.18,14.45,14.72,M.panel,'wall',WL);
+ box(g,5.82,14.2,12.9,6,14.45,14.72,M.panel,'wall',WL);
+ // void edge railings
+ rails(g,[sg(0,9,5.105,9,0,1)],y,1.20);   // 東端接降板區短梯斜扶手（x5.08）
+ rails(g,[sg(0,1.55,4.4,1.55,0,-1)],y,1.20);
+ rails(g,[sg(1.045,12.9,5.105,12.9,0,-1)],13.85,1.10,0,'B');   // 西端接乙梯扶手（x1.07）、東端接短梯扶手（x5.08）   // 欄杆 B：自降板完成面 +1385 起 10＋70＋30，頂 14.95（A4-06 詳3）
+ // Sb5 於樓梯底: sloped from 5F beam Sb1 (z 8.89) down to the drop-level Sb1(−90) (z 12.82)
+ for(const x of [5.16,5.76])sBeam(g,x,8.89,y-.15,x,12.82,lo-.15,SEC.Sb5,'樓梯小梁 Sb5（於樓梯底，斜梁）・H-200×100×5.5×8・SN400B');
+ // short stair up from −90 level to the bridge (Sb5 於樓梯底)
+ flight(g,5.05,5.95,12.9,-1,.65,lo,(14.4-lo)/6,6,'樓梯（降板區→五樓，Sb5 於樓梯底）',[[5.05,-1]],'A',{bot:[12.93,14.95],top:[8.97,15.60]});   // 下端接欄杆 B、上端接 5F 挑空欄杆（頂 15.60）
+ // 505 courtyard: glass all round, no roof
+ // 露台（A2-03 完成 +1445，室內 +1450）：DS1 上加防水＋鋪面；西側 x=0 露台外牆（A3-01：z1.55～5.95 頂 +16.50；z5.95～8.75 至 RF）
+ for(const r of f.ter)box(g,r[0],y,r[1],r[2],y+.05,r[3],M.deck,'slab','5F 露台 防水＋鋪面・完成 +1445・1/100 洩水至溢水口（A2-03）');
+ box(g,-.35,y-.15,1.55,-.17,16.50,5.95,M.panel,'wall','5F 西側露台 RC 外牆 t15・頂 +1650・仿石塗料（A3-01 西向）');
+ box(g,-.35,y-.15,5.95,-.17,17.55,8.75,M.panel,'wall','5F 西側露台外牆 t15・至 RF（A3-01；高窗待 RFI）');
+ // +1675 frame over 504 / A–A'
+ const t=16.75;
+ beamList(g,['Sb1:-0.1,-0.85,-0.1,1.55:+1675 構架','SB2:6.1,-0.85,6.1,1.55:+1675 構架','Sb1:-0.1,-0.7,6.1,-0.7:+1675 構架','Sb1:-0.1,1.55,1.1,1.55:+1675 構架'],t+.15);
+ colPut(g,C2(-.1,1.55,'SC2A',1),y,t,'（+1675 構架；5F 處與下段 H 向柱轉 90°，待 RFI）',0);
+ box(g,-.05,t+.01,-.8,6.05,t+.03,1.5,M.glass,'wall','+1675 構架頂（雨遮，示意）');
+ {const PI='+1675 構架外立板・仿石塗料 H285（A4-05 剖1、A3-01／03）：立板底 13.66 包住下層構架梁；頂維持 16.80 包住構架梁（圖面量 16.51 低於 S1 梁頂 16.75，待 RFI）';
+  const FR='+1675 構架開口 鋼板邊框・烤漆（A4-05 剖1）';
+  // 北面：開口 x 2.70～4.20，自樓板面 14.40 開至構架梁底 16.75（A3-03 北向）
+  box(g,-.36,13.66,-.97,2.70,16.80,-.79,M.panel,'wall',PI);box(g,4.20,13.66,-.97,6.30,16.80,-.79,M.panel,'wall',PI);
+  box(g,2.70,13.66,-.97,4.20,14.40,-.79,M.panel,'wall',PI+'（開口下緣，包覆樓板面梁）');box(g,2.70,16.75,-.97,4.20,16.80,-.79,M.panel,'wall',PI);
+  for(const [x1,y1,x2,y2] of [[2.68,14.38,2.72,16.77],[4.18,14.38,4.22,16.77],[2.68,14.38,4.22,14.42]])box(g,x1,y1,-1.0,x2,y2,-.76,M.frame,'wall',FR);
+  // 西面：開口 z 0.11～1.33、y 14.56～15.75（A3-01 西向、A4-05）
+  box(g,-.36,13.66,-.79,-.18,16.80,.11,M.panel,'wall',PI);box(g,-.36,13.66,1.33,-.18,16.80,1.55,M.panel,'wall',PI);
+  box(g,-.36,13.66,.11,-.18,14.56,1.33,M.panel,'wall',PI);box(g,-.36,15.75,.11,-.18,16.80,1.33,M.panel,'wall',PI);
+  for(const [z1,y1,z2,y2] of [[.09,14.54,.13,15.77],[1.31,14.54,1.35,15.77],[.09,14.54,1.35,14.58],[.09,15.73,1.35,15.77]])box(g,-.39,y1,z1,-.15,y2,z2,M.frame,'wall',FR);
+  box(g,-.36,13.64,-.97,6.30,13.66,-.58,M.frame,'wall','+1675 構架梁底 鋼板邊框封底（A4-05 剖1）');
+  box(g,-.36,13.64,-.58,.02,13.66,1.31,M.frame,'wall','+1675 構架梁底 鋼板邊框封底（A4-05 剖1）');
+  box(g,-.36,16.80,-.97,6.30,16.83,1.55,M.frame,'wall','+1675 構架頂 烤漆金屬蓋板（A4-05）');
+  // 構架梁朝露台的內側與梁底：A4-05 剖1 未標材料（RFI R12-4）→ 模型比照外立板仿石塗料包覆，梁底留烤漆鋼板邊框
+  const PJ='【比照外立板・待 RFI R12-4】+1675 構架梁內側＋梁底包覆・仿石塗料板（A4-05 剖1 僅標外側仿石塗料／頂部金屬蓋板／開口鋼板邊框，梁內側與梁底未標）';
+  box(g,-.18,16.42,-.79,6.30,16.80,-.60,M.panel,'cover',PJ+'・Sb1 z−0.70');                 // 北梁 Sb1：內側面＋梁底
+  box(g,-.18,16.42,-.60,.0,16.80,1.31,M.panel,'cover',PJ+'・Sb1 x−0.10');                   // 西梁 Sb1
+  box(g,5.97,16.32,-.60,6.23,16.80,1.55,M.panel,'cover',PJ+'・SB2 x6.10');                  // 東梁 SB2 H400
+  box(g,-.18,16.42,1.45,1.21,16.80,1.65,M.panel,'cover',PJ+'・Sb1 z1.55');                  // 南梁 Sb1
+  box(g,-.18,16.40,-.79,6.30,16.42,-.58,M.frame,'cover','+1675 構架梁底 烤漆鋼板邊框（比照 A4-05 剖1）')}
+}
+
+/* ---------- ground, soil, site, grid ---------- */
+const env=new T.Group();scene.add(env);
+{
+ const H=[-.0,-.0,11.7,14.9],E=60,gy=0;
+ const pcs=[[-E,-E,E,H[1]],[-E,H[3],E,E],[-E,H[1],H[0],H[3]],[H[2],H[1],E,H[3]],[10.65,0,11.7,6.6]];
+ for(const p of pcs){
+  box(env,p[0],gy-.02,p[1],p[2],gy,p[3],M.ground,'ground','地面 GL±0').castShadow=false;
+  box(env,Math.max(p[0],-14),-6,Math.max(p[1],-14),Math.min(p[2],25),gy-.03,Math.min(p[3],29),M.soil,'ground','土壤');
+ }
+ // site boundary
+ const site=[[-1.27,-1.61],[2.54,-3.34],[8.64,-3.8],[8.64,-7.15],[12.22,-6.8],[12.22,16.6],[8.64,16.6],[8.53,15.73],[-.35,15.57],[-1.27,15.34]];
+ const sg=new T.BufferGeometry().setFromPoints(site.concat([site[0]]).map(p=>new T.Vector3(p[0],.03,p[1])));
+ const sl=new T.Line(sg,new T.LineDashedMaterial({color:0xe8462c,dashSize:.5,gapSize:.3}));sl.computeLineDistances();sl.userData={cat:'axis'};env.add(sl);
+ const ls=sprite('地界線',.4);ls.position.set(12.6,.3,-6);ls.userData={cat:'axis'};env.add(ls);
+ // grid
+ const gm=new T.LineDashedMaterial({color:0x4a5258,dashSize:.6,gapSize:.15});
+ const ln=(a,b,lab,lp)=>{const l=new T.Line(new T.BufferGeometry().setFromPoints([a,b]),gm);l.computeLineDistances();l.userData={cat:'axis'};env.add(l);
+  const s=sprite(lab,.55,1);s.position.copy(lp);s.userData={cat:'axis'};env.add(s)};
+ [['1',0],['2',6],['3',8.6],['4',10.65]].forEach(([n,x])=>ln(new T.Vector3(x,.04,-2.4),new T.Vector3(x,.04,17),n,new T.Vector3(x,.3,-2.8)));
+ [['A',0],["A'",1.55],['B',4.5],["B'",6.6],["C'",12.85],['C',14.9]].forEach(([n,z])=>ln(new T.Vector3(-2.2,.04,z),new T.Vector3(13,.04,z),n,new T.Vector3(-2.6,.3,z)));
+}
+
+/* ---------- 鋼構隱藏：柱腳 RC 包覆＋柱身矽酸鈣板方箱；5F 待確認外露點 ---------- */
+const MENC2=new T.MeshStandardMaterial({color:0x9c968b,transparent:true,opacity:.45,depthWrite:false});
+const MBOX=mat(0xf3efe4);
+const MRFI=mat(0xff8a1f,{transparent:true,opacity:.85,emissive:0x5a2600});
+function rfiTag(g,t,x,y,z){const s=sprite(t,.34);s.position.set(x,y,z);s.userData={cat:'rfi'};g.add(s)}
+const CSTUD=[];
+function flushCStud(){if(!CSTUD.length)return;
+ const g=G[1],sh=new T.CylinderGeometry(.0095,.0095,.076,8),hd=new T.CylinderGeometry(.016,.016,.01,10),ST=mat0(0x8d949a);
+ const m1=new T.InstancedMesh(sh,ST,CSTUD.length),m2=new T.InstancedMesh(hd,ST,CSTUD.length),M4=new T.Matrix4(),R4=new T.Matrix4();
+ CSTUD.forEach(([x,y,z,ax],i)=>{const sx=Math.sign(ax=='x'?x-0:z-0);
+  R4.makeRotationFromEuler(new T.Euler(ax=='z'?Math.PI/2:0,0,ax=='x'?Math.PI/2:0));
+  M4.copy(R4).setPosition(x,y,z);m1.setMatrixAt(i,M4);m2.setMatrixAt(i,M4)});
+ const info=`柱腳 RC 包覆段剪力釘 19φ×76L @300（S3-06 詳13 SC1 每面 3 支、S3-07 詳14 SC2 每面 1 支；腹板兩面＋翼板外側；僅柱腳包覆段，高度依 RC 包覆頂）・共 ${CSTUD.length} 支`;
+ for(const m of [m1,m2]){m.userData={cat:'conn',info};g.add(m)}console.log('colstuds',CSTUD.length)}
+function covers(){
+ CR.forEach(C=>{
+  if(C.hanger)return;
+  const gi=G.indexOf(C.g),f=F[gi];if(!f||gi<1)return;
+  const big=C.sz[0]>.3,bx=big?.6:.4;
+  // 1F 柱腳 RC 包覆（S3-06 詳13／S3-07 詳14）
+  let yb=C.y1;
+  if(gi==1&&!C.onBeam){const e=big?.65:.45,top=Math.max(C.y1,.2);
+   box(C.g,C.x-e/2,0,C.z-e/2,C.x+e/2,top,C.z+e/2,MENC2,'cover',`【待確認】柱腳 RC 包覆 ${big?'SC1 650×650（S3-06 詳13）・16N-#5':'SC2 450×450（S3-07 詳14）・8N-#5'} 主筋焊於柱座板・箍 #4@20・剪力釘 19φ×76L@300；包覆頂高圖面未標，模型暫取至樓版面 +${Math.round(top*100)}`);
+   yb=top;
+   // 柱腳包覆段剪力釘 19φ×76L@300（S3-06 詳13／S3-07 詳14）：腹板兩面＋兩翼板外側
+   const [d,b,tw]=C.sz,us=big?[-.1,0,.1]:[0],ys=[.1];for(let yy=.3;yy<=top-.1+1e-6;yy+=.3)ys.push(yy);
+   for(const yy of ys)for(const u of us){
+    const W=[[tw/2+.038,u,'x'],[-(tw/2+.038),u,'x']],Fl=[[u,d/2+.038,'z'],[u,-(d/2+.038),'z']];
+    for(const [a,c,ax] of W.concat(Fl)){const dx=C.rot?c:a,dz=C.rot?a:c,axr=C.rot?(ax=='x'?'z':'x'):ax;CSTUD.push([C.x+dx,yy,C.z+dz,axr])}}
+  }
+  if(gi==1&&Math.abs(C.z-14.9)<.01){const x1=C.x-.3,x2=C.x+.3;
+   box(C.g,x1,yb,C.z-.3,x2,2.90,C.z+.3,MRFI,'cover','【假設・待 RFI R12-1】停車場 C 線 SC1A：A2-01、A7-01 畫裸 H，A3-03 立面為淺色仿石塗料柱面；柱腳 RC 包覆頂高、柱身外裝均待確認（非結構圖規定）');return}
+  // 柱身方箱：裁切至該層外牆外皮
+  const R=(f.enc||[]).concat(f.bal||[],[CORE]);
+  const X0=Math.min(...R.map(r=>r[0]))-.35,X1=Math.max(...R.map(r=>r[2]))+.35,Z0=Math.min(...R.map(r=>r[1]))-.35,Z1=Math.max(...R.map(r=>r[3]))+.35;
+  const x1=Math.max(C.x-bx/2,X0),x2=Math.min(C.x+bx/2,X1),z1=Math.max(C.z-bx/2,Z0),z2=Math.min(C.z+bx/2,Z1),y2=C.y2-.15;
+  if(y2-yb<.2||x2-x1<.05||z2-z1<.05)return;
+  const out=(f.bal||[]).some(r=>C.x>=r[0]-.01&&C.x<=r[2]+.01&&C.z>=r[1]-.01&&C.z<=r[3]+.01)&&!(f.enc||[]).some(r=>C.x>=r[0]-.05&&C.x<=r[2]+.05&&C.z>=r[1]-.05&&C.z<=r[3]+.05)&&!(C.x>=CORE[0]-.15&&C.x<=CORE[2]+.15&&C.z>=CORE[1]-.15&&C.z<=CORE[3]+.15);
+  const o=box(C.g,x1,yb,z1,x2,y2,z2,out?M.panel:MBOX,'cover',
+   out?`戶外柱包覆・RC 包覆（S3-06 詳13／S3-07 詳14 主筋＋箍筋＋剪力釘）＋外側仿石塗料（A3 立面，與外牆同色）・外框約 ${Math.round(bx*100)}×${Math.round(bx*100)} cm・A2 誤用室內輕隔間圖例；外裝材料、防水收頭無詳圖，待確認（RFI B）`
+   :`柱身包覆・6+6mm 矽酸鈣板刷漆方箱（A2-01 輕隔間圖例），外框約 ${Math.round(bx*100)}×${Math.round(bx*100)} cm（依 A2 量測取整）・防火時效圖面未規定（S3-03 註15 詳建築圖說），待確認`);
+ });
+ flushCStud();
+ // 5F 降板區 503：凸出降板地面的鋼梁
+ const g5=G[F.findIndex(f=>f.id=='5F')];
+ BR.filter(B=>B.g===g5&&Math.abs(B.x2-B.x1)<.01&&Math.max(B.z1,B.z2)>13&&B.yTop>13.9&&B.yTop-B.sz[0]<13.76).forEach(B=>{
+  const h=B.sz[1]/2+.03;
+  box(g5,B.x1-h,13.75,12.9,B.x1+h,B.yTop+.005,Math.min(14.9,Math.max(B.z1,B.z2)),MRFI,'rfi',
+   '【待確認】5F 503 降板區：鋼梁凸出降板地面（A4-06 剖1 約 37 cm），建築未畫包覆・'+B.info)});
+ const y5=F.find(f=>f.id=='5F').y;
+ rfiTag(g5,'待確認：503 降板區梁外露',3,y5-.2,13.6);
+ rfiTag(g5,'待確認：乙梯挑空四周梁側',.65,y5+.4,10.8);
+ rfiTag(g5,'比照包覆・待確認：+1675 構架梁內側',3,16.2,.4);
+ rfiTag(g5,'比照仿石塗料・待確認：504 露台柱外裝',7.2,y5+1.6,.6);
+ // RF 北緣（z1.55）與 x1.1 西緣：屋頂邊梁懸在 5F 戶外（504 露台、402 上方屋頂）之上，梁外側／梁底外露
+ // A4-05 剖1／A4-06 剖1：女兒牆外皮包住邊梁外側、仿石塗料；A7-03 504 露台頂 H=250 帳板 → 女兒牆外皮下延至帳板高，帳板補到 x8.36
+ {const PE='RF 邊梁外側封板・仿石塗料（女兒牆外皮下延至 504 露台頂帳板 +1690，A4-05 剖1／A4-06 剖1 女兒牆包梁外側；圖面無此段詳圖，比照）';
+  box(g5,.66,16.88,1.21,8.36,17.70,1.39,M.panel,'cover',PE+'・z1.55 SB2／Sb1');
+  box(g5,.66,16.88,1.39,.84,17.70,2.80,M.panel,'cover',PE+'・x1.10 SB2');
+  box(g5,.66,16.86,1.21,8.36,16.88,1.55,M.panel,'cover','RF 邊梁封底板（帳板收邊）');
+  box(g5,5.85,16.88,1.55,8.36,16.90,2.95,M.ceil,'cover','【比照 A7-03 504 露台頂 H=250 帳板・待確認】RF 版底（402 上方戶外區）帳板，遮蔽鋼承板與 Sb1')}
+}
+
+/* r14（建築／門窗／欄杆／營造四組交叉審查）外露點封板與缺件 */
+function extras14(){
+ const gF=id=>G[F.findIndex(f=>f.id==id)],g2=gF('2F'),g4=gF('4F'),g5=gF('5F'),gR=gF('RF');
+ // 4F 東凸窗盒（W17，x6～6.7、z6.3～9.35）：盒底封板＋滴水；盒牆加高至 14.45＋壓頂（盒頂 5F 版是否存在待 RFI：A3-02 盒頂 4F+3.00）
+ box(g4,6.17,10.55,6.06,6.94,10.65,9.59,M.panel,'wall','4F 凸窗盒底封板・仿石塗料＋滴水（遮蔽鋼承板懸臂；盒下無梁、懸臂 0.6～0.7 m 待結構 RFI）');
+ const BX='4F 凸窗盒女兒牆 加高至 +1445・仿石塗料（遮蔽 5F 版緣與鋼承板；盒頂防水洩水 1/50）',CP='4F 凸窗盒 壓頂 +1455';
+ box(g4,6.76,14.25,6.06,6.94,14.45,9.59,M.panel,'wall',BX);box(g4,6.0,14.25,6.06,6.94,14.45,6.24,M.panel,'wall',BX);box(g4,6.0,14.25,9.41,6.94,14.45,9.59,M.panel,'wall',BX);
+ box(g4,6.73,14.45,6.03,6.97,14.55,9.62,M.slab,'wall',CP);box(g4,6.0,14.45,6.03,6.97,14.55,6.27,M.slab,'wall',CP);box(g4,6.0,14.45,9.38,6.97,14.55,9.62,M.slab,'wall',CP);
+ // 308 東緣 x=6 通縫（SB1 腹板外露）
+ box(g2,6.00,6.40,12.99,6.35,7.20,13.40,M.panel,'wall','308 東緣補塊・仿石塗料（封 SB1 外露縫，與 3F 樓板同時澆置）');
+ // RF 西簷北端：懸臂梁北側腹板封板
+ box(gR,-.38,17.23,5.71,.76,17.55,5.89,M.panel,'wall','RF 西簷北端封板・仿石塗料（遮蔽懸臂 Sb1 腹板）');
+ // 211 陽台外框（A3-03 北向立面量測，格線比例 157.5 px/m）：深色仿石塗料連續「口」字框
+ //   外框 x1.60～8.78、+336～+661；內框開口 x1.75～8.48、+376～+646 → 東框寬 30、西框寬 15、頂帶 15、底帶 40
+ //   A3-03 西側另畫一條寬 45 深色帶（x1.15～1.60）：業主確認現場無此構件，不建模（列 RFI）
+ {const FR='211 陽台外框・深色仿石塗料（A3-03 北向：連續口字框，外框 x1.60～8.78、+336～+661；輕鋼架＋仿石塗料）',z0=-1.63,z1=-1.35;
+  box(g2,8.48,3.36,z0,8.78,6.61,z1,M.panel2,'wall',FR+'・東框 寬 30');
+  box(g2,1.60,3.36,z0,1.75,6.61,z1,M.panel2,'wall',FR+'・西框 寬 15');
+  box(g2,1.75,6.46,z0,8.48,6.61,z1,M.panel2,'wall',FR+'・頂帶 15');
+  box(g2,1.75,3.36,z0,8.48,3.76,z1,M.panel2,'wall',FR+'・底帶 40（含板緣翻邊外皮）');
+}
+}
+/* 剪力釘 16φ×110L@300（S3-08 詳23）：翼板寬 <300 → 單排；承鋼承板之鋼梁（2F 以上樓版、屋頂版） */
+function studs(){
+ const geo=new T.CylinderGeometry(.008,.008,.11,8),hd=new T.CylinderGeometry(.0145,.0145,.01,10),ST=mat0(0x8d949a);
+ const per=new Map();
+ BR.forEach(B=>{const gi=G.indexOf(B.g);if(gi<2)return;
+  if(/雨遮|構架|樓梯|平台|待確認/.test(B.info))return;
+  const L=Math.hypot(B.x2-B.x1,B.z2-B.z1);if(L<.5)return;
+  const ux=(B.x2-B.x1)/L,uz=(B.z2-B.z1)/L,rows=B.sz[1]>=.3?[-.05,.05]:[0],nx=-uz,nz=ux;
+  const a=per.get(B.g)||[];per.set(B.g,a);
+  for(let u=.25;u<=L-.25+1e-6;u+=.3)for(const o of rows)a.push([B.x1+ux*u+nx*o,B.yTop,B.z1+uz*u+nz*o]);
+ });
+ let tot=0;
+ per.forEach((a,g)=>{tot+=a.length;
+  const m1=new T.InstancedMesh(geo,ST,a.length),m2=new T.InstancedMesh(hd,ST,a.length),q=new T.Matrix4();
+  a.forEach((p,i)=>{q.makeTranslation(p[0],p[1]+.055,p[2]);m1.setMatrixAt(i,q);q.makeTranslation(p[0],p[1]+.105,p[2]);m2.setMatrixAt(i,q)});
+  const info=`剪力釘 16φ×110L @300 mm・翼板寬 <300 單排（S3-08 詳23）・植焊穿透鍍鋅鋼承板（詳22）・本層 ${a.length} 支（示意，端部起 25 cm）`;
+  for(const m of [m1,m2]){m.userData={cat:'conn',info};g.add(m)}
+ });
+ console.log('studs',tot);
+}
+
+/* ---------- state & UI ---------- */
+const st={upto:F.length-1,exp:0,cut:'0',pos:.4,lay:{str:1,slab:1,wall:1,rail:1,stair:1,base:1,ground:1,axis:1,room:0,tag:0,part:1,ceil:1,conn:1,cover:1,rfi:1,deck:1,stc:1,plat:1,hwall:1,spec:0,colc:1}};
+const LAY=[['wall','外牆門窗'],['str','鋼柱梁'],['slab','樓板混凝土'],['deck','鍍鋅鋼承板'],['rail','欄杆'],['stair','鋼梯'],['stc','樓梯混凝土'],['plat','樓梯平台'],['hwall','樓梯欄杆扶手'],['base','地下室基礎'],['ground','地面土壤'],['axis','軸線標高'],['part','室內隔間'],['ceil','天花板'],['cover','柱包覆'],['rfi','待確認標示'],['conn','接頭／螺栓'],['spec','鋼構規格標籤'],['colc','柱心＋柱尺寸'],['room','空間名稱'],['tag','門窗編號']];
+const lay=document.getElementById('layers');
+lay.innerHTML=LAY.map(([k,n])=>`<label><input type="checkbox" data-k="${k}" ${st.lay[k]?'checked':''}>${n}</label>`).join('');
+lay.addEventListener('change',e=>{st.lay[e.target.dataset.k]=e.target.checked?1:0;apply()});
+const STEEL=new Set(['str','conn','stair','axis']);   // 一鍵只看鋼構：鋼柱梁、接頭螺栓、鋼梯（含平台鋼板）、軸線
+function setLay(f){for(const [k] of LAY)if(k!='spec')st.lay[k]=f(k)?1:0;lay.querySelectorAll('input').forEach(i=>i.checked=!!st.lay[i.dataset.k]);apply()}
+document.getElementById('onlySteel').addEventListener('click',()=>setLay(k=>STEEL.has(k)));
+document.getElementById('showAll').addEventListener('click',()=>setLay(k=>!['room','tag'].includes(k)));
+
+const fl=document.getElementById('floors');
+const rows=[{nm:'全部樓層',lv:'',k:F.length-1}].concat(F.slice().reverse().map((f,i)=>({nm:f.nm,id:f.id,lv:f.lv.split(' ')[1],k:F.length-1-i})));
+fl.innerHTML=rows.map((r,i)=>`<button data-k="${r.k}" data-all="${i==0?1:0}" aria-pressed="${i==0}"><b>${r.id||'ALL'}</b><small>${r.nm}</small><em>${r.lv}</em></button>`).join('');
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ [...fl.children].forEach(x=>x.setAttribute('aria-pressed',x==b));
+ st.upto=+b.dataset.k;st.all=b.dataset.all=='1';
+ if(st.cut=='y'&&b.dataset.all!='1'){st.pos=(F[st.upto].y+1.4-RNG.y[0])/(RNG.y[1]-RNG.y[0]);cp.value=st.pos}
+ if(st.cut=='y')goPlan();
+ apply()});
+
+const RNG={x:[-1,11.8],z:[-2,16],y:[-5,22]};
+const cutB=document.getElementById('cut'),cp=document.getElementById('cutPos'),cv=document.getElementById('cutV');
+const plane=new T.Plane();
+cutB.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ [...cutB.children].forEach(x=>x.setAttribute('aria-pressed',x==b));st.cut=b.dataset.m;
+ st.pos=st.cut=='x'?.38:st.cut=='z'?.45:st.cut=='y'?(F[Math.min(st.upto,5)].y+1.4-RNG.y[0])/(RNG.y[1]-RNG.y[0]):st.pos;cp.value=st.pos;
+ if(st.cut=='x')go('e');else if(st.cut=='z')go('s');else if(st.cut=='y')goPlan();
+ apply()});
+cp.addEventListener('input',()=>{st.pos=+cp.value;apply()});
+document.getElementById('exp').addEventListener('input',e=>{st.exp=+e.target.value;apply()});
+
+function apply(){
+ G.forEach((g,i)=>{g.visible=i<=st.upto;g.position.y=i*st.exp*4.2});
+ env.visible=true;
+ scene.traverse(o=>{const c=o.userData&&o.userData.cat;if(c)o.visible=!!st.lay[c]&&((c!='spec'&&c!='colc')||st.all!==false||o.userData.gi==st.upto)&&!(o.userData.dim&&(st.all!==false?o.userData.gi!==DIM0:o.userData.gi!==st.upto))});   // 規格標籤：選單層時只顯示該層
+ fl.querySelectorAll('button').forEach(b=>b.classList.toggle('dim',b.dataset.all!='1'&&+b.dataset.k>st.upto));
+ const on=st.cut!='0';cp.disabled=!on;
+ if(on){
+  const [a,b]=RNG[st.cut],v=a+(b-a)*st.pos;
+  if(st.cut=='x')plane.set(new T.Vector3(-1,0,0),v);
+  if(st.cut=='z')plane.set(new T.Vector3(0,0,-1),v);
+  if(st.cut=='y')plane.set(new T.Vector3(0,-1,0),v);
+  R.clippingPlanes=[plane];
+  const lab={x:['軸1 西','軸4 東'],z:['軸A 北','軸C 南'],y:['筏基','屋頂']}[st.cut];
+  document.getElementById('cutA').textContent=lab[0];document.getElementById('cutB').textContent=lab[1];
+  cv.textContent=(st.cut=='y'?'標高 ':'位置 ')+(v*100).toFixed(0)+' cm';
+ }else{R.clippingPlanes=[];cv.textContent='';document.getElementById('cutA').textContent='—';document.getElementById('cutB').textContent='—'}
+}
+
+/* views */
+const VW={p:[[-29,24,-26],[5.3,8,7.4]],c:[[-15,30,-12],[5.3,2,7.4]]};
+/* 正投影視角：方向向量（相機在目標的哪一側）；等角＝正等角投影（仰角 35.26°），垂直線保持垂直 */
+const OD={n:[0,0,-1],s:[0,0,1],e:[1,0,0],w:[-1,0,0],t:[0,1,1e-6],inw:[-1,1,-1],ine:[1,1,-1],ise:[1,1,1],isw:[-1,1,1]};
+const OH=OD;let curO=null;
+const BB=[[-3.2,-3.6,-7.2],[12.8,22.2,16.2]];   // 取景範圍：含前院、地下室、屋突與尺寸標註
+function fitO(k){const d=new T.Vector3(...OD[k]).normalize(),c=new T.Vector3(4.8,9.3,4.5);
+ ocam.up.set(0,1,0);ocam.position.copy(c).addScaledVector(d,80);ocam.lookAt(c);ocam.updateMatrixWorld();
+ const inv=ocam.matrixWorldInverse,lo=[1e9,1e9],hi=[-1e9,-1e9];
+ for(const x of [BB[0][0],BB[1][0]])for(const y of [BB[0][1],BB[1][1]])for(const z of [BB[0][2],BB[1][2]]){
+  if(k=='t'&&y<0)continue;const v=new T.Vector3(x,y,z).applyMatrix4(inv);lo[0]=Math.min(lo[0],v.x);lo[1]=Math.min(lo[1],v.y);hi[0]=Math.max(hi[0],v.x);hi[1]=Math.max(hi[1],v.y)}
+ const w=stage.clientWidth,h=stage.clientHeight,a=w/h,TB=document.getElementById('views').offsetHeight+24,he=Math.max(100,h-TB-30),H0=Math.max((hi[1]-lo[1])/2,(hi[0]-lo[0])/2/(w/he))*1.04+.2,H=H0*h/he;   // 上方保留視角按鈕列高度
+ const rx=new T.Vector3().setFromMatrixColumn(ocam.matrixWorld,0),uy=new T.Vector3().setFromMatrixColumn(ocam.matrixWorld,1);
+ const sh=rx.multiplyScalar((lo[0]+hi[0])/2).add(uy.multiplyScalar((lo[1]+hi[1])/2+(TB-30)/2*(2*H/h)));c.add(sh);
+ Object.assign(ocam,{left:-H*a,right:H*a,top:H,bottom:-H,zoom:1});ocam.updateProjectionMatrix();
+ ocam.position.copy(c).addScaledVector(d,80);ctl.target.copy(c);ocam.lookAt(c)}
+function setCam(o){const w=stage.clientWidth,h=stage.clientHeight,a=w/h;
+ if(o){vc=ocam;ctl.enableRotate=false;ctl.enableDamping=false;ctl.mouseButtons.LEFT=T.MOUSE.PAN}
+ else{vc=cam;ctl.enableRotate=true;ctl.enableDamping=true;ctl.mouseButtons.LEFT=T.MOUSE.ROTATE}
+ ctl.object=vc;curO=o;document.querySelector('.hint').textContent=o?'正投影（無透視變形）・滾輪縮放・左／中／右鍵平移・按「透視」可旋轉':'拖曳旋轉・滾輪縮放・中鍵／右鍵平移・點選構件看規格'}
+let tw=null;
+function goPlan(){const ly=F[Math.min(st.upto,5)].y;VW.c=[[-9,ly+26,-6],[5.3,ly,7.4]];go('c')}
+function go(k){
+ document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ const orth=OD[k]?k:null,[p,t]=VW[k]||[];
+ if(orth){setCam(orth);tw=null;fitO(orth);ctl.update();return}
+ if(vc!==cam){setCam(null)}
+ tw={t0:performance.now(),p0:cam.position.clone(),q0:ctl.target.clone(),p1:new T.Vector3(...p),q1:new T.Vector3(...t)};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)tw.t0=-1e9;
+}
+document.getElementById('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id=='sideBtn')return;if(b.dataset.r)setReal(!REAL);else go(b.dataset.v)});
+
+
+/* 左側選單收合：每個標題可點擊收合該段；☰ 收合整個側欄（狀態記在 localStorage） */
+{const KS='shijia_fold';let FS={};try{FS=JSON.parse(localStorage.getItem(KS)||'{}')}catch(e){}
+ if(!('修正紀錄與說明' in FS))FS['修正紀錄與說明']=1;
+ document.querySelectorAll('aside h2').forEach(h=>{h.classList.add('fold');const k=h.textContent.trim(),sib=[];
+  for(let n=h.nextElementSibling;n&&n.tagName!='H2';n=n.nextElementSibling)sib.push(n);
+  const set=on=>{h.classList.toggle('shut',on);sib.forEach(n=>n.classList.toggle('fhide',on));h.setAttribute('aria-expanded',!on)};
+  set(!!FS[k]);h.tabIndex=0;h.setAttribute('role','button');
+  const tg=()=>{FS[k]=FS[k]?0:1;set(!!FS[k]);try{localStorage.setItem(KS,JSON.stringify(FS))}catch(e){}};
+  h.addEventListener('click',tg);h.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();tg()}})});
+ const sb=document.getElementById('sideBtn'),setS=on=>{document.body.classList.toggle('sideShut',on);sb.textContent=on?'☰ 選單':'« 收合';sb.setAttribute('aria-pressed',on)};
+ setS(!!FS.__side);sb.addEventListener('click',()=>{FS.__side=FS.__side?0:1;setS(!!FS.__side);try{localStorage.setItem(KS,JSON.stringify(FS))}catch(e){}});}
+/* picking */
+const ray=new T.Raycaster(),info=document.getElementById('info');let down=null,picked=[];
+R.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+R.domElement.addEventListener('pointerup',e=>{
+ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+ const r=R.domElement.getBoundingClientRect();
+ ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},vc);
+ const vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
+ const hit=ray.intersectObjects(G,true).find(h=>h.object.isMesh&&!h.object.isSprite&&vis(h.object)&&h.object.userData.info&&(!R.clippingPlanes.length||plane.distanceToPoint(h.point)>=-.01));
+ const multi=e.ctrlKey||e.metaKey;
+ if(!multi){picked.forEach(q=>q.o.material=q.m);picked=[]}
+ if(!hit){if(!multi)info.style.display='none';return}
+ const o=hit.object,k=picked.findIndex(q=>q.o===o&&!q.inst);
+ if(k>=0){picked[k].o.material=picked[k].m;picked.splice(k,1)}           // Ctrl 再點一次＝取消該構件
+ else if(o.isInstancedMesh)picked.push({o,m:o.material,inst:1,info:o.userData.info,fl:o.userData.fl});
+ else{picked.push({o,m:o.material,info:o.userData.info,fl:o.userData.fl});o.material=M.hi}
+ if(!picked.length){info.style.display='none';return}
+ if(picked.length==1){document.getElementById('infoT').textContent=picked[0].info;
+  document.getElementById('infoS').textContent=(picked[0].fl||'')+'・Ctrl＋點選可多選・點空白處取消'}
+ else{const cnt={};picked.forEach(q=>{const t=q.info.split('・')[0]+'（'+(q.fl||'')+'）';cnt[t]=(cnt[t]||0)+1});
+  document.getElementById('infoT').innerHTML='已選 '+picked.length+' 件<br>'+Object.entries(cnt).map(([t,n])=>t.replace(/[<&]/g,'')+(n>1?' ×'+n:'')).join('<br>');
+  document.getElementById('infoS').textContent='Ctrl＋點選 加選／取消・點空白處全部取消'}
+ info.style.display='block';
+});
+
+/* theme */
+function theme(){
+ const dt=document.documentElement.dataset.theme,dark=dt?dt=='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ scene.background=new T.Color(dark?0x15181b:0xecebe6);
+ scene.fog=new T.Fog(dark?0x15181b:0xecebe6,70,180);
+ M.ground.color.set(dark?0x2a2e31:0xd9d5ca);
+ if(typeof REAL!='undefined'&&REAL)realBg();
+}
+theme();new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);
+
+/* 寫實渲染：環境反射（RoomEnvironment）、ACES 色調映射、高解析柔和陰影、天空漸層、外牆／混凝土／鋪面世界座標石材紋理（仿石塗料質感），並切換為建築外觀圖層 */
+var DIM0=-1,REAL=0,ENV=null,SKY=null,LAYSAVE=null;const UREAL={value:0};
+function stoneize(m,sc,amp,tint){m.onBeforeCompile=sh=>{sh.uniforms.uReal=UREAL;
+ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform float uReal;float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}')
+  .replace('#include <color_fragment>','#include <color_fragment>\nif(uReal>.5){vec3 q=vWP*'+sc.toFixed(2)+';float n=n3(q)*.5+n3(q*3.7)*.3+n3(q*13.)*.2;diffuseColor.rgb*=(1.-'+amp.toFixed(3)+')+'+(2*amp).toFixed(3)+'*n;diffuseColor.rgb*=vec3('+tint.map(v=>v.toFixed(3)).join(',')+');}')};
+ m.customProgramCacheKey=()=>'stone'+sc+amp}
+stoneize(M.panel,2.2,.07,[1,.985,.955]);stoneize(M.panel2,2.2,.09,[1,1,1]);stoneize(M.rc,1.6,.10,[1,1,1]);stoneize(M.slab,1.6,.06,[1,1,1]);stoneize(M.pave,1.2,.12,[1,1,1]);stoneize(M.ground,.7,.14,[.96,.98,.93]);stoneize(M.ceil,1.5,.03,[1,1,1]);
+function realBg(){if(!SKY){const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d'),gr=x.createLinearGradient(0,0,0,256);
+  gr.addColorStop(0,'#7fa9cf');gr.addColorStop(.55,'#bcd3e4');gr.addColorStop(1,'#e9eef0');x.fillStyle=gr;x.fillRect(0,0,4,256);SKY=new T.CanvasTexture(c);SKY.encoding=T.sRGBEncoding}
+ scene.background=SKY;scene.fog=new T.Fog(0xdfe7ec,90,260);M.ground.color.set(0xaaa69c)}
+function setReal(on){REAL=on?1:0;UREAL.value=REAL;
+ if(on&&!ENV&&T.RoomEnvironment){const pm=new T.PMREMGenerator(R);ENV=pm.fromScene(new T.RoomEnvironment(),.04).texture;pm.dispose()}
+ R.toneMapping=on?T.ACESFilmicToneMapping:T.NoToneMapping;R.toneMappingExposure=on?.78:1;R.physicallyCorrectLights=false;
+ scene.environment=on?ENV:null;sun.intensity=on?2.1:1.05;hemi.intensity=on?.18:.72;sun.color.set(on?0xfff3e2:0xffffff);
+ sun.shadow.mapSize.set(on?4096:2048,on?4096:2048);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+ sun.shadow.radius=on?3:1;
+ Object.assign(M.glass,on?{color:new T.Color(0x9ab9c6),opacity:.42,roughness:.03,metalness:.65,envMapIntensity:1.6}:{color:new T.Color(0x7fb0c8),opacity:.3,roughness:.06,metalness:.2,envMapIntensity:1});
+ Object.assign(M.steel,on?{envMapIntensity:.8}:{envMapIntensity:1});Object.assign(M.frame,on?{envMapIntensity:1.2}:{envMapIntensity:1});
+ scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.needsUpdate=true;if(m.isMeshStandardMaterial&&m!==M.glass)m.envMapIntensity=on?(m.metalness>.25?.9:.32):1})});
+ if(on){LAYSAVE={...st.lay};for(const k of ['wall','rail','slab','deck','stair','stc','plat','hwall','ground','part','ceil','cover','str','conn'])st.lay[k]=1;for(const k of ['spec','colc','axis','rfi','tag','room','base'])st.lay[k]=0}
+ else if(LAYSAVE){Object.assign(st.lay,LAYSAVE);LAYSAVE=null}
+ lay.querySelectorAll('input').forEach(i=>i.checked=!!st.lay[i.dataset.k]);apply();
+ if(on)realBg();else theme();
+ const b=document.getElementById('realBtn');b.setAttribute('aria-pressed',on?'true':'false')}
+
+/* resize + loop */
+const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(vc===ocam&&curO){const z=ocam.zoom,t0=ctl.target.clone();fitO(curO);ocam.zoom=z;ocam.updateProjectionMatrix()}});ro.observe(stage);
+function loop(t){
+ if(tw){const k=Math.min(1,(t-tw.t0)/700),e=k<.5?2*k*k:1-(-2*k+2)**2/2;
+  vc.position.lerpVectors(tw.p0,tw.p1,e);ctl.target.lerpVectors(tw.q0,tw.q1,e);if(k>=1)tw=null}
+ ctl.update();const fg=scene.fog;if(vc===ocam)scene.fog=null;R.render(scene,vc);scene.fog=fg;requestAnimationFrame(loop);   // 正投影不加霧（避免遠端地面泛白）
+}
+buildJoints();headBands();covers();studs();coreStrip();extras14();G.forEach((g,i)=>tag(g,F[i]));
+/* 鋼構規格預覽：每支 H 型鋼加規格標籤（圖層「鋼構規格標籤」）＋依斷面著色與圖例 */
+const SEC_KEY=sz=>sz.slice(0,4).map(v=>+(v*1000).toFixed(1)).join('×');
+const memTag=info=>{const h=info.split('・')[0];const m=h.match(/(SC\d?[A-Z]?|SB\d|Sb\d|T1)/);return m?m[1]:h.replace(/（.*$/,'').replace(/^(大梁|小梁|鋼柱)\s*/,'')};
+function specLabels(){
+ const add=(g,text,x,y,z)=>{const s=sprite(text,.13);s.position.set(x,y,z);s.userData={cat:'spec',gi:G.indexOf(g)};g.add(s)};
+ for(const B of BR){const L=Math.hypot(B.x2-B.x1,B.z2-B.z1);if(L<.6)continue;
+  add(B.g,`${memTag(B.info)} H${SEC_KEY(B.sz)}`,(B.x1+B.x2)/2,B.yTop+.12,(B.z1+B.z2)/2)}
+ for(const C of CR){if(C.y2-C.y1<.6)continue;add(C.g,`${memTag(C.info)} H${SEC_KEY(C.sz)}`,C.x,(C.y1+C.y2)/2,C.z-C.sz[0]/2-.05)}
+}
+specLabels();
+/* 鋼柱柱心標示：每層每支柱於柱心畫十字中心線＋柱心垂直線，並標柱號、斷面尺寸、柱心座標（S1 DXF） */
+{const MC=new T.LineBasicMaterial({color:0xe8462c,depthTest:false,transparent:true}),seen=new Set();
+ for(const C of CR){if(!/^鋼柱/.test(C.info)||C.y2-C.y1<.3)continue;const gi=G.indexOf(C.g);
+  const m=C.info.match(/鋼柱 (\S+?)(（|・)/),nm=m?m[1]:'SC',sz=(C.info.match(/H-[\d×.]+/)||[''])[0];
+  const y=C.y1+.03,h=Math.max(.45,C.sz[0]*.9),pts=[[C.x-h,y,C.z],[C.x+h,y,C.z],[C.x,y,C.z-h],[C.x,y,C.z+h],[C.x,C.y1,C.z],[C.x,C.y2,C.z]].map(p=>new T.Vector3(...p));
+  const l=new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),MC);l.renderOrder=19;l.userData={cat:'colc',gi,info:`柱心 ${nm}・${sz}・(${C.x}, ${C.z})`};C.g.add(l);
+  const k=gi+','+C.x+','+C.z;if(seen.has(k))continue;seen.add(k);
+  const s=sprite(`${nm} ${sz}`,.24);s.center.set(-.04,1.1);s.position.set(C.x,C.y1+.03,C.z);s.userData={cat:'colc',gi,info:`柱心 ${nm}・${sz}・SN400B・柱心 (${C.x}, ${C.z})（標示於柱底）`};C.g.add(s)}
+ /* 柱心距離標註：每層於柱底高程，北側標 x 向柱心連續尺寸、西側標 z 向柱心連續尺寸（mm），含總長；延伸線由尺寸線拉到最近的柱心 */
+ const MD=new T.LineBasicMaterial({color:0x1d6fd1,depthTest:false,transparent:true});
+ const byG=new Map();for(const C of CR){if(!/^鋼柱/.test(C.info)||C.y2-C.y1<.3)continue;const gi=G.indexOf(C.g);if(!byG.has(gi))byG.set(gi,[]);byG.get(gi).push(C)}
+ DIM0=Math.min(...byG.keys());
+ for(const [gi,L] of byG){const g=G[gi],y=Math.min(...L.map(C=>C.y1))+.03,pts=[],lab=[];
+  const ux=[...new Set(L.map(C=>+C.x.toFixed(3)))].sort((a,b)=>a-b),uz=[...new Set(L.map(C=>+C.z.toFixed(3)))].sort((a,b)=>a-b);
+  const zD=-2.6,zT=-3.3,xD=-2.0,xT=-2.7,t=.12,V=(x,z)=>new T.Vector3(x,y,z);
+  const chain=(vals,isX,d1,d2)=>{if(vals.length<2)return;
+   for(const v of vals){const near=isX?Math.min(...L.filter(C=>Math.abs(C.x-v)<1e-3).map(C=>C.z)):Math.min(...L.filter(C=>Math.abs(C.z-v)<1e-3).map(C=>C.x));
+    if(isX){pts.push(V(v,d1-.15),V(v,near-.25),V(v-t,d1+t),V(v+t,d1-t),V(v,d2-.15),V(v,d2+.15),V(v-t,d2+t),V(v+t,d2-t))}
+    else{pts.push(V(d1-.15,v),V(near-.25,v),V(d1-t,v-t),V(d1+t,v+t),V(d2-t,v-t),V(d2+t,v+t))}}
+   const a=vals[0],b=vals[vals.length-1];
+   if(isX){pts.push(V(a,d1),V(b,d1),V(a,d2),V(b,d2))}else{pts.push(V(d1,a),V(d1,b),V(d2,a),V(d2,b))}
+   for(let i=0;i<vals.length-1;i++){const m=(vals[i]+vals[i+1])/2,w=Math.round((vals[i+1]-vals[i])*1000),sm=w<600,k=sm?(i%2?.32:-.32):0;
+    lab.push([String(w),isX?[m,d1+(sm?-.28+k*0:-.22),]:[d1-.22,m],sm,isX,k])}
+   lab.push([String(Math.round((b-a)*1000)),null,false,isX,0,(a+b)/2,d2])};
+  chain(ux,true,zD,zT);chain(uz,false,xD,xT);
+  const ls=new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),MD);ls.renderOrder=19;ls.userData={cat:'colc',gi,dim:1,info:'柱心距離標註（mm，依 S1 DXF 柱心）'};g.add(ls);
+  for(const [txt,pos,sm,isX,k,m2,d2] of lab){const sp=sprite(txt,sm?.26:.36);
+   if(pos)sp.position.set(isX?pos[0]+(sm?k:0):pos[0]-(sm?0:0),y,isX?pos[1]:pos[1]+(sm?k:0));else sp.position.set(isX?m2:d2-.25,y,isX?d2-.25:m2);
+   if(!pos&&!isX)sp.position.set(d2-.3,y,m2);
+   if(sm){if(isX)sp.position.z-=.25+(k>0?.3:0);else sp.position.x-=.35+(k>0?.5:0)}
+   sp.userData={cat:'colc',gi,dim:1,info:'柱心距離 '+txt+' mm'};g.add(sp)}}
+}
+{const PAL=[0xe8462c,0x2f7dd1,0x2a9d5c,0xe0a100,0x8e44ad,0x16a3a8,0xd35400,0x7f8c8d,0xc2185b,0x5d4037,0x1abc9c,0x34495e];
+ const groups={};for(const r of BR.concat(CR)){const k=SEC_KEY(r.sz);(groups[k]||(groups[k]={n:0,L:0,tags:new Set(),list:[]}));const G2=groups[k];G2.n++;G2.list.push(r);
+  G2.L+=r.y2!==undefined?r.y2-r.y1:Math.hypot(r.x2-r.x1,r.z2-r.z1);G2.tags.add(memTag(r.info))}
+ const keys=Object.keys(groups).sort((a,b)=>+b.split('×')[0]-+a.split('×')[0]||+b.split('×')[1]-+a.split('×')[1]);
+ const mats={};keys.forEach((k,i)=>mats[k]=mat(PAL[i%PAL.length],{metalness:.3,roughness:.5}));
+ const leg=document.getElementById('secLeg'),btn=document.getElementById('secCol');let on=false;
+ leg.innerHTML=keys.map(k=>{const g2=groups[k];return `<div><i style="background:#${mats[k].color.getHexString()}"></i>H-${k}　${[...g2.tags].join('／')}<span>${g2.n} 支・${g2.L.toFixed(1)} m</span></div>`}).join('');
+ btn.addEventListener('click',()=>{on=!on;leg.hidden=!on;btn.style.background=on?'var(--acc)':'';btn.style.color=on?'#fff':'';
+  for(const k of keys)for(const r of groups[k].list)r.o.material=on?mats[k]:M.steel});
+}
+apply();
+document.getElementById('load').remove();
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
