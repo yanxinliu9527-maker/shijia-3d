@@ -122,6 +122,7 @@ body.sideShut{grid-template-columns:minmax(0,1fr)}body.sideShut aside{display:no
   <p>立柱層位依 S1 慣例：N 層平面圖實線柱＝N→N+1 段、虛線＝止於本層；梁上柱自標 SC2A 之樓層起，坐在連續梁上（S3-07 詳16）。柱腳座板頂 ▽GL±0（S3-05 詳01，GL 須經業主確認）。甲梯為鋼梯（S3-09 詳24：PL-16×300 梯側板、PL-6 折板＋5 cm 混凝土），中間平台由平台梁 SB3 承托，1F、2F 平台梁西端以倒吊柱 H-150 吊於上層梁。<b style="color:#d9822b">橘色</b>構件（雨遮 SC3／T1／C 型鋼）僅見於舊稿 S1-04，待確認。</p>
   <p>依 A4-01～A4-03 各向剖面圖、S1-01～S1-02 結構平面圖建模。五樓挑空、降板、505 天井、屋頂層、一樓前院車道與停車坡道、地下室隔間、原土回填、汙水處理設施、採光井，以及 2F～5F 實際梁配置（含懸臂梁、降梁、梁上柱）已依圖補上。1F～5F 外牆門窗位置依 A2 平面圖的 W／DW 編號、尺寸依 A6 門窗表；窗台與窗頂高度優先採用剖面圖，剖面未標示者依門窗表推算（點選可看來源）。無門窗編號的外牆面為實牆。1F～5F 室內隔間、門洞與室名依 A2 平面圖（輕隔間與 RC／磚牆分別標示）。</p>
   <p>鋼柱、鋼梁位置與規格已依 S1 結構平面圖 DXF（1150409）逐層校核：柱置於柱心線，梁位取自各層梁線與編號。</p>
+  <p>施工圖審查修正（結構技師）：SC1 柱續接翼板內拼接板改為距翼板邊 25～165（孔距板邊 40／60／40，S3-08 詳19）；大肚接合板與主梁加勁板改為滿主梁翼板間淨距（3 SIDE 焊）。</p>
  </div>
 </aside>
 <main id="stage">
@@ -274,7 +275,7 @@ function buildJoints(){
    const Gd=beams.find(near);
    if(Gd){
     const [gd,gb,gtw,gtf]=Gd.sz,ag=Gd.pc;setBeamEnd(B,end,ag+s*(gb/2+CLR));
-    const yi0=yT-gd+gtf+.002,yi1=yT-gtf-.002;
+    const yi0=yT-gd+gtf,yi1=yT-gtf;   // 大肚板／主梁加勁板滿翼板間淨距（S3-06 3 SIDE 焊）
     const pInfo=`大肚接合板 PL-${S.pt*1000}（${nm}→主梁，柱翼內段滿高＋凸出段）・螺栓 ${S.n*2}N-F10T-M${S.d*1000}・孔距 ${S.p*1000}・邊距 ${S.e*1000}・板寬自主梁翼板邊 ${S.W*1000}・梁端距 ${CLR*1000}・${S.ref}`;
     lb(B.g,B.ax,ag+s*gtw/2,ag+s*gb/2,P0,P1,yi0,yi1,MJ,pInfo);
     lb(B.g,B.ax,ag+s*gb/2,ag+s*(gb/2+S.W),P0,P1,ym-webH/2,ym+webH/2,MJ,pInfo);
@@ -332,7 +333,7 @@ function buildJoints(){
   const stk=(()=>{let lo=C,hi=C,n;while(n=CR.find(D=>D!==lo&&Math.hypot(D.x-lo.x,D.z-lo.z)<.03&&Math.abs(D.y2-lo.y1)<.05))lo=n;
    while(n=CR.find(D=>D!==hi&&Math.hypot(D.x-hi.x,D.z-hi.z)<.03&&Math.abs(D.y1-hi.y2)<.05))hi=n;return {lo:lo.y1,hi:hi.y2}})();
   if(below&&below.sz[0]==cd&&((F[si].id=='3F'&&stk.hi-stk.lo>11)||(F[si].id=='5F'&&stk.hi>20))){
-   let ys=C.y1+1.2;const sp=big?{fo:.012,fh:.47,fi:.015,fiw:.14,wt:.009,wh:.32,wd:.305,fb:[.075,.135],fy:[.045,.12,.195],wbD:[.0375,.1125],wy:[.045,.12],
+   let ys=C.y1+1.2;const sp=big?{fo:.012,fh:.47,fi:.015,fiw:.14,wt:.009,wh:.32,wd:.305,fiO:.025,fb:[.075,.135],fy:[.045,.12,.195],wbD:[.0375,.1125],wy:[.045,.12],
      txt:'SC1 柱續接：翼板外 2PL-12×470×400、內 4PL-15×470×140，2×24N-F10T-M22；腹板 2PL-9×320×305，16N-F10T-M22・孔徑 φ23.5・S3-08 詳19'}
     :{fo:.006,fh:.32,fi:.008,fiw:.08,wt:.006,wh:.17,wd:.14,fb:[.06],fy:[.045,.12],wbD:[.03],wy:[.045],
      txt:'SC2 柱續接：翼板外 2PL-6×320×200、內 4PL-8×320×80，2×8N-F10T-M22；腹板 2PL-6×170×140，4N-F10T-M22・孔徑 φ23.5・S3-08 詳20'};
@@ -343,7 +344,7 @@ function buildJoints(){
    const B3=(d0,d1,w0,w1,y0,y1,inf)=>{const [x0,,z0]=pt3(d0,w0,0),[x1,,z1]=pt3(d1,w1,0);box(C.g,Math.min(x0,x1),y0,Math.min(z0,z1),Math.max(x0,x1),y1,Math.max(z0,z1),MJ,'conn',inf)};
    for(const q of [1,-1]){
     B3(q*cd/2,q*(cd/2+sp.fo),-cb/2,cb/2,ys-sp.fh/2,ys+sp.fh/2,sp.txt);
-    for(const w of [1,-1])B3(q*(cd/2-ctf),q*(cd/2-ctf-sp.fi),w*(cb/2),w*(cb/2-sp.fiw),ys-sp.fh/2,ys+sp.fh/2,sp.txt);
+    for(const w of [1,-1])B3(q*(cd/2-ctf),q*(cd/2-ctf-sp.fi),w*(cb/2-(sp.fiO||0)),w*(cb/2-(sp.fiO||0)-sp.fiw),ys-sp.fh/2,ys+sp.fh/2,sp.txt);
     B3(-sp.wd/2,sp.wd/2,q*ctw/2,q*(ctw/2+sp.wt),ys-sp.wh/2,ys+sp.wh/2,sp.txt);
     for(const w of sp.fb)for(const ws of [1,-1])for(const yy of sp.fy)for(const ys2 of [1,-1]){const [x,,z]=pt3(q*(cd/2-ctf/2),ws*w,0);bolt(C.g,'M22s','柱續接螺栓 F10T-M22・孔徑 φ23.5（S3-08）',.019,x,ys+ys2*yy,z,dAx,ctf+sp.fo+sp.fi+.03)}
    }
