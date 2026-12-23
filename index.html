@@ -53,6 +53,13 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid va
 .hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:light-dark(#5b6268,#8c959c);pointer-events:none}
 #info{position:absolute;right:12px;bottom:12px;max-width:300px;background:var(--chip);color:var(--chipInk);padding:12px 14px;box-shadow:0 2px 10px #0003;display:none;border-left:4px solid var(--acc)}
 #info b{display:block;font-size:16px}
+#infoA{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}#infoA button,#hidP button{font:inherit;font-size:12px;padding:4px 9px;border:1px solid #8885;background:transparent;color:inherit;cursor:pointer}
+#infoA button:hover,#hidP button:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+#hidBtn[hidden]{display:none}#hidBtn{background:#3a6ea5;color:#fff}
+#hidP{position:absolute;right:12px;top:64px;width:330px;max-height:60vh;overflow:auto;background:var(--chip);color:var(--chipInk);box-shadow:0 4px 18px #0005;display:none;z-index:20;font-size:13px}
+#hidP .hh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#3a6ea5;color:#fff;font-weight:700;position:sticky;top:0}
+#hidP .hr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;border-top:1px solid #8883}
+#hidP .hr span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #info span{font-size:13px;opacity:.75}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:light-dark(#5b6268,#8c959c);font-size:15px}
 aside h2.fold{cursor:pointer;user-select:none;display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -72,6 +79,7 @@ body.sideShut{grid-template-columns:minmax(0,1fr)}body.sideShut aside{display:no
  aside{overflow:visible}
  .hint{display:none}
 }
+#dxfOv{position:fixed;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:99}#dxfOv[hidden]{display:none}#dxfOv>div{background:#fff;color:#222;max-width:460px;width:90%;padding:20px 22px;box-shadow:0 8px 30px #0005;font-size:15px;line-height:1.6}#dxfOv h3{margin:0 0 8px;font-size:17px}#dxfTm{float:right;color:#888;font-variant-numeric:tabular-nums}#dxfLg{font-size:12px;color:#666;white-space:pre-wrap;max-height:120px;overflow:auto;margin:8px 0 0}#dxfCl{margin-top:12px;padding:6px 18px;font:inherit;cursor:pointer}#dxfBtn:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 <body>
@@ -108,7 +116,7 @@ body.sideShut{grid-template-columns:minmax(0,1fr)}body.sideShut aside{display:no
 
  <h2 id="noteH">修正紀錄與說明</h2>
  <div class="note">
-  <p>鋼構接頭：作法參考 XYS AdvanceSteel（梁端距柱面／主梁翼板邊依圖說 15 mm、柱翼內滿高大肚板＋凸出段、單側接頭主梁加勁板、柱內加勁板、弱軸背面直立板）；板厚、螺栓數量、孔距、邊距、孔徑依 S3-04～S3-08。含 1F 柱腳座板、梁上柱座板、柱頂蓋板（柱頂與梁頂齊平）、柱續接（樓板面 +1.2 m；3F 切整支長度超過 11 m 的柱，5F 只切通到屋突的柱，每段 ≤12 m；圖說未規定，依施工慣例）。剛接梁翼板延伸至柱面 GAP 6 mm 全滲透焊＋墊板 FB-9×32（腹板與剪力板端距 15 mm）；扇形孔未建模。</p>
+  <p>鋼構接頭：作法參考 XYS AdvanceSteel（梁端距柱面／主梁翼板邊依圖說 15 mm、柱翼內滿高大肚板＋凸出段、單側接頭主梁加勁板、柱內加勁板、弱軸背面直立板）；板厚、螺栓數量、孔距、邊距、孔徑依 S3-04～S3-08。含 1F 柱腳座板、梁上柱座板、柱頂蓋板（柱頂與梁頂齊平）、柱續接（樓板面 +1.2 m；3F 切整支長度超過 11 m 的柱，5F 只切通到屋突的柱，每段 ≤12 m；圖說未規定，依施工慣例）。剛接梁翼板延伸至柱面 GAP 6 mm 全滲透焊＋墊板 FB-9×32（腹板與剪力板端距 15 mm）；扇形孔 R35 已建模。</p>
   <p>第三輪修正（建築師／鋼構 BIM／結構技師交叉審查）：屋頂 RC 女兒牆移至外牆面、立牆頂 +1820、壓頂頂 +1835；西簷依建築外緣縮至 −0.38（待 RFI）；陽台欄杆 A 改 FL＋1.10、欄杆 B 頂 14.95、欄杆 E 頂 19.88；陽台板緣／頂緣仿石塗料飾帶遮蔽邊梁；408 改 RC 圍牆 H=120；SC1 柱線外牆外皮移至柱心外 0.35；外角補齊；方箱、天花改不透明；補陽台、停車場、306、5F 挑空天花；+1675 構架外立板；柱腳包覆段剪力釘 184 支。甲乙梯間鋼構依 A7「刷漆」刻意外露。</p>
   <p>第四輪修正（鋼構／RC／建築／鋼梯四組專家依 PDF、DXF 全面審查）：鋼柱 62 支、鋼梁 180 段與 S1 DXF 逐一比對位置誤差 ≤1 cm；5F 降板結構面 +1375（梁頂 13.60）、5F 挑空北緣 Sb1 補至 x6.1；甲梯中間平台改 PL-9 頂板＋PL-6 肋 @200＋四周側板、擱置於 SB3，梯井改扁鋼欄杆（取代中央扶手牆）；B1 RC 梯 19 級＋斜版；1F 樓版留梯間與電梯井開口、電梯機坑 PIT 140；B1 東外牆與採光井北牆依 S1 校正；RF、梯間屋頂版 T=15、RFL2 平台改鋼承板；5F 502／504／505 依 A2-03 重劃室內與露台，DW10 轉角窗、DW11、W18 移位；門窗 D1、D7、De、W8、W10、W12、W13 等依 A6 修正；214／308 南緣改實牆；+1675 構架立板 13.66～16.80。工具列「只看鋼構」一鍵切換。</p>
   <p>天花重建（A7）：同一房間多個高度改以直線切分（原為逐塊取最近標註，交界呈鋸齒）；5～30 cm 描圖窄條與小縫併入周邊高度；高低差處補下垂立面；天花改為只朝下的單面，從室內與下方可見，從上方（樓層分離視圖）可看穿到房間。</p>
@@ -122,7 +130,7 @@ body.sideShut{grid-template-columns:minmax(0,1fr)}body.sideShut aside{display:no
   <p>立柱層位依 S1 慣例：N 層平面圖實線柱＝N→N+1 段、虛線＝止於本層；梁上柱自標 SC2A 之樓層起，坐在連續梁上（S3-07 詳16）。柱腳座板頂 ▽GL±0（S3-05 詳01，GL 須經業主確認）。甲梯為鋼梯（S3-09 詳24：PL-16×300 梯側板、PL-6 折板＋5 cm 混凝土），中間平台由平台梁 SB3 承托，1F、2F 平台梁西端以倒吊柱 H-150 吊於上層梁。<b style="color:#d9822b">橘色</b>構件（雨遮 SC3／T1／C 型鋼）僅見於舊稿 S1-04，待確認。</p>
   <p>依 A4-01～A4-03 各向剖面圖、S1-01～S1-02 結構平面圖建模。五樓挑空、降板、505 天井、屋頂層、一樓前院車道與停車坡道、地下室隔間、原土回填、汙水處理設施、採光井，以及 2F～5F 實際梁配置（含懸臂梁、降梁、梁上柱）已依圖補上。1F～5F 外牆門窗位置依 A2 平面圖的 W／DW 編號、尺寸依 A6 門窗表；窗台與窗頂高度優先採用剖面圖，剖面未標示者依門窗表推算（點選可看來源）。無門窗編號的外牆面為實牆。1F～5F 室內隔間、門洞與室名依 A2 平面圖（輕隔間與 RC／磚牆分別標示）。</p>
   <p>鋼柱、鋼梁位置與規格已依 S1 結構平面圖 DXF（1150409）逐層校核：柱置於柱心線，梁位取自各層梁線與編號。</p>
-  <p>施工圖審查修正（結構技師）：SC1 柱續接翼板內拼接板改為距翼板邊 25～165（孔距板邊 40／60／40，S3-08 詳19）；大肚接合板與主梁加勁板改為滿主梁翼板間淨距（3 SIDE 焊）。</p>
+  <p>施工圖審查修正（結構技師）：SC1 柱續接翼板內拼接板改為距翼板邊 25～165（孔距板邊 40／60／40，S3-08 詳19）；大肚接合板與主梁加勁板改為滿主梁翼板間淨距（3 SIDE 焊）。倒吊柱頂板改為 PL-16×350×200，4-M20 移至柱翼外側（距柱翼外面 50，扳手可施作）。剛接梁端腹板上下加 R35 扇形孔（S3-05 詳04）。大肚板／弱軸剪力板之板內段與凸出段為同一塊開缺口板（施工圖以一個零件編號出圖）。</p>
  </div>
 </aside>
 <main id="stage">
@@ -143,9 +151,12 @@ body.sideShut{grid-template-columns:minmax(0,1fr)}body.sideShut aside{display:no
   <button data-v="t" title="正北朝上">俯視</button>
   <span class="vsep"></span>
   <button id="realBtn" data-r="1" title="開啟外牆、欄杆等建築構件，隱藏標註；加入環境反射、色調映射、柔和陰影與材質紋理">寫實渲染</button>
+  <span class="vsep"></span>
+  <button id="dxfBtn" title="依目前 3D 模型產生全套鋼構施工圖（單一 DXF：平面圖、構件組立圖、零件詳圖）及材料表，並下載 zip">一鍵生成 DXF</button>
  </div>
  <div class="hint">拖曳旋轉・滾輪縮放・中鍵／右鍵平移・點選構件看規格</div>
- <div id="info"><b id="infoT"></b><span id="infoS"></span></div>
+ <div id="info"><b id="infoT"></b><span id="infoS"></span><div id="infoA"><button data-h="hide" title="快捷鍵 H">隱藏所選</button><button data-h="iso" title="快捷鍵 I">只顯示所選</button><button data-h="none" title="快捷鍵 Esc">取消選取</button></div></div>
+ <div id="hidP" role="dialog" aria-label="已隱藏構件"></div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -192,10 +203,10 @@ const M={
  ceil:mat(0xfbfaf6,{roughness:.9})
 };
 
-/* ============ 鋼構接頭：幾何作法參考 XYS AdvanceSteel（梁端退縮 10 mm、大肚板、柱內加勁板、背面直立板、底板）
+/* ============ 鋼構接頭：幾何作法參考 XYS AdvanceSteel（梁端退縮 15 mm（依 S3-05／S3-06）、大肚板、柱內加勁板、背面直立板、底板）
    板厚／螺栓／孔距依 S3-04~S3-08 詳圖 ============ */
 const BR=[],CR=[];
-const CLR=.015;  // 梁端與柱面／主梁翼板邊之間距 15 mm（依 S3-05／S3-06 詳圖）
+const CLR=.015;  // 梁端（腹板端）與柱面／主梁翼板邊之間距 15 mm（依原始圖說 S3-05 詳04/05、S3-06 詳06~12）；剛接翼板 GAP 6
 // 依次梁（被接梁）梁深：PL 接合板厚、螺栓、列數、孔距、邊距、自面起孔位、板寬、加勁板厚、柱內加勁板厚、詳圖
 const JS={
  500:{pt:.016,d:.024,n:4,p:.075,e:.05,gx:[.065,.14],W:.19,st:.016,cs:.016,ref:'S3-05 詳04／S3-06 詳11'},
@@ -221,10 +232,36 @@ function lb(g,ax,a0,a1,p0,p1,y0,y1,m,info){return ax=='x'?box(g,a0,y0,p0,a1,y1,p
 const AT=(ax,a,p)=>ax=='x'?[a,p]:[p,a];
 function setBeamEnd(B,end,a){B[end]=a;const o=B.o,lo=Math.min(B.a1,B.a2),hi=Math.max(B.a1,B.a2);
  if(B.ax=='x')o.position.x=lo;else o.position.z=lo;o.scale.y=Math.max(.01,hi-lo)}
+/* 扇形孔 R35（S3-05 詳04／05、S3-06 詳06：剛接梁端腹板上下，配合翼板全滲透焊與背墊板）：
+   將剛接梁改用實際長度的幾何（翼板＋開扇形孔之腹板），不再以 scale 拉伸 */
+const SCR=.035;
+function mergeGeo(gs){const pos=[],nor=[];for(let g of gs){g=g.index?g.toNonIndexed():g;pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array)}
+ const r=new T.BufferGeometry();r.setAttribute('position',new T.Float32BufferAttribute(pos,3));r.setAttribute('normal',new T.Float32BufferAttribute(nor,3));return r}
+function scallopGeo(d,b,tw,tf,L,s0,s1){
+ const hw=d-2*tf,h=hw/2,r=SCR,sh=new T.Shape();
+ sh.moveTo(s0?r:0,-h);sh.lineTo(s1?L-r:L,-h);
+ if(s1){sh.absarc(L,-h,r,Math.PI,Math.PI/2,true)}   // 右下 → 沿圓弧到 (L,-h+r)
+ sh.lineTo(L,h-(s1?r:0));
+ if(s1){sh.absarc(L,h,r,-Math.PI/2,-Math.PI,true)}
+ sh.lineTo(s0?r:0,h);
+ if(s0){sh.absarc(0,h,r,0,-Math.PI/2,true)}
+ sh.lineTo(0,-h+(s0?r:0));
+ if(s0){sh.absarc(0,-h,r,Math.PI/2,0,true)}
+ const web=new T.ExtrudeGeometry(sh,{depth:tw,bevelEnabled:false,curveSegments:10});
+ web.applyMatrix4(new T.Matrix4().set(0,0,1,-tw/2, 1,0,0,0, 0,1,0,0, 0,0,0,1));
+ const fl=z=>{const g=new T.BoxGeometry(b,L,tf);g.translate(0,L/2,z);return g};
+ const g=mergeGeo([web,fl(d/2-tf/2),fl(-d/2+tf/2)]);g.computeBoundingBox();g.computeBoundingSphere();return g;
+}
+function scallops(){
+ for(const B of BR){if(!B.scal||!B.o)continue;const lo=Math.min(B.a1,B.a2),L=B.o.scale.y,[d,b,tw,tf]=B.sz;
+  const e0=(B.a1<=B.a2?'a1':'a2'),s0=B.scal.has(e0),s1=B.scal.has(e0=='a1'?'a2':'a1');
+  B.o.geometry=scallopGeo(d,b,tw,tf,L,s0,s1);B.o.scale.y=1;
+  B.o.userData.info=B.info+'・剛接端腹板扇形孔 R35（S3-05 詳04）'}
+}
 function buildJoints(){
  const beams=BR.filter(b=>b.sz[0]>=.29).map(b=>{const ax=Math.abs(b.x2-b.x1)>Math.abs(b.z2-b.z1)?'x':'z';
   return Object.assign(b,{ax,a1:ax=='x'?b.x1:b.z1,a2:ax=='x'?b.x2:b.z2,pc:ax=='x'?b.z1:b.x1})});
- const cnt={cj:0,gj:0,bp:0,seat:0,sp:0,cap:0},cstiff=new Set(),gsides=[],weak=[];
+ const cnt={cj:0,gj:0,bp:0,seat:0,sp:0,cap:0},cstiff=new Set(),gsides=[],weak=[],CSQ=[],VPL=[];
  // 柱頂：上方無柱者，柱頂與最高梁頂齊平，改用全斷面柱頂蓋板 (XYS colCap)
  const colAt=(ex,ez,yT,d)=>CR.find(c=>{const hx=(c.rot?c.sz[0]:c.sz[1])/2,hz=(c.rot?c.sz[1]:c.sz[0])/2;
   return Math.abs(ex-c.x)<=hx+.03&&Math.abs(ez-c.z)<=hz+.03&&c.y1<yT-d+.01&&c.y2>=yT-.01});
@@ -236,6 +273,12 @@ function buildJoints(){
  CR.forEach(C=>{if(C.bear){C.jTop=C.y2;C.capT=.016}});   // 承壓柱：柱頂＝上方連續梁梁底
  CR.forEach(C=>{C.isTop=!C.hanger&&C.jTop!==undefined&&!CR.some(D=>D!==C&&Math.hypot(D.x-C.x,D.z-C.z)<.03&&Math.abs(D.y1-C.y2)<.05)});
  const sty=g=>G.indexOf(g);
+ // 小梁落在主梁「柱→主梁剪力板」範圍內（距柱面 < 板寬）：大肚板／主梁加勁板會撞剪力板 → 改為兩塊平板對鎖（干涉修正，業主指示）：主梁側接合板與主梁腹板平行、外面貼齊主梁翼板外緣（焊上下翼板內側）；小梁端部焊一塊端板，兩板面對面螺栓對鎖
+ const EPT={300:.012,350:.012,400:.016,500:.016};
+ const cpZone=(Gd,pcB)=>{const gd=Gd.sz[0],SG=jsOf(gd);if(!SG)return null;
+  for(const e2 of ['a1','a2']){const a=Gd[e2],sG=Math.sign((e2=='a1'?Gd.a2:Gd.a1)-a)||1,[ex,ez]=AT(Gd.ax,a,Gd.pc),C=colAt(ex,ez,Gd.yTop,gd);if(!C)continue;
+   const [cd,cb]=C.sz,strong=(C.rot?'x':'z')==Gd.ax,ac=Gd.ax=='x'?C.x:C.z,ref=strong?cd/2:cb/2,dist=(pcB-(ac+sG*ref))*sG;
+   if(dist>0&&dist<SG.W+.03)return {ac,sG,ref,dist,SG}}return null};
  for(const B of beams){
   const [d,bw,tw,tf]=B.sz,S=jsOf(d);if(!S)continue;
   const nm=(B.info.match(/^\S+ (\S+)/)||[])[1]||'';
@@ -248,7 +291,7 @@ function buildJoints(){
     return Math.abs(ex-c.x)<=hx+.03&&Math.abs(ez-c.z)<=hz+.03&&c.y1<yT-d+.01&&c.y2>=yT-.01});
    if(C){
     const [cd,cb,ctw,ctf]=C.sz,dAx=C.rot?'x':'z',strong=dAx==B.ax,ac=B.ax=='x'?C.x:C.z,face=strong?cd/2:ctw/2,ref=strong?cd/2:cb/2;
-    setBeamEnd(B,end,ac+s*(ref+CLR));
+    setBeamEnd(B,end,ac+s*(ref+CLR));(B.scal=B.scal||new Set()).add(end);   // 剛接端：腹板上下 R35 扇形孔
     {const ga=ac+s*(ref+.006),gb=ac+s*(ref+CLR),f0=ac+s*ref,f1=ac+s*(ref+.032);   // 剛接：翼板延伸至 GAP 6 mm＋全滲透焊＋墊板 (S3-05 詳04/05、S3-06 詳06)
      for(const [y0,y1] of [[yT-tf,yT],[yT-d,yT-d+tf]]){
       lb(B.g,B.ax,Math.min(ga,gb),Math.max(ga,gb),B.pc-bw/2,B.pc+bw/2,y0,y1,B.o.material,`${nm} 翼板端（延伸至柱面 GAP 6 mm）`);
@@ -257,14 +300,14 @@ function buildJoints(){
     const pInfo=`剪力接合板 PL-${S.pt*1000}（${nm}↔柱，${strong?'強軸：焊柱翼板':'弱軸：焊柱腹板'}）・螺栓 ${S.n*2}N-F10T-M${S.d*1000}・孔距 ${S.p*1000}・邊距 ${S.e*1000}・板寬自柱面 ${(S.W*1000)}・腹板端距柱面 ${CLR*1000}、翼板 GAP 6 全滲透焊・${S.ref}`;
     lb(B.g,B.ax,ac+s*ref,ac+s*(ref+S.W),P0,P1,ym-webH/2,ym+webH/2,MJ,pInfo);
     const yt=yT-tf/2,yb=yT-d+tf/2;
-    if(!strong){lb(B.g,B.ax,ac+s*face,ac+s*ref,P0,P1,yb+S.cs/2,yt-S.cs/2,MJ,pInfo+'・柱翼內段（做到上下加勁板之間）');weak.push({C,s,B,P0,P1,ac,yt,yb,S})}
+    if(!strong){VPL.push([lb(B.g,B.ax,ac+s*face,ac+s*ref,P0,P1,yb+S.cs/2,yt-S.cs/2,MJ,pInfo+'・柱翼內段（做到上下加勁板之間）'),C]);weak.push({C,s,B,P0,P1,ac,yt,yb,S})}
     bolts(ac+s*ref);
     // 柱內加勁板（連續板）：梁上下翼板高度、腹板兩側
     const [cx,cz]=[C.x,C.z],dlo=-(cd/2-ctf),dhi=cd/2-ctf;
     for(const yy of [yt,yb])for(const q of [1,-1]){const k=[cx,cz,yy.toFixed(3),q]+'';if(cstiff.has(k))continue;cstiff.add(k);
      if(C.isTop&&yy>C.jTop-.05){C.capT=Math.max(C.capT||0,S.cs);continue}
      const w0=q*ctw/2,w1=q*cb/2,cA=dAx=='x'?cx:cz,cP=dAx=='x'?cz:cx;
-     lb(B.g,dAx,cA+dlo,cA+dhi,cP+Math.min(w0,w1),cP+Math.max(w0,w1),yy-S.cs/2,yy+S.cs/2,MS,`柱內加勁板 PL-${S.cs*1000}T(B.S)・對應 ${nm} ${yy==yt?'上':'下'}翼板・${S.ref}`)}
+     CSQ.push({C,q,g:B.g,dAx,a0:cA+dlo,a1:cA+dhi,p0:cP+Math.min(w0,w1),p1:cP+Math.max(w0,w1),lo:yy-S.cs/2,hi:yy+S.cs/2,t:S.cs,tx:`對應 ${nm} ${yy==yt?'上':'下'}翼板`,ref:S.ref})}
     cnt.cj++;continue;
    }
    // ---- 小梁接大梁（大肚板）
@@ -273,7 +316,17 @@ function buildJoints(){
    const Lc=beams.find(M=>M!==B&&M.ax!=B.ax&&Math.abs(M.yTop-yT)<.06&&Math.abs(M.pc-a)<=M.sz[1]/2+.13&&-s*(a-M.pc)>.01&&Math.min(Math.abs(M.a1-B.pc),Math.abs(M.a2-B.pc))<=bw/2+CLR+.03);
    if(Lc){setBeamEnd(B,end,Lc.pc-s*Lc.sz[1]/2);B.corner=1;continue}
    const Gd=beams.find(near);
-   if(Gd){
+   const Z=Gd&&cpZone(Gd,B.pc);
+   if(Gd&&Z){
+    const [gd,gb,gtw,gtf]=Gd.sz,ag=Gd.pc,t=EPT[Math.round(d*1000)]||.012,f0=ag+s*gb/2,f1=f0+s*t,fi=f0-s*t;setBeamEnd(B,end,f1);
+    const yi0=Gd.yTop-gd+gtf,yi1=Gd.yTop-gtf,Hg=Math.round((yi1-yi0)*1000),Wp=Math.round(bw*1000),g=Math.max(tw/2+.03,bw/2-.035);
+    const yc=(Math.max(yi0,yT-d+tf)+Math.min(yi1,yT-tf))/2,bI=`高強度螺栓 ${S.n*2}N-CNS-F10T-M${S.d*1000}・孔徑 φ${HOLE(S.d)}（小梁端板↔主梁側接合板 兩板對鎖，干涉修正）`;
+    lb(B.g,B.ax,Math.min(f0,f1),Math.max(f0,f1),B.pc-bw/2,B.pc+bw/2,yT-d,yT,MJ,`小梁端板 PL-${t*1000}×${Wp}×${Math.round(d*1000)}（${nm} 端部，工廠四周角焊；與主梁側接合板面對面 ${S.n*2}-M${S.d*1000} 對鎖；取代大肚板／主梁加勁板，干涉修正）`);
+    lb(B.g,B.ax,Math.min(fi,f0),Math.max(fi,f0),B.pc-bw/2,B.pc+bw/2,yi0,yi1,MJ,`主梁側接合板 PL-${t*1000}×${Wp}×${Hg}（與主梁腹板平行、外面貼齊主梁翼板外緣，工廠焊於主梁上下翼板內側；與小梁端板 ${S.n*2}-M${S.d*1000} 對鎖，干涉修正）`);
+    for(const q of [-1,1])for(let i=0;i<S.n;i++){const [x,z]=AT(B.ax,f0,B.pc+q*g);bolt(B.g,'M'+S.d*1000,bI,S.d*.85,x,yc+(i-(S.n-1)/2)*S.p,z,B.ax,2*t+S.d*1.4)}
+    cnt.ep=(cnt.ep||0)+1;
+   }
+   else if(Gd){
     const [gd,gb,gtw,gtf]=Gd.sz,ag=Gd.pc;setBeamEnd(B,end,ag+s*(gb/2+CLR));
     const yi0=yT-gd+gtf,yi1=yT-gtf;   // 大肚板／主梁加勁板滿翼板間淨距（S3-06 3 SIDE 焊）
     const pInfo=`大肚接合板 PL-${S.pt*1000}（${nm}→主梁，柱翼內段滿高＋凸出段）・螺栓 ${S.n*2}N-F10T-M${S.d*1000}・孔距 ${S.p*1000}・邊距 ${S.e*1000}・板寬自主梁翼板邊 ${S.W*1000}・梁端距 ${CLR*1000}・${S.ref}`;
@@ -284,12 +337,20 @@ function buildJoints(){
    }
   }
  }
+ // 柱內加勁板合併：同一柱同一側，上下重疊或淨距 < 20 mm（焊道無法施作）者合併為一片，板厚取能涵蓋兩翼板之標準厚度（干涉修正）
+ const STDT=[.009,.012,.013,.016,.019,.022,.025,.028,.032,.036,.040];
+ const CSM=[];
+ {const gk=new Map();CSQ.forEach(P=>{const k=CR.indexOf(P.C)+'|'+P.q;(gk.get(k)||gk.set(k,[]).get(k)).push(P)});
+  gk.forEach(L=>{L.sort((a,b)=>a.lo-b.lo);const M=[];L.forEach(P=>{const c=M[M.length-1];if(c&&P.lo<c.hi+.02){c.lo=Math.min(c.lo,P.lo);c.hi=Math.max(c.hi,P.hi);c.t=Math.max(c.t,P.t);c.tx+='＋'+P.tx;c.n++}else M.push({...P,n:1})});
+   M.forEach(P=>{let lo=P.lo,hi=P.hi,t=P.t;if(P.n>1){const need=hi-lo;t=STDT.find(v=>v>=need-1e-4)||need;const ym=(lo+hi)/2;lo=ym-t/2;hi=ym+t/2}
+    if(P.C.isTop&&hi>P.C.jTop-(P.C.capT||.012)-.002){P.C.capT=Math.max(P.C.capT||0,P.C.jTop-lo);return}   // 碰到柱頂蓋板：併入蓋板
+    CSM.push([lb(P.g,P.dAx,P.a0,P.a1,P.p0,P.p1,lo,hi,MS,`柱內加勁板 PL-${Math.round(t*1000)}T(B.S)・${P.tx}${P.n>1?`（${P.n} 片高程相近已合併為一片，干涉修正）`:''}・${P.ref}`),P.C])})})}
  // 主梁另一側加勁板（單側接頭）
  for(const J of gsides){if(gsides.some(K=>K!==J&&K.Gd===J.Gd&&K.s!=J.s&&Math.abs(K.pc-J.pc)<.06))continue;
   lb(J.g,J.Gd.ax=='x'?'z':'x',J.ag-J.s*J.gtw/2,J.ag-J.s*J.gb/2,J.P0,J.P0+J.S.st,J.yi0,J.yi1,MS,`主梁加勁板 PL-${J.S.st*1000}T（${J.nm} 單側接頭，焊於主梁腹板另一側）・${J.S.ref}`)}
  // 弱軸剪力板背面直立加勁板
  for(const J of weak){if(weak.some(K=>K!==J&&K.C===J.C&&K.s!=J.s&&Math.abs(K.yt-J.yt)<.05))continue;
-  const [cd,cb,ctw]=J.C.sz;lb(J.B.g,J.B.ax,J.ac-J.s*ctw/2,J.ac-J.s*cb/2,J.P0,J.P1,J.yb+J.S.cs/2,J.yt-J.S.cs/2,MS,`背面直立加勁板 PL-${J.S.pt*1000}（弱軸剪力板對側，焊柱腹板）`)}
+  const [cd,cb,ctw]=J.C.sz;VPL.push([lb(J.B.g,J.B.ax,J.ac-J.s*ctw/2,J.ac-J.s*cb/2,J.P0,J.P1,J.yb+J.S.cs/2,J.yt-J.S.cs/2,MS,`背面直立加勁板 PL-${J.S.pt*1000}（弱軸剪力板對側，焊柱腹板）`),J.C])}
  // ---- 柱頂蓋板
  for(const C of CR){if(!C.isTop)continue;const [cd,cb]=C.sz,t=C.capT||.012,hx=(C.rot?cd:cb)/2,hz=(C.rot?cb:cd)/2;
   if(C.bear){const Bm=beams.find(B=>B.ax=='z'&&Math.abs(B.pc-C.x)<.05&&Math.abs(B.yTop-B.sz[0]-C.y2)<.03&&C.z>Math.min(B.a1,B.a2)&&C.z<Math.max(B.a1,B.a2));
@@ -299,6 +360,15 @@ function buildJoints(){
    C.o.scale.y=C.jTop-t-C.o.position.y;C.topY=C.jTop;cnt.cap++;continue}
   box(C.g,C.x-hx,C.jTop-t,C.z-hz,C.x+hx,C.jTop,C.z+hz,MS,'conn',`柱頂蓋板 PL-${Math.round(t*1000)}×${cb*1000}×${cd*1000}（全斷面，板面與梁頂齊平 +${Math.round(C.jTop*100)}；板厚取該層柱內加勁板厚，作法依 XYS，圖說未另示）`);
   C.o.scale.y=C.jTop-t-C.o.position.y;C.topY=C.jTop;cnt.cap++}
+ // 柱翼內直立板（弱軸剪力板內段、背面直立加勁板）切至柱內加勁板／柱頂蓋板板面，不穿過水平板（干涉修正）
+ {const bx=o=>new T.Box3().setFromObject(o);
+  const caps=[];CR.forEach(C=>{if(C.isTop&&C.capT){const [cd,cb]=C.sz,hx=(C.rot?cd:cb)/2,hz=(C.rot?cb:cd)/2;caps.push([new T.Box3(new T.Vector3(C.x-hx,C.jTop-C.capT,C.z-hz),new T.Vector3(C.x+hx,C.jTop,C.z+hz)),C])}});
+  const HZ=CSM.map(([o,C])=>[bx(o),C]).concat(caps);
+  VPL.forEach(([o,C])=>{let b=bx(o),lo=b.min.y,hi=b.max.y;const ym=(lo+hi)/2;
+   HZ.forEach(([h,C2])=>{if(C2!==C)return;if(h.max.x<=b.min.x+.001||h.min.x>=b.max.x-.001||h.max.z<=b.min.z+.001||h.min.z>=b.max.z-.001)return;
+    if(h.max.y<=lo+.0005||h.min.y>=hi-.0005)return;if((h.min.y+h.max.y)/2>ym)hi=Math.min(hi,h.min.y);else lo=Math.max(lo,h.max.y)});
+   if(hi-lo<.02){o.visible=false;o.userData.cat='void';return}
+   if(lo>b.min.y+1e-6||hi<b.max.y-1e-6){o.scale.y=hi-lo;o.position.y=(lo+hi)/2;o.userData.info+='（已切至加勁板面）'}})}
  // ---- 柱：底板／梁上柱座板／續接
  for(const C of CR){
   const [cd,cb,ctw,ctf]=C.sz,big=cd>.3,si=sty(C.g),dAx=C.rot?'x':'z',wAx=C.rot?'z':'x',cA=dAx=='x'?C.x:C.z,cW=wAx=='x'?C.x:C.z;
@@ -315,9 +385,9 @@ function buildJoints(){
    else{for(const u of [-.15,0,.15])H.push([u,-.15],[u,.15]);H.push([-.15,0],[.15,0])}
    for(const [u,v] of H){const [x,,z]=pt3(u,v,0);bolt(C.g,'A'+an*1000,'基礎錨錠螺栓 φ'+an*1000+'（'+(big?'14':'8')+'N，雙螺帽）・'+(big?'S3-05 詳02':'S3-05 詳03'),an/2,x,y0+t-.25,z,'y',.65)}
    for(const q of [1,-1]){   // 翼板延伸加勁板 + 翼板端加勁板
-    const a=q*(cd/2-ctf/2);let [x0,,z0]=pt3(a-rt/2,cb/2,0),[x1,,z1]=pt3(a+rt/2,L/2,0);box(C.g,Math.min(x0,x1),y0+t,Math.min(z0,z1),Math.max(x0,x1),y0+t+rh,Math.max(z0,z1),MS,'conn','柱腳加勁板 PL-'+rt*1000+' H=250');
-    [x0,,z0]=pt3(a-rt/2,-cb/2,0);[x1,,z1]=pt3(a+rt/2,-L/2,0);box(C.g,Math.min(x0,x1),y0+t,Math.min(z0,z1),Math.max(x0,x1),y0+t+rh,Math.max(z0,z1),MS,'conn','柱腳加勁板 PL-'+rt*1000+' H=250');
-    for(const w of [1,-1]){[x0,,z0]=pt3(q*cd/2,w*(cb/2-rt/2)-rt/2,0);[x1,,z1]=pt3(q*L/2,w*(cb/2-rt/2)+rt/2,0);box(C.g,Math.min(x0,x1),y0+t,Math.min(z0,z1),Math.max(x0,x1),y0+t+rh,Math.max(z0,z1),MS,'conn','柱腳加勁板 PL-'+rt*1000+' H=250（翼板端）')}}
+    const a=q*(cd/2-ctf/2);let [x0,,z0]=pt3(a-rt/2,cb/2,0),[x1,,z1]=pt3(a+rt/2,L/2,0);taperBox(box(C.g,Math.min(x0,x1),y0+t,Math.min(z0,z1),Math.max(x0,x1),y0+t+rh,Math.max(z0,z1),MS,'conn','柱腳加勁板 PL-'+rt*1000+' H=250'),C.x,C.z,.025/rh);
+    [x0,,z0]=pt3(a-rt/2,-cb/2,0);[x1,,z1]=pt3(a+rt/2,-L/2,0);taperBox(box(C.g,Math.min(x0,x1),y0+t,Math.min(z0,z1),Math.max(x0,x1),y0+t+rh,Math.max(z0,z1),MS,'conn','柱腳加勁板 PL-'+rt*1000+' H=250'),C.x,C.z,.025/rh);
+    for(const w of [1,-1]){[x0,,z0]=pt3(q*cd/2,w*(cb/2-rt/2)-rt/2,0);[x1,,z1]=pt3(q*L/2,w*(cb/2-rt/2)+rt/2,0);taperBox(box(C.g,Math.min(x0,x1),y0+t,Math.min(z0,z1),Math.max(x0,x1),y0+t+rh,Math.max(z0,z1),MS,'conn','柱腳加勁板 PL-'+rt*1000+' H=250（翼板端）'),C.x,C.z,.025/rh)}}
    fixBot(y0+t);cnt.bp++;
   }else if(!below&&si>1&&!C.hanger){   // 梁上柱 (S3-07 詳16)
    const Bm=beams.filter(B=>B.yTop<=C.y1+.05&&B.yTop>C.y1-.7&&Math.abs(B.pc-(B.ax=='x'?C.z:C.x))<.12&&(B.ax=='x'?C.x:C.z)>=Math.min(B.x1+B.z1-B.pc,B.x2+B.z2-B.pc)-.05&&(B.ax=='x'?C.x:C.z)<=Math.max(B.x1+B.z1-B.pc,B.x2+B.z2-B.pc)+.05).sort((a,b)=>{const inn=B=>{const c=B.ax=='x'?C.x:C.z;return Math.min(Math.abs(c-(B.x1+B.z1-B.pc)),Math.abs(c-(B.x2+B.z2-B.pc)))>.3?1:0};return (b.yTop-a.yTop)||(inn(b)-inn(a))})[0];
@@ -404,6 +474,11 @@ function ceil2(g,fl){const RS=(CL2[fl]||[]).map(r=>ceilExt(fl,r));if(!RS.length)
 const UB=new T.BoxGeometry(1,1,1);
 const WL='RC 外牆 t=15 cm（A2-01 圖例白框＝RC 牆、A4-04 剖面混凝土、S3-07 詳15）・內側刷漆／矽酸鈣板、外側仿石塗料（模型含飾面約 18 cm）';
 const WLB='RC 外牆（梁位：外圈鋼梁靠牆半邊埋入 RC 牆，S3-07 詳17；室內側半邊由天花遮蔽）';
+function taperBox(o,cx,cz,r){   // 柱腳加勁板：S3-05 詳02 三角形（靠柱面高 250，外端留 25 斜切至座板外緣）
+ const g=UB.clone(),P=g.attributes.position,ox=o.scale.x>=o.scale.z,sg=Math.sign(ox?o.position.x-cx:o.position.z-cz)||1;
+ for(let i=0;i<P.count;i++){const a=ox?P.getX(i):P.getZ(i);if(a*sg>0&&P.getY(i)>0)P.setY(i,-.5+r)}
+ P.needsUpdate=true;g.computeVertexNormals();o.geometry=g;return o;
+}
 function box(g,x1,y1,z1,x2,y2,z2,m,cat,info){
  const o=new T.Mesh(UB,m);
  o.scale.set(Math.max(Math.abs(x2-x1),.002),Math.max(Math.abs(y2-y1),.002),Math.max(Math.abs(z2-z1),.002));
@@ -763,9 +838,9 @@ const MAIN=['SB2:0,0,0,4.5','SB2:6,0,6,4.5','SB2:0,4.5,6,4.5','SB2:6,4.5,10.65,4
 /* beam layout read from S1 結構平面圖 DXF (1150409): each floor's beam lines + labels */
 const BM={
  '2F':['SB2:-0.1,0,-0.1,4.5','SB2:6,0,6,4.46','SB2:10.75,0,10.75,4.46','SB2:6,-0.1,10.65,-0.1','SB2:0,4.5,6,4.5','SB2:6.1,4.46,10.65,4.46','SB1:-0.1,4.5,-0.1,14.9','SB1:6.1,4.5,6.1,14.9','SB2:0,15,6,15','Sb2:8.41,-0.1,8.41,4.46','Sb1:-0.1,2.3,6,2.3','Sb1:6,2.3,8.41,2.3','Sb1:8.41,3.22,10.75,3.22','Sb1:-0.1,6.62,6.1,6.62','SB3:6.1,6.62,8.57,6.62','SB3:8.6,6.62,10.75,6.62','SB3:10.77,4.5,10.77,6.6','SB3:8.58,4.46,8.58,6.6','SB3:8.57,6.62,8.57,7.66','Sb1:6.1,7.58,8.57,7.58','Sb1:-0.1,11.15,6.1,11.15','Sb1:-0.1,13.37,6.1,13.37','Sb1:-0.1,8.89,6.1,8.89','SB2:0,-0.1,6,-0.1','Sb1:1.7,-1.35,1.7,-0.1','Sb1:8.41,-1.35,8.41,-0.1','Sb1:1.7,-1.28,8.41,-1.28'],
- '3F':['SB2:0,-0.1,6,-0.1','SB2:-0.1,0,-0.1,4.5','SB2:6.1,0,6.1,4.46','SB2:10.75,0,10.75,4.46','SB2:6,-0.1,10.65,-0.1','SB2:0,4.5,6,4.5','SB2:6.1,4.46,10.65,4.46','SB1:-0.1,4.5,-0.1,14.9','SB1:6.1,4.5,6.1,14.9','SB2:0,15,6,15','Sb2:8.6,-0.1,8.6,4.46','Sb1:-0.1,2.3,6.1,2.3','Sb1:6.1,2.3,8.6,2.3','Sb1:8.6,3.22,10.75,3.22','Sb1:-0.1,6.62,6.1,6.62','SB3:6.1,6.62,8.57,6.62','SB3:8.6,6.62,10.75,6.62','SB3:10.77,4.5,10.77,6.6','SB3:8.58,4.46,8.58,6.6','SB3:8.57,6.62,8.57,7.66','Sb1:6.1,7.58,8.57,7.58','Sb1:8.57,-1.35,8.57,-0.1','Sb1:-0.1,11.15,6.1,11.15','Sb1:-0.1,13.37,6.1,13.37','Sb1:-0.1,8.89,6.1,8.89'],
- '4F':['Sb1:-0.1,-0.78,6.1,-0.78','SB2:-0.1,1.55,6.1,1.55','SB2:0,4.5,6,4.5','SB2:-0.1,0,-0.1,4.5','SB2:6.1,0.12,6.1,4.45','SB2:6.1,4.45,10.65,4.45','SB1:-0.1,4.5,-0.1,14.9','SB1:6.1,4.5,6.1,14.9','Sb1:-0.1,6.62,6.1,6.62','Sb1:-0.1,11.15,6.1,11.15','Sb1:-0.1,12.82,6.1,12.82','Sb1:-0.1,8.89,6.1,8.89','SB2:0,15,6,15','SB3:8.6,6.62,10.75,6.62','SB3:10.77,4.5,10.77,6.6','SB3:8.58,4.45,8.58,6.6','Sb1:8.6,3.22,10.75,3.22','SB2:8.6,0.12,8.6,4.45','SB2:10.75,0,10.75,4.45','SB3:6.1,0.12,8.6,0.12','Sb1:6.1,1.37,8.6,1.37','SB2:6.1,-0.85,6.1,0','SB2:-0.1,-0.85,-0.1,0','Sb1:6.1,5.52,8.58,5.52'],
- '5F':['SB2:6.1,-0.85,6.1,1.55','SB2:6.1,1.55,6.1,4.45','SB2:6.1,4.45,10.65,4.45','SB1:6.1,4.5,6.1,14.9','SB3:8.6,6.62,10.75,6.62','SB3:10.77,4.5,10.77,6.6','SB3:8.58,4.45,8.58,6.6','Sb1:8.6,3.22,10.75,3.22','Sb1:6.1,5.52,8.58,5.52','SB2:8.6,0.12,8.6,4.45','SB2:10.75,0,10.75,4.45','Sb1:6.1,0.12,8.6,0.12','Sb1:6.1,2.97,8.6,2.97','SB2:0,15,6,15:-0.65:−90，S1-02 降板結構面 +1375（建築完成 +1385）','Sb1:-0.1,12.82,6.1,12.82:-0.65:−90，S1-02 降板結構面 +1375（建築完成 +1385）','SB2:0,4.5,6,4.5','SB2:-0.1,1.55,6.1,1.55','SB1:-0.1,4.5,-0.1,14.9','SB2:-0.1,1.55,-0.1,4.5','Sb4:1.1,1.55,1.1,4.5','Sb1:4.42,-0.85,4.42,1.55','Sb1:4.42,-0.7,6.1,-0.7','Sb1:5.8,12.82,5.8,15:-0.65:−90，S1-02 降板結構面 +1375（建築完成 +1385）','Sb1:0.16,12.82,0.16,15:-0.65:−90，S1-02 降板結構面 +1375（建築完成 +1385）','Sb1:-0.1,6.07,6.1,6.07','Sb1:-0.1,8.89,6.1,8.89','Sb1:4.42,1.55,4.42,4.5','Sb1:-0.1,-0.85,-0.1,1.55','Sb1:-0.1,-0.7,4.42,-0.7'],
+ '3F':['SB2:0,-0.1,6,-0.1','SB2:-0.1,0,-0.1,4.5','SB2:6.1,0,6.1,4.46','SB2:10.75,0,10.75,4.46','SB2:6,-0.1,10.65,-0.1','SB2:0,4.5,6,4.5','SB2:6.1,4.46,10.65,4.46','SB1:-0.1,4.5,-0.1,14.9','SB1:6.1,4.5,6.1,14.9','SB2:0,15,6,15','Sb2:8.6,-0.1,8.6,4.46','Sb1:-0.1,2.3,6.1,2.3','Sb1:6.1,2.3,8.6,2.3','Sb1:8.6,3.22,10.75,3.22','Sb1:-0.1,6.62,6.1,6.62','SB3:6.1,6.62,8.57,6.62','SB3:8.6,6.62,10.75,6.62','SB3:10.77,4.5,10.77,6.6','SB3:8.58,4.46,8.58,6.6','SB3:8.57,6.62,8.57,7.66','Sb1:6.1,7.58,8.57,7.58','Sb1:8.57,-1.35,8.57,-0.1:懸臂，A 線外，依 S1','Sb1:-0.1,11.15,6.1,11.15','Sb1:-0.1,13.37,6.1,13.37','Sb1:-0.1,8.89,6.1,8.89'],
+ '4F':['Sb1:-0.1,-0.78,6.1,-0.78','SB2:-0.1,1.55,6.1,1.55','SB2:0,4.5,6,4.5','SB2:-0.1,0,-0.1,4.5','SB2:6.1,0.12,6.1,4.45','SB2:6.1,4.45,10.65,4.45','SB1:-0.1,4.5,-0.1,14.9','SB1:6.1,4.5,6.1,14.9','Sb1:-0.1,6.62,6.1,6.62','Sb1:-0.1,11.15,6.1,11.15','Sb1:-0.1,12.82,6.1,12.82','Sb1:-0.1,8.89,6.1,8.89','SB2:0,15,6,15','SB3:8.6,6.62,10.75,6.62','SB3:10.77,4.5,10.77,6.6','SB3:8.58,4.45,8.58,6.6','Sb1:8.6,3.22,10.75,3.22','SB2:8.6,-0.1,8.6,4.45','SB2:10.75,0,10.75,4.45','SB3:6.1,0.12,8.6,0.12','Sb1:6.1,1.37,8.6,1.37','SB2:6.1,-0.85,6.1,0','SB2:-0.1,-0.85,-0.1,0','Sb1:6.1,5.52,8.58,5.52'],
+ '5F':['SB2:6.1,-0.85,6.1,1.55','SB2:6.1,1.55,6.1,4.45','SB2:6.1,4.45,10.65,4.45','SB1:6.1,4.5,6.1,14.9','SB3:8.6,6.62,10.75,6.62','SB3:10.77,4.5,10.77,6.6','SB3:8.58,4.45,8.58,6.6','Sb1:8.6,3.22,10.75,3.22','Sb1:6.1,5.52,8.58,5.52','SB2:8.6,-0.1,8.6,4.45','SB2:10.75,0,10.75,4.45','Sb1:6.1,0.12,8.6,0.12','Sb1:6.1,2.97,8.6,2.97','SB2:0,15,6,15:-0.65:−90，S1-02 降板結構面 +1375（建築完成 +1385）','Sb1:-0.1,12.82,6.1,12.82:-0.65:−90，S1-02 降板結構面 +1375（建築完成 +1385）','SB2:0,4.5,6,4.5','SB2:-0.1,1.55,6.1,1.55','SB1:-0.1,4.5,-0.1,14.9','SB2:-0.1,1.55,-0.1,4.5','Sb4:1.1,1.55,1.1,4.5','Sb1:4.42,-0.85,4.42,1.55','Sb1:4.42,-0.7,6.1,-0.7','Sb1:5.8,12.82,5.8,15:-0.65:−90，S1-02 降板結構面 +1375（建築完成 +1385）','Sb1:0.16,12.82,0.16,15:-0.65:−90，S1-02 降板結構面 +1375（建築完成 +1385）','Sb1:-0.1,6.07,6.1,6.07','Sb1:-0.1,8.89,6.1,8.89','Sb1:4.42,1.55,4.42,4.5','Sb1:-0.1,-0.85,-0.1,1.55','Sb1:-0.1,-0.7,4.42,-0.7'],
  'RF':['SB2:6.1,1.55,6.1,4.5','SB1:6.1,4.63,6.1,14.9','SB3:8.6,6.63,10.75,6.63:1.05','SB3:10.78,4.5,10.78,6.6:1.05','Sb1:8.6,3.38,10.75,3.38:1.05','SB2:8.6,-0.1,8.6,6.6:1.05','SB2:8.6,-0.1,8.6,6.6','SB2:10.75,0,10.75,4.5:1.05','Sb1:6.1,1.55,8.6,1.55','Sb1:6.1,3.3,8.6,3.3','Sb1:1.1,6.08,6.1,6.08','Sb1:1.1,8.78,6.1,8.78','Sb1:1.1,11.86,6.1,11.86','SB2:1.1,4.5,6,4.5','SB2:1.1,1.55,6,1.55','SB1:1.1,4.5,1.1,15','Sb1:-0.32,6.08,1.1,6.08:懸臂端依建築外緣縮至 −0.32，結構 S1-03 為 −0.70，待 RFI','SB2:1.1,1.55,1.1,4.5','Sb1:1.1,3.3,6.1,3.3','Sb1:-0.32,8.78,1.1,8.78:懸臂端依建築外緣縮至 −0.32，結構 S1-03 為 −0.70，待 RFI','Sb1:-0.32,11.86,1.1,11.86:懸臂端依建築外緣縮至 −0.32，結構 S1-03 為 −0.70，待 RFI','SB2:1.1,15,6,15','Sb1:4.88,6.08,4.88,8.78','SB2:-0.32,15,1.1,15:懸臂端依建築外緣縮至 −0.32，結構 S1-03 為 −0.70，待 RFI','Sb1:6.1,4.63,8.6,4.63'],
  'TOP':['SB3:8.6,6.63,10.75,6.63','SB2:8.6,-0.1,8.6,6.6','SB3:8.6,-0.1,10.65,-0.1','SB2:10.75,0,10.75,6.6']
 };
@@ -800,6 +875,10 @@ function sRail(g,x,za,zb,Y,H,info){const I=info||'梯井欄杆・扁鋼直柵 30
  for(let z=z1+.05;z<z2-.02;z+=.11){const yb=Y(z);box(g,x-.005,yb,z-.015,x+.005,yb+H-.01,z+.015,M.frame,'hwall',I)}
  incl(g,x-.015,x+.015,za,Y(za)+H-.005,zb,Y(zb)+H-.005,.012,M.frame,'hwall',I)}
 /* inclined plate along z at fixed x-range: centreline from (za,ya) to (zb,yb), depth d measured vertically */
+function strg(g,x1,x2,poly,m,info){   // 斜板（側板）：poly = [[z,y],…]，沿 x 擠出
+ const sh=new T.Shape();poly.forEach(([z,y],i)=>i?sh.lineTo(z,y):sh.moveTo(z,y));
+ const o=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:x2-x1,bevelEnabled:false}),m);o.rotation.y=-Math.PI/2;o.position.x=x2;
+ o.castShadow=o.receiveShadow=true;o.userData={cat:'stair',info,poly,xr:[x1,x2]};g.add(o);return o}
 function incl(g,x1,x2,za,ya,zb,yb,d,m,cat,info){
  const L=Math.hypot(zb-za,yb-ya),ang=Math.atan2(yb-ya,zb-za),o=new T.Mesh(new T.BoxGeometry(x2-x1,d*Math.cos(ang),L),m);
  o.position.set((x1+x2)/2,(ya+yb)/2,(za+zb)/2);o.rotation.x=-ang;o.castShadow=o.receiveShadow=true;o.userData={cat,info};g.add(o);return o}
@@ -844,8 +923,8 @@ const HANG=[.15,.15,.007,.01];
 /* 倒吊柱 (S3-09 詳24「採用倒吊柱支撐平台」)：自上層 A 線梁吊下承托平台梁西端 */
 function hanger(g,x,z,ybot,yGb,gd,gb,gtw,gtf){
  hCol(g,x,z,ybot,yGb-.016,HANG,1,`倒吊柱 H-150×150×7×10・SN400B（S3-09 詳24 2N.H-150 倒吊柱支撐平台；平台梁西端無柱，待 RFI）・柱心 (${x}, ${z})`);CR[CR.length-1].hanger=1;
- box(g,x-.1,yGb-.016,z-.1,x+.1,yGb,z+.1,MS,'conn','倒吊柱頂板 PL-16×200×200（鎖於上層梁下翼板）');
- for(const dx of [-.05,.05])for(const dz of [-.06,.06])bolt(g,'M20','倒吊柱頂板螺栓 F10T-M20・孔徑 φ21.5',.017,x+dx,yGb+gtf/2-.008,z+dz,'y',.016+gtf+.03);
+ box(g,x-.175,yGb-.016,z-.1,x+.175,yGb,z+.1,MS,'conn','倒吊柱頂板 PL-16×350×200（鎖於上層梁下翼板；4-M20 置於柱翼外側，距柱翼外面 50，扳手可施作）');
+ for(const dx of [-.125,.125])for(const dz of [-.06,.06])bolt(g,'M20','倒吊柱頂板螺栓 F10T-M20・孔徑 φ21.5',.017,x+dx,yGb+gtf/2-.008,z+dz,'y',.016+gtf+.03);
  for(const da of [-.075,.075])for(const q of [1,-1])box(g,x+da-.006,yGb+gtf,z+Math.min(q*gtw/2,q*gb/2),x+da+.006,yGb+gd-gtf,z+Math.max(q*gtw/2,q*gb/2),MS,'conn','上層梁加勁板 PL-12t（倒吊柱位置，腹板兩側）');
 }
 const sg=(x1,z1,x2,z2,nx,nz)=>({x1,z1,x2,z2,nx,nz});
@@ -881,8 +960,13 @@ function flight(g,x1,x2,z0,dir,run,y0,rise,n,info,railX,rty='A',J){
   box(g,x1,yt-rise,Math.min(za,za+dir*.009),x2,yt-.009,Math.max(za,za+dir*.009),STL.pan,'stair','踢板 9 mm 鋼折板');
  }
  if(railX)for(const [rx,nx] of railX)slopeRail(g,rx,nx,z0,dir,run,y0,rise,n,rty,J);
- const zl=z0+dir*run*n;
- for(const xe of [x1-.015,x2])incl(g,xe,xe+.015,z0,y0+.05,zl,y0+rise*n+.05-rise,.25,STL.pan,'stair',info+'・側板 PL-15（鎖固於鋼梁，A5-01）');
+ // 梯側板 PL-15×250：底端水平切於樓板面（底板＋錨栓）、頂端切於上層完成面下；J.seat 時頂端缺口擱置於梁頂翼板（翼板邊退 10 mm 起）
+ const k=rise/run,h=.125*Math.hypot(1,k),c=u=>y0+.05+k*u,ue=run*n,ycap=y0+rise*n-.009,ub=(h-.05)/k,uc=(ycap-.05-y0-h)/k,Z=u=>z0+dir*u;
+ let P=[[0,y0],[0,c(0)+h]];if(uc<ue)P.push([uc,ycap]);P.push([ue,ycap]);
+ const S=J&&J.seat;if(S){const us=dir*(S.z-z0),ue2=dir*(S.ze-z0);P[P.length-1]=[ue2,ycap];P.push([ue2,S.y],[us,S.y],[us,c(us)-h])}else P.push([ue,c(ue)-h]);
+ P.push([ub,y0]);const poly=P.map(([u,y])=>[Z(u),y]);
+ for(const xe of [x1-.015,x2]){strg(g,xe,xe+.015,poly,STL.pan,info+'・側板 PL-15×250（'+(S?S.tx:'鎖固於鋼梁')+'，A5-01）');
+  box(g,xe-.04,y0,Math.min(Z(-.02),Z(ub+.06)),xe+.055,y0+.012,Math.max(Z(-.02),Z(ub+.06)),STL.pan,'stair','梯側板底板 PL-12×95×'+Math.round((ub+.08)*1000)+'・化學錨栓 2-M12 固定於樓板')}
 }
 /* interior partitions from A2 平面圖 (vector wall lines paired into wall centrelines):
    [ax ('h' runs along x at z=c / 'v' runs along z at x=c), c, thickness, from, to, kind ('k' 粗線 RC／磚牆, 'r' 細線 輕隔間)] */
@@ -1201,7 +1285,7 @@ function extra4F(g,f){
  box(g,-.35,9.98,-.94,-.17,12.00,1.55,M.panel,'wall','408 陽露台 RC 圍牆 H=120（A2-03；西面；外皮與 4F 外牆 x−0.35 齊平）・外皮下延至 3F 陽台天花 +1000，包住 SB2 邊梁');
  box(g,-.35,9.98,1.55,-.17,10.80,4.30,M.panel,'wall','3F 陽台（x0～1.2）西緣頂緣飾帶・仿石塗料・外皮與 4F 外牆 x−0.35 齊平（A3 外牆連續），包住 SB2 邊梁');
  box(g,6.23,10.30,-.66,6.39,12.00,.19,M.panel,'wall','408 陽露台 RC 圍牆 H=120（A2-03；東面）');
- flight(g,.22,1.1,8.99,1,.23,f.y,(13.75-f.y)/17,17,'乙梯（4F→5F 降板區，A5-01：17 級 @17.4、16 踏 @23）',[[1.1,1]],'G',{top:[12.93,14.95]});   // 上端水平接欄杆 B（頂 14.95）
+ flight(g,.22,1.1,8.99,1,.23,f.y,(13.75-f.y)/17,17,'乙梯（4F→5F 降板區，A5-01：17 級 @17.4、16 踏 @23）',[[1.1,1]],'G',{top:[12.93,14.95],seat:{z:12.735,ze:12.885,y:13.6,tx:'頂端缺口擱置於 5F Sb1（−90）上翼板、2-M16 鎖固'}});   // 上端水平接欄杆 B（頂 14.95）
 }
 /* 5F: void, −90 split level, 505 open court, +1675 frame */
 function extra5F(g,f){
@@ -1226,7 +1310,7 @@ function extra5F(g,f){
  // +1675 frame over 504 / A–A'
  const t=16.75;
  beamList(g,['Sb1:-0.1,-0.85,-0.1,1.55:+1675 構架','SB2:6.1,-0.85,6.1,1.55:+1675 構架','Sb1:-0.1,-0.7,6.1,-0.7:+1675 構架','Sb1:-0.1,1.55,1.1,1.55:+1675 構架'],t+.15);
- colPut(g,C2(-.1,1.55,'SC2A',1),y,t,'（+1675 構架；5F 處與下段 H 向柱轉 90°，待 RFI）',0);
+ colPut(g,C2(-.1,1.55,'SC2A',1),y,t,'（+1675 構架；與 4F 起之下段同向、同一支柱續上至構架頂 +16.75）');
  box(g,-.05,t+.01,-.8,6.05,t+.03,1.5,M.glass,'wall','+1675 構架頂（雨遮，示意）');
  {const PI='+1675 構架外立板・仿石塗料 H285（A4-05 剖1、A3-01／03）：立板底 13.66 包住下層構架梁；頂維持 16.80 包住構架梁（圖面量 16.51 低於 S1 梁頂 16.75，待 RFI）';
   const FR='+1675 構架開口 鋼板邊框・烤漆（A4-05 剖1）';
@@ -1417,7 +1501,7 @@ document.getElementById('exp').addEventListener('input',e=>{st.exp=+e.target.val
 function apply(){
  G.forEach((g,i)=>{g.visible=i<=st.upto;g.position.y=i*st.exp*4.2});
  env.visible=true;
- scene.traverse(o=>{const c=o.userData&&o.userData.cat;if(c)o.visible=!!st.lay[c]&&((c!='spec'&&c!='colc')||st.all!==false||o.userData.gi==st.upto)&&!(o.userData.dim&&(st.all!==false?o.userData.gi!==DIM0:o.userData.gi!==st.upto))});   // 規格標籤：選單層時只顯示該層
+ scene.traverse(o=>{const c=o.userData&&o.userData.cat;if(c)o.visible=!o.userData.hid&&!!st.lay[c]&&((c!='spec'&&c!='colc')||st.all!==false||o.userData.gi==st.upto)&&!(o.userData.dim&&(st.all!==false?o.userData.gi!==DIM0:o.userData.gi!==st.upto))});   // 規格標籤：選單層時只顯示該層
  fl.querySelectorAll('button').forEach(b=>b.classList.toggle('dim',b.dataset.all!='1'&&+b.dataset.k>st.upto));
  const on=st.cut!='0';cp.disabled=!on;
  if(on){
@@ -1462,7 +1546,7 @@ function go(k){
  tw={t0:performance.now(),p0:cam.position.clone(),q0:ctl.target.clone(),p1:new T.Vector3(...p),q1:new T.Vector3(...t)};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)tw.t0=-1e9;
 }
-document.getElementById('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id=='sideBtn')return;if(b.dataset.r)setReal(!REAL);else go(b.dataset.v)});
+document.getElementById('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id=='sideBtn'||b.id=='dxfBtn'||b.id=='clashBtn'||b.id=='hidBtn')return;if(b.dataset.r)setReal(!REAL);else go(b.dataset.v)});
 
 
 /* 左側選單收合：每個標題可點擊收合該段；☰ 收合整個側欄（狀態記在 localStorage） */
@@ -1494,12 +1578,53 @@ R.domElement.addEventListener('pointerup',e=>{
  else{picked.push({o,m:o.material,info:o.userData.info,fl:o.userData.fl});o.material=M.hi}
  if(!picked.length){info.style.display='none';return}
  if(picked.length==1){document.getElementById('infoT').textContent=picked[0].info;
-  document.getElementById('infoS').textContent=(picked[0].fl||'')+'・Ctrl＋點選可多選・點空白處取消'}
+  document.getElementById('infoS').textContent=(picked[0].fl||'')+'・Ctrl＋點選可多選・H 隱藏・點空白處取消'}
  else{const cnt={};picked.forEach(q=>{const t=q.info.split('・')[0]+'（'+(q.fl||'')+'）';cnt[t]=(cnt[t]||0)+1});
   document.getElementById('infoT').innerHTML='已選 '+picked.length+' 件<br>'+Object.entries(cnt).map(([t,n])=>t.replace(/[<&]/g,'')+(n>1?' ×'+n:'')).join('<br>');
-  document.getElementById('infoS').textContent='Ctrl＋點選 加選／取消・點空白處全部取消'}
+  document.getElementById('infoS').textContent='Ctrl＋點選 加選／取消・H 隱藏・點空白處全部取消'}
  info.style.display='block';
 });
+
+/* 隱藏構件：選取（含 Ctrl 連續選取）後「隱藏所選／只顯示所選」；藍色「隱藏 N」按鈕可逐項恢復或全部顯示；Ctrl+Z 復原上一步；設定存於瀏覽器 */
+const HIDE=(()=>{const KH='shijia_hidden',hidP=document.getElementById('hidP'),steps=[];
+ const key=o=>{const g=G.find(g=>{for(let p=o;p;p=p.parent)if(p===g)return true});const c=new T.Box3().setFromObject(o).getCenter(new T.Vector3());
+  return G.indexOf(g)+'|'+(o.userData.info||'').slice(0,80)+'|'+[c.x,c.y,c.z].map(v=>Math.round(v*100)).join(',')};
+ let btn=document.getElementById('hidBtn');
+ if(!btn){btn=document.createElement('button');btn.id='hidBtn';btn.hidden=true;const ref=document.getElementById('clashBtn')||document.getElementById('dxfBtn');ref.parentNode.insertBefore(btn,ref)}
+ const all=()=>{const L=[];G.forEach(g=>g.traverse(o=>{if(o.userData&&o.userData.hid&&!o.userData.by)L.push(o)}));return L};
+ function save(){try{localStorage.setItem(KH,JSON.stringify(all().map(o=>o.userData.hk)))}catch(e){}}
+ function refresh(){const L=all();btn.hidden=!L.length;btn.textContent='👁 隱藏 '+L.length;btn.title='已隱藏 '+L.length+' 件，點此逐項恢復或全部顯示';if(hidP.style.display=='block')list();save()}
+ // 隱藏梁／柱時一併隱藏其上的接合板、加勁板、螺栓、剪力釘（落在構件外框內者）
+ const MEM=new Set([...BR,...CR].map(x=>x.o).filter(Boolean)),Z=new T.Matrix4().makeScale(0,0,0),m4=new T.Matrix4(),v3=new T.Vector3();
+ function comp(o,on){const ud=o.userData;
+  if(!on){(ud.sub||[]).forEach(([q,i,m])=>{if(q.isInstancedMesh){q.setMatrixAt(i,m);q.instanceMatrix.needsUpdate=true}else{q.userData.hid=0;q.userData.by=0;q.visible=true}});ud.sub=null;return}
+  if(!MEM.has(o))return;const b=new T.Box3().setFromObject(o).expandByScalar(.012);b.max.y+=.13;const sub=[];
+  const g=G.find(g=>{for(let p=o;p;p=p.parent)if(p===g)return true});
+  g.traverse(q=>{if(!q.isMesh||q===o||MEM.has(q)||q.userData.hid)return;
+   if(q.isInstancedMesh){for(let i=0;i<q.count;i++){q.getMatrixAt(i,m4);v3.setFromMatrixPosition(m4);if(b.containsPoint(v3)){sub.push([q,i,m4.clone()]);q.setMatrixAt(i,Z)}}q.instanceMatrix.needsUpdate=true;return}
+   if(q.userData.cat!='conn')return;const c=new T.Box3().setFromObject(q);if(b.containsBox(c)){sub.push([q]);q.userData.hid=1;q.userData.by=1;q.visible=false}});
+  ud.sub=sub}
+ function set(L,on,rec=true){L=L.filter(o=>!!o.userData.hid!=on);if(!L.length)return;L.forEach(o=>{o.userData.hid=on?1:0;if(on)o.userData.hk=o.userData.hk||key(o);o.visible=!on;comp(o,on)});
+  if(rec)steps.push([L,on]);apply();refresh()}
+ function clearPick(){picked.forEach(q=>q.o.material=q.m);picked=[];info.style.display='none'}
+ function hideSel(){if(!picked.length)return;const L=picked.map(q=>q.o);clearPick();set(L,true)}
+ function iso(){if(!picked.length)return;const keep=new Set(picked.map(q=>q.o)),L=[];clearPick();
+  G.forEach(g=>g.traverse(o=>{if(o.isMesh&&o.userData.info&&!keep.has(o)&&o.visible&&!o.userData.dim)L.push(o)}));set(L,true)}
+ function showAll(){set(all(),false)}
+ function list(){const L=all(),grp=new Map();L.forEach(o=>{const fl=(F[G.findIndex(g=>{for(let p=o;p;p=p.parent)if(p===g)return true})]||{}).id||'',t=(o.userData.info||'').split('・')[0]+(o.isInstancedMesh?'（整組）':'')+'｜'+fl;(grp.get(t)||grp.set(t,[]).get(t)).push(o)});
+  hidP.innerHTML='<div class="hh"><span>已隱藏 '+L.length+' 件</span><span><button data-a="all" style="color:#fff;border-color:#fff8">全部顯示</button> <button data-a="x" style="color:#fff;border-color:#fff8">✕</button></span></div>'+
+   [...grp].map(([t,os],i)=>{const [n,fl]=t.split('｜');return '<div class="hr"><span title="'+n.replace(/[<&"]/g,'')+'">'+(fl?'<b>'+fl+'</b> ':'')+n.replace(/[<&]/g,'')+(os.length>1?' ×'+os.length:'')+'</span><button data-i="'+i+'">顯示</button></div>'}).join('');
+  hidP._g=[...grp.values()]}
+ hidP.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a=='all'){showAll();hidP.style.display='none'}else if(b.dataset.a=='x')hidP.style.display='none';else set(hidP._g[+b.dataset.i],false);if(!all().length)hidP.style.display='none'});
+ btn.addEventListener('click',()=>{if(hidP.style.display=='block'){hidP.style.display='none';return}list();hidP.style.display='block'});
+ document.getElementById('infoA').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.h=='hide'?hideSel():b.dataset.h=='iso'?iso():clearPick()});
+ addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&k=='z'){const s=steps.pop();if(s){e.preventDefault();set(s[0],!s[1],false)}return}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(k=='h'&&e.shiftKey)showAll();else if(k=='h')hideSel();else if(k=='i')iso();else if(k=='escape')clearPick()});
+ // 載入上次的隱藏設定
+ try{const S=new Set(JSON.parse(localStorage.getItem(KH)||'[]'));if(S.size){const L=[];G.forEach(g=>g.traverse(o=>{if(o.isMesh&&o.userData.info&&S.has(key(o)))L.push(o)}));set(L,true,false)}}catch(e){}
+ return {set,showAll,all,hideSel,iso}})();window.__HIDE=HIDE;
 
 /* theme */
 function theme(){
@@ -1545,7 +1670,88 @@ function loop(t){
   vc.position.lerpVectors(tw.p0,tw.p1,e);ctl.target.lerpVectors(tw.q0,tw.q1,e);if(k>=1)tw=null}
  ctl.update();const fg=scene.fog;if(vc===ocam)scene.fog=null;R.render(scene,vc);scene.fog=fg;requestAnimationFrame(loop);   // 正投影不加霧（避免遠端地面泛白）
 }
-buildJoints();headBands();covers();studs();coreStrip();extras14();G.forEach((g,i)=>tag(g,F[i]));
+buildJoints();scallops();headBands();covers();studs();coreStrip();extras14();window.__BR=BR;window.__CR=CR;window.__FG=()=>({F,G});G.forEach((g,i)=>tag(g,F[i]));
+/* ---------- 干涉碰撞／未接合檢查：開檔自動執行，紅色警示＋清單，點選飛到該處並標紅 ---------- */
+const CLASH=(()=>{
+ const TOL=.002,GAP=.02,bbOf=o=>{const q=new T.Box3().setFromObject(o);return [q.min.x,q.min.y,q.min.z,q.max.x,q.max.y,q.max.z]};
+ const nm=s=>(s||'').split('・')[0];
+ const flOf=g=>{const i=G.indexOf(g);return i>=0&&F[i]?F[i].id:''};
+ function run(){
+  const parts=[],mem=[];
+  const hp=(b,sz,kind,da)=>{const [d,bw,tw,tf]=sz,o=[];
+   if(kind=='beam'){const c=(b[da]+b[da+3])/2,t=[...b],u=[...b],w=[...b];t[1]=b[4]-tf;u[4]=b[1]+tf;w[1]=b[1]+tf;w[4]=b[4]-tf;w[da]=c-tw/2;w[da+3]=c+tw/2;o.push([t,'翼'],[u,'翼'],[w,'腹'])}
+   else{const oa=2-da,co=(b[oa]+b[oa+3])/2,f1=[...b],f2=[...b],w=[...b];f1[da+3]=b[da]+tf;f2[da]=b[da+3]-tf;w[da]=b[da]+tf;w[da+3]=b[da+3]-tf;w[oa]=co-tw/2;w[oa+3]=co+tw/2;o.push([f1,'翼'],[f2,'翼'],[w,'腹'])}
+   return o};
+  BR.forEach(B=>{if(!B.o)return;const b=bbOf(B.o),ax=Math.abs(B.x2-B.x1)>Math.abs(B.z2-B.z1)?0:2;if(Math.abs(b[4]-b[1]-B.sz[0])>.01)return;   // 斜梁不納入
+   const M={o:B.o,b,ax,kind:'beam',info:B.info,g:B.g};mem.push(M);hp(b,B.sz,'beam',2-ax).forEach(([x,s])=>parts.push({b:x,M,s}))});
+  CR.forEach(C=>{if(!C.o)return;const b=bbOf(C.o),M={o:C.o,b,kind:'col',info:C.info,g:C.g};mem.push(M);hp(b,C.sz,'col',C.rot?0:2).forEach(([x,s])=>parts.push({b:x,M,s}))});
+  G.forEach(g=>g.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.userData.cat=='conn'){const M={o,b:bbOf(o),kind:'plate',info:o.userData.info,g:o.parent&&G.includes(o.parent)?o.parent:g};parts.push({b:M.b,M,s:''})}}));
+  const ov=(a,b,t)=>{const v=[];for(let k=0;k<3;k++){const d=Math.min(a[k+3],b[k+3])-Math.max(a[k],b[k]);if(d<=t)return null;v.push(d)}return v};
+  const isBB=s=>/^墊板/.test(s||'');
+  const hits=[],seen=new Set(),ix=parts.map((p,i)=>i).sort((i,j)=>parts[i].b[0]-parts[j].b[0]);
+  for(let a=0;a<ix.length;a++){const P=parts[ix[a]];for(let c=a+1;c<ix.length;c++){const Q=parts[ix[c]];if(Q.b[0]>P.b[3]-TOL)break;if(P.M===Q.M)continue;
+   const v=ov(P.b,Q.b,TOL);if(!v)continue;
+   const bp=isBB(P.M.info)||isBB(Q.M.info);
+   if(bp&&(isBB(P.M.info)&&isBB(Q.M.info)||P.s=='腹'||Q.s=='腹'))continue;   // 墊板穿過扇形孔／翼板轉角墊板相接：非干涉
+   const k=[P.M.o.id,Q.M.o.id].sort().join('-');if(seen.has(k))continue;seen.add(k);
+   const r=[0,1,2].map(i=>Math.max(P.b[i],Q.b[i])).concat([0,1,2].map(i=>Math.min(P.b[i+3],Q.b[i+3])));
+   const mm=v.map(x=>Math.round(x*1000)),mn=Math.min(...mm);
+   hits.push({type:'clash',lv:mn<=3?'輕微':'嚴重',A:P.M,B:Q.M,r,mm,fl:flOf(P.M.g)||flOf(Q.M.g)})}}
+  // 樓梯側板（斜板）：取樣點落入梁柱翼板／腹板或接合板內（扣除 2 mm）即為干涉
+  const pin=(P,z,y)=>{let r=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [zi,yi]=P[i],[zj,yj]=P[j];if((yi>y)!=(yj>y)&&z<(zj-zi)*(y-yi)/(yj-yi)+zi)r=!r}return r};
+  G.forEach(g=>g.traverse(o=>{const P=o.userData&&o.userData.poly;if(!P)return;const [x0,x1]=o.userData.xr,zs=P.map(p=>p[0]),ys=P.map(p=>p[1]);
+   const bb=[x0,Math.min(...ys),Math.min(...zs),x1,Math.max(...ys),Math.max(...zs)],S={o,b:bb,kind:'stair',info:o.userData.info,g},per=new Map();
+   for(const q of parts){const b=q.b;if(b[3]<=x0+TOL||b[0]>=x1-TOL||!ov(bb,b,TOL))continue;
+    for(let z=Math.max(b[2],bb[2])+TOL;z<Math.min(b[5],bb[5])-TOL;z+=.005)for(let y=Math.max(b[1],bb[1])+TOL;y<Math.min(b[4],bb[4])-TOL;y+=.005){if(!pin(P,z,y))continue;
+     let r=per.get(q.M);if(!r)per.set(q.M,r=[Math.max(x0,b[0]),y,z,Math.min(x1,b[3]),y,z]);r[1]=Math.min(r[1],y);r[2]=Math.min(r[2],z);r[4]=Math.max(r[4],y);r[5]=Math.max(r[5],z)}}
+   per.forEach((r,M)=>{const mm=[r[3]-r[0],r[4]-r[1]+.005,r[5]-r[2]+.005].map(v=>Math.round(v*1000));hits.push({type:'clash',lv:Math.min(...mm)<=3?'輕微':'嚴重',A:S,B:M,r,mm,fl:flOf(g)||flOf(M.g)})})}));
+  // 梁端未接合：端面外 20 mm 內無柱／梁，且非懸臂（梁名註懸臂，或端部 400 mm 內有邊梁接入）
+  const memB=mem.filter(M=>M.kind!='plate');
+  mem.filter(M=>M.kind=='beam').forEach(M=>{const a=M.ax,o=2-a,b=M.b;
+   [[b[a],-1],[b[a+3],1]].forEach(([e,sg])=>{
+    const zone=[...b];if(sg<0){zone[a]=e-GAP;zone[a+3]=e+.001}else{zone[a]=e-.001;zone[a+3]=e+GAP}
+    if(memB.some(N=>N!==M&&ov(zone,N.b,.0005)))return;
+    if(/懸臂|待確認/.test(M.info))return;
+    const side=[...b];side[o]-=GAP;side[o+3]+=GAP;if(sg<0){side[a]=e;side[a+3]=e+.4}else{side[a]=e-.4;side[a+3]=e}
+    if(memB.some(N=>N!==M&&N.kind=='beam'&&N.ax==o&&ov(side,N.b,.0005)))return;
+    const r=[...b];if(sg<0){r[a]=e-.05;r[a+3]=e+.05}else{r[a]=e-.05;r[a+3]=e+.05}
+    hits.push({type:'free',lv:'未接合',A:M,B:null,r,mm:[],fl:flOf(M.g)})})});
+  return hits}
+ // ---- 顯示
+ const RED=new T.MeshBasicMaterial({color:0xff1e1e,transparent:true,opacity:.45,depthTest:false}),
+       HL=new T.MeshStandardMaterial({color:0xff3030,emissive:0x660000,roughness:.6});
+ const grp=new T.Group();grp.renderOrder=999;scene.add(grp);let hl=[];
+ function clear(){grp.clear();hl.forEach(([o,m])=>o.material=m);hl=[]}
+ function mark(h){clear();const r=h.r,p=.03,s=[Math.max(r[3]-r[0],0)+p,Math.max(r[4]-r[1],0)+p,Math.max(r[5]-r[2],0)+p];
+  const bx=new T.Mesh(new T.BoxGeometry(...s),RED);bx.position.set((r[0]+r[3])/2,(r[1]+r[4])/2,(r[2]+r[5])/2);bx.renderOrder=999;grp.add(bx);
+  const ed=new T.LineSegments(new T.EdgesGeometry(bx.geometry),new T.LineBasicMaterial({color:0xff0000,depthTest:false}));ed.position.copy(bx.position);ed.renderOrder=1000;grp.add(ed);
+  [h.A,h.B].forEach(M=>{if(M&&M.o.material!==HL){hl.push([M.o,M.o.material]);M.o.material=HL}});
+  const c=bx.position.clone(),d=cam.position.clone().sub(ctl.target).normalize();ctl.target.copy(c);cam.position.copy(c.clone().add(d.multiplyScalar(2.2)));ctl.update()}
+ const css=`#clashBtn.bad{background:#d32f2f!important;color:#fff!important;border-color:#b71c1c!important}#clashBtn.ok{background:#2e7d32!important;color:#fff!important}
+#clashP{position:absolute;right:12px;top:58px;width:430px;max-height:62%;overflow:auto;background:#fff;color:#222;border:2px solid #d32f2f;border-radius:6px;box-shadow:0 6px 24px #0005;z-index:30;font-size:13px}
+#clashP[hidden]{display:none}#clashP h4{margin:0;padding:8px 10px;background:#d32f2f;color:#fff;font-size:14px;display:flex;justify-content:space-between;position:sticky;top:0}
+#clashP h4 button{background:none;border:0;color:#fff;font-size:16px;cursor:pointer}#clashP .sm{padding:6px 10px;color:#555;border-bottom:1px solid #eee;line-height:1.5}
+#clashP .it{padding:6px 10px;border-bottom:1px solid #eee;cursor:pointer;line-height:1.45}#clashP .it:hover{background:#ffecec}#clashP .it.on{background:#ffd6d6}
+#clashP .tg{display:inline-block;font-size:11px;padding:0 5px;border-radius:3px;color:#fff;margin-right:4px}#clashP .t1{background:#d32f2f}#clashP .t2{background:#ef8f00}#clashP .t3{background:#6a4fc3}
+#clashToast{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:#d32f2f;color:#fff;padding:8px 16px;border-radius:6px;z-index:31;font-size:14px;box-shadow:0 4px 16px #0006;cursor:pointer}`;
+ document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
+ const dx=document.getElementById('dxfBtn');dx.insertAdjacentHTML('beforebegin','<button id="clashBtn" title="檢查鋼構件之間的干涉碰撞（實體重疊）與梁端未接合，結果以紅色標示">干涉檢查</button><span class="vsep"></span>');
+ stage.insertAdjacentHTML('beforeend','<div id="clashP" hidden><h4><span id="clashT"></span><button id="clashX" title="關閉並清除標示">✕</button></h4><div class="sm" id="clashS"></div><div id="clashL"></div></div>');
+ const btn=document.getElementById('clashBtn'),P=document.getElementById('clashP');let H=[];
+ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ function render(){const n1=H.filter(h=>h.lv=='嚴重').length,n2=H.filter(h=>h.lv=='輕微').length,n3=H.filter(h=>h.type=='free').length;
+  btn.textContent=H.length?`⚠ 干涉 ${H.length}`:'✓ 無干涉';btn.title=`干涉碰撞 ${n1+n2} 處（嚴重 ${n1}、輕微 ${n2}）、梁端未接合 ${n3} 處；點此查看清單`;btn.className=H.length?'bad':'ok';
+  document.getElementById('clashT').textContent=H.length?`⚠ 發現 ${H.length} 處問題`:'✓ 未發現干涉碰撞';
+  document.getElementById('clashS').innerHTML=`<span class="tg t1">嚴重</span>實體重疊 &gt; 3 mm：${n1} 處　<span class="tg t2">輕微</span>重疊 ≤ 3 mm：${n2} 處　<span class="tg t3">未接合</span>梁端 20 mm 內無柱／梁：${n3} 處<br>點選項目可飛到該處，紅框＝碰撞位置，紅色構件＝相關構件。`;
+  const order={'嚴重':0,'未接合':1,'輕微':2};
+  document.getElementById('clashL').innerHTML=H.map((h,i)=>[h,i]).sort((a,b)=>order[a[0].lv]-order[b[0].lv]||String(a[0].fl).localeCompare(b[0].fl)).map(([h,i])=>`<div class="it" data-i="${i}"><span class="tg ${h.lv=='嚴重'?'t1':h.lv=='輕微'?'t2':'t3'}">${h.lv}</span><b>${esc(h.fl)}</b>　${esc(nm(h.A.info))}${h.B?' ✕ '+esc(nm(h.B.info)):'：梁端沒有接到柱或梁'}${h.mm.length?`<br><span style="color:#888">重疊 ${h.mm.join('×')} mm</span>`:''}</div>`).join('')}
+ function check(show){H=run();render();if(show)P.hidden=false;return H}
+ btn.addEventListener('click',e=>{e.stopPropagation();check(true)});
+ document.getElementById('clashX').onclick=()=>{P.hidden=true;clear()};
+ document.getElementById('clashL').addEventListener('click',e=>{const d=e.target.closest('.it');if(!d)return;P.querySelectorAll('.it.on').forEach(x=>x.classList.remove('on'));d.classList.add('on');mark(H[+d.dataset.i])});
+ setTimeout(()=>{check(false);if(H.length){stage.insertAdjacentHTML('beforeend',`<div id="clashToast">⚠ 模型有 ${H.length} 處干涉／未接合，點此查看</div>`);const t=document.getElementById('clashToast');t.onclick=()=>{t.remove();P.hidden=false};setTimeout(()=>t&&t.remove(),9000)}},1500);
+ return {run,check,get list(){return H}}})();
+window.__CLASH=CLASH;
 /* 鋼構規格預覽：每支 H 型鋼加規格標籤（圖層「鋼構規格標籤」）＋依斷面著色與圖例 */
 const SEC_KEY=sz=>sz.slice(0,4).map(v=>+(v*1000).toFixed(1)).join('×');
 const memTag=info=>{const h=info.split('・')[0];const m=h.match(/(SC\d?[A-Z]?|SB\d|Sb\d|T1)/);return m?m[1]:h.replace(/（.*$/,'').replace(/^(大梁|小梁|鋼柱)\s*/,'')};
@@ -1603,5 +1809,2355 @@ document.getElementById('load').remove();
 requestAnimationFrame(loop);
 }
 </script>
+<!--DXFGEN--><div id="dxfOv" hidden role="dialog" aria-live="polite"><div><h3>產生鋼構施工圖 DXF <span id="dxfTm"></span></h3><div id="dxfSt"></div><pre id="dxfLg"></pre><button id="dxfCl" hidden>關閉</button></div></div>
+<script type="text/plain" id="dxfPy"># 獅甲段住宅 鋼構施工圖 DXF 產生器：由 3D 模型抽出的幾何（model.json）產生
+#   平面圖（每層）、構件組立圖（每個構件編號）、零件板片詳圖（每個零件編號）、材料表
+import json, re, math, os, sys, collections, shutil
+import ezdxf
+from ezdxf.enums import TextEntityAlignment as TA
+
+SRC = sys.argv[1]; OUT = sys.argv[2]
+D = json.load(open(SRC))
+MM = lambda v: round(v * 1000 * 2) / 2          # m → mm（0.5 mm）
+RHO = 7850
+GX = [('1', 0), ('2', 6), ('3', 8.6), ('4', 10.65)]
+GZ = [('A', 0), ("A'", 1.55), ('B', 4.5), ("B'", 6.6), ("C'", 12.85), ('C', 14.9)]
+FL = D['fl']
+DATE = '2026-12'
+PROJ = '獅甲段住宅新建工程'
+
+def gref(x, z):
+    def one(v, G):
+        lab, g = min(G, key=lambda t: abs(t[1] - v))
+        dv = v - g
+        return lab if abs(dv) < .03 else f"{lab}{'+' if dv > 0 else '-'}{abs(MM(dv)):.0f}"
+    return f"{one(x, GX)}/{one(z, GZ)}"
+
+def tagOf(info):
+    m = re.search(r'(SC\d?[A-Z]?|SB\d|Sb\d|T1)', info)
+    if '倒吊柱' in info: return 'HC'
+    return m.group(1) if m else 'M'
+
+def holeD(info):
+    if '基礎錨錠' in info:
+        return 40.0 if 'φ30' in info else 29.0     # S3-05 詳02／03：φ30 孔 φ40、φ24 孔 φ29
+    m = re.search(r'孔徑 ?φ([\d.]+)', info)
+    if m: return float(m.group(1))
+    m = re.search(r'M(\d\d)', info)
+    if m: return int(m.group(1)) + 1.5
+    m = re.search(r'φ(\d\d)', info)
+    return int(m.group(1)) + 1.5 if m else 22
+
+def boltName(info):
+    m = re.search(r'(F10T-M\d\d|M\d\d|φ\d\d)', info)
+    return m.group(1) if m else 'BOLT'
+
+# ---------- 幾何基本 ----------
+def ov(b, c, tol=0.0):
+    return all(b[i] - tol < c[i + 3] and c[i] - tol < b[i + 3] for i in range(3))
+def ovol(b, c, tol=0.0):
+    v = 1
+    for i in range(3):
+        v *= max(0, min(b[i + 3], c[i + 3]) + tol - max(b[i], c[i]) + tol)
+    return v
+def dims(b): return [b[3] - b[0], b[4] - b[1], b[5] - b[2]]
+AXI = {'x': 0, 'y': 1, 'z': 2}
+
+def through(bolt, box):
+    """螺栓是否穿過此板（螺栓軸向＝板厚方向，且在板面範圍內）"""
+    a = AXI[bolt['ax']]; dm = dims(box)
+    if a != dm.index(min(dm)): return False
+    p = bolt['p']; h = bolt['len'] / 2
+    if not (p[a] - h < box[a + 3] + .002 and box[a] - .002 < p[a] + h): return False
+    for i in range(3):
+        if i == a: continue
+        if not (box[i] - .001 <= p[i] <= box[i + 3] + .001): return False
+    return True
+
+bolts = [b for b in D['bolts'] if '剪力釘' not in b['info']]
+studs = [b for b in D['bolts'] if '剪力釘' in b['info']]
+# 螺栓依樓層群組＋空間索引（粗格）
+BG = collections.defaultdict(list)
+for b in bolts:
+    BG[(round(b['p'][0] / .5), round(b['p'][2] / .5))].append(b)
+def boltsNear(box):
+    out = []
+    for i in range(math.floor(box[0] / .5) - 1, math.ceil(box[3] / .5) + 2):
+        for k in range(math.floor(box[2] / .5) - 1, math.ceil(box[5] / .5) + 2):
+            out += BG.get((i, k), [])
+    return out
+
+# ---------- 構件（柱、梁） ----------
+class Mem:
+    pass
+mems = []
+for B in D['beams']:
+    if not B['bb']: continue
+    m = Mem(); m.kind = 'beam'; m.info = B['info']; m.tag = tagOf(B['info']); m.sec = B['sz'][4] if len(B['sz']) > 4 else 'H-%d×%d×%g×%g' % tuple(v * 1000 for v in B['sz'][:4])
+    d, bw, tw, tf = B['sz'][:4]; m.sz = (d, bw, tw, tf); m.fl = B['fl']
+    ax = B['ax'] if 'ax' in B and B['ax'] else ('x' if abs(B['x2'] - B['x1']) > abs(B['z2'] - B['z1']) else 'z')
+    m.ax = ax; bb = B['bb']; m.bb = bb
+    yT = bb[4]; pc = (bb[2] + bb[5]) / 2 if ax == 'x' else (bb[0] + bb[3]) / 2
+    m.yT = yT; m.pc = pc
+    u0, u1 = (bb[0], bb[3]) if ax == 'x' else (bb[2], bb[5])
+    m.u0w, m.u1w = u0, u1    # 腹板範圍
+    m.p1 = (B['x1'], B['z1']); m.p2 = (B['x2'], B['z2'])
+    mems.append(m)
+for C in D['cols']:
+    if not C['bb']: continue
+    m = Mem(); m.kind = 'col'; m.info = C['info']; m.tag = tagOf(C['info']); cd, cb, ctw, ctf = C['sz'][:4]
+    m.sz = (cd, cb, ctw, ctf); m.sec = 'H-%g×%g×%g×%g' % tuple(round(v * 1000, 1) for v in C['sz'][:4])
+    m.fl = C['fl']; m.bb = C['bb']; m.x = C['x']; m.z = C['z']; m.rot = C['rot']; m.y0 = C['bb'][1]; m.y1 = C['bb'][4]
+    mems.append(m)
+
+# ---- 同一柱位、同斷面同方位、上下相接的柱段合併為連續柱（柱只在續接處斷開，S3-08 詳19、詳20）
+def mergeCols(ms):
+    cols = sorted([m for m in ms if m.kind == 'col'], key=lambda m: (round(m.x, 3), round(m.z, 3), m.y0))
+    out = [m for m in ms if m.kind != 'col']; cur = None
+    for m in cols:
+        if cur and (round(cur.x, 3), round(cur.z, 3)) == (round(m.x, 3), round(m.z, 3)) and cur.sz == m.sz and cur.rot == m.rot and abs(m.y0 - cur.y1) < .01:
+            cur.y1 = m.y1; cur.bb = [min(cur.bb[0], m.bb[0]), cur.bb[1], min(cur.bb[2], m.bb[2]), max(cur.bb[3], m.bb[3]), m.bb[4], max(cur.bb[5], m.bb[5])]
+            continue
+        cur = m; out.append(m)
+    return out
+mems = mergeCols(mems)
+
+def memBoxes(m, ext):
+    """構件本體分成翼板、腹板三塊（世界座標）"""
+    if m.kind == 'beam':
+        d, bw, tw, tf = m.sz; yT = m.yT; pc = m.pc
+        fu0, fu1 = m.u0w, m.u1w
+        for e in ext:
+            eu = (e['bb'][0], e['bb'][3]) if m.ax == 'x' else (e['bb'][2], e['bb'][5])
+            fu0 = min(fu0, eu[0]); fu1 = max(fu1, eu[1])
+        m.u0, m.u1 = fu0, fu1
+        def mk(u0, u1, y0, y1, p0, p1):
+            return [u0, y0, p0, u1, y1, p1] if m.ax == 'x' else [p0, y0, u0, p1, y1, u1]
+        bx = [mk(fu0, fu1, yT - tf, yT, pc - bw / 2, pc + bw / 2),
+              mk(fu0, fu1, yT - d, yT - d + tf, pc - bw / 2, pc + bw / 2),
+              mk(m.u0w, m.u1w, yT - d + tf, yT - tf, pc - tw / 2, pc + tw / 2)]
+        m.cope = []
+        for e in webExtBy.get(id(m), []):   # 腹板伸出段（端部翼板切除）
+            eu = (e['bb'][0], e['bb'][3]) if m.ax == 'x' else (e['bb'][2], e['bb'][5])
+            bx.append(mk(eu[0], eu[1], e['bb'][1], e['bb'][4], pc - tw / 2, pc + tw / 2))
+            m.u0 = min(m.u0, eu[0]); m.u1 = max(m.u1, eu[1])
+            m.cope.append((eu, (e['bb'][1], e['bb'][4])))
+        return bx
+    cd, cb, ctw, ctf = m.sz; x, z = m.x, m.z; y0, y1 = m.y0, m.y1; m.u0, m.u1 = y0, y1
+    if m.rot:   # 深度方向沿 x
+        return [[x - cd / 2, y0, z - cb / 2, x - cd / 2 + ctf, y1, z + cb / 2],
+                [x + cd / 2 - ctf, y0, z - cb / 2, x + cd / 2, y1, z + cb / 2],
+                [x - cd / 2 + ctf, y0, z - ctw / 2, x + cd / 2 - ctf, y1, z + ctw / 2]]
+    return [[x - cb / 2, y0, z - cd / 2, x + cb / 2, y1, z - cd / 2 + ctf],
+            [x - cb / 2, y0, z + cd / 2 - ctf, x + cb / 2, y1, z + cd / 2],
+            [x - ctw / 2, y0, z - cd / 2 + ctf, x + ctw / 2, y1, z + cd / 2 - ctf]]
+
+# ---------- 零件分類與歸屬 ----------
+COLP = ('剪力接合板', '柱內加勁板', '背面直立加勁板', '柱腳加勁板', '柱座板', '柱頂蓋板', '柱頂承壓板', '梁上柱座板', '倒吊柱頂板')
+BEAMP = ('大肚接合板', '主梁加勁板', '梁加勁板', '上層梁加勁板', 'SB1 支點加勁板', '小梁端板', '主梁側接合板')
+LOOSE = ('柱續接', '墊板')
+parts = []; extBy = collections.defaultdict(list); skipped = collections.Counter()
+webExtBy = collections.defaultdict(list)
+for p in D['parts']:   # 小梁端部「腹板伸出」（上下翼板切除，腹板伸至端板）→ 併入梁本體（先做，端板才找得到母梁）
+    if '腹板伸出' not in p['info']: continue
+    cand = [m for m in mems if m.kind == 'beam' and m.fl == p['fl'] and ov(m.bb, p['bb'], .012) and dims(p['bb'])['xyz'.index(m.ax)] > .02]
+    if not cand: skipped['腹板伸出找不到母梁'] += 1; continue
+    m = max(cand, key=lambda m: ovol(m.bb, p['bb'], .012)); webExtBy[id(m)].append(p)
+    m.bb = [min(m.bb[i], p['bb'][i]) for i in range(3)] + [max(m.bb[i], p['bb'][i]) for i in range(3, 6)]
+for p in D['parts']:
+    nm = re.split('[・（(]', p['info'])[0].strip()
+    if p['col'] == 'c9a227' or '現場全滲透開槽焊' in p['info']: skipped['焊道（不出零件）'] += 1; continue
+    if '無收縮水泥砂漿' in nm: skipped['無收縮水泥砂漿'] += 1; continue
+    if nm.startswith('梯腳座鈑'): skipped['鋼梯零件（本次未含）'] += 1; continue
+    if '腹板伸出' in p['info']: continue
+    if '翼板端' in p['info'] and not nm.startswith('柱腳加勁板'):
+        # 梁翼板延伸段 → 併入梁本體長度
+        cand = [m for m in mems if m.kind == 'beam' and m.fl == p['fl'] and ov(m.bb, p['bb'], .012)]
+        if cand: extBy[id(max(cand, key=lambda m: ovol(m.bb, p['bb'], .012)))].append(p)
+        else: skipped['翼板端找不到母梁：' + nm] += 1
+        continue
+    p['nm'] = nm
+    if nm.startswith(LOOSE) or nm.startswith('SC1 柱續接') or nm.startswith('SC2 柱續接'):
+        p['host'] = None; parts.append(p); continue
+    kind = 'col' if nm.startswith(COLP) else 'beam' if nm.startswith(BEAMP) else None
+    if not kind: skipped['未分類：' + nm] += 1; continue
+    cand = [m for m in mems if m.kind == kind and ov(m.bb, p['bb'], .006)]
+    if kind == 'beam':
+        # 大肚板／加勁板與母梁軸向垂直：板厚方向＝母梁軸向（焊於母梁腹板）
+        dm = dims(p['bb']); tax = 'xyz'[dm.index(min(dm))]
+        cand = [m for m in cand if (m.ax != tax if nm.startswith('主梁側接合板') else m.ax == tax)] or cand
+    if kind == 'col' and nm.startswith(('柱座板', '梁上柱座板', '柱腳加勁板')):
+        cand = [m for m in cand if p['bb'][1] <= m.y0 + .3] or cand
+    if kind == 'col' and nm.startswith(('柱頂蓋板', '柱頂承壓板', '倒吊柱頂板')):
+        cand = [m for m in cand if p['bb'][4] >= m.y1 - .05] or cand
+    if not cand:
+        cand = [m for m in mems if m.kind == kind and ov(m.bb, p['bb'], .03)]
+    if not cand:
+        p['host'] = None; parts.append(p); skipped['找不到母構件（列散件）：' + nm] += 1; continue
+    cy = (p['bb'][1] + p['bb'][4]) / 2
+    p['host'] = max(cand, key=lambda m: (ovol(m.bb, p['bb'], .006), -abs(((m.bb[1] + m.bb[4]) / 2) - cy)))
+    parts.append(p)
+
+for m in mems:
+    m.boxes = memBoxes(m, extBy.get(id(m), []))
+    m.parts = [p for p in parts if p.get('host') is m]
+    m.holes = []
+    near = boltsNear(m.bb)
+    for b in near:
+        for bx in m.boxes:
+            if through(b, bx): m.holes.append((b, bx)); break
+
+# ---- 柱於續接處斷開為上下兩支（續接螺栓群中心＝接頭位置，間隙 8 mm）
+import copy
+GAP = .005   # 續接間隙 10 mm（S3-08 詳19、詳20），兩側各 5 mm
+def splitCols():
+    out = []
+    for m in mems:
+        if m.kind != 'col': out.append(m); continue
+        ys = sorted(h['p'][1] for h, _ in m.holes if '柱續接' in h['info'])
+        cl = []
+        for y in ys:
+            if cl and y - cl[-1][-1] < .3: cl[-1].append(y)
+            else: cl.append([y])
+        cuts = [round((c[0] + c[-1]) / 2, 4) for c in cl if m.y0 + .2 < (c[0] + c[-1]) / 2 < m.y1 - .2]
+        segs = [m.y0] + cuts + [m.y1]
+        if len(segs) == 2: out.append(m); continue
+        for i in range(len(segs) - 1):
+            n = copy.copy(m); n.y0 = segs[i] + (GAP if i else 0); n.y1 = segs[i + 1] - (GAP if i < len(segs) - 2 else 0)
+            n.bb = [m.bb[0], n.y0, m.bb[2], m.bb[3], n.y1, m.bb[5]]
+            n.boxes = memBoxes(n, [])
+            first, last = i == 0, i == len(segs) - 2
+            inn = lambda y: (first or y >= n.y0 - .01) and (last or y <= n.y1 + .01)   # 柱底以下（座板、錨栓）歸下段，柱頂以上歸上段
+            n.parts = [p for p in m.parts if inn((p['bb'][1] + p['bb'][4]) / 2)]
+            for p in n.parts: p['host'] = n
+            n.holes = [(h, bx) for h, bx in m.holes if inn(h['p'][1])]
+            n.splice = ('下段' if i == 0 else '上段' if i == len(segs) - 2 else '中段')
+            n.fl = max([k for k, f in enumerate(FL) if f['y'] <= n.y0 + .5] or [m.fl])
+            out.append(n)
+    return out
+mems = splitCols()
+
+SPN = {('SC1', 12): '柱續接 翼板外拼接板', ('SC1', 15): '柱續接 翼板內拼接板', ('SC1', 9): '柱續接 腹板拼接板',
+       ('SC2', 8): '柱續接 翼板內拼接板'}
+for p in parts:
+    p['holes'] = [b for b in boltsNear(p['bb']) if through(b, p['bb'])]
+    if '柱續接' in p['nm']:
+        t = MM(min(dims(p['bb']))); tg = p['nm'][:3]
+        n = SPN.get((tg, t)) or ('柱續接 翼板外拼接板' if max(dims(p['bb'])) > .3 and sorted(dims(p['bb']))[1] > .18 else '柱續接 腹板拼接板')
+        p['nm'] = f'{tg} {n}'
+    elif p['nm'].startswith(('剪力接合板', '大肚接合板')) and not p['holes']:
+        p['nm'] += '（板內段：柱翼／主梁翼板之間）'
+
+# ---- 大肚接合板／剪力接合板：板內段（柱翼或主梁翼板之間，滿高）與凸出段（有孔）為同一塊開缺口板，合併為一個零件
+def _tax(b): d = dims(b); return d.index(min(d))
+for pi in parts:
+    if '板內段' not in pi['nm']: continue
+    ti = _tax(pi['bb'])
+    mates = [pj for pj in parts if pj is not pi and pj['holes'] and pj['nm'].split('（')[0][:5] == pi['nm'].split('（')[0][:5] and 'grp' not in pj
+             and _tax(pj['bb']) == ti and abs(pj['bb'][ti] - pi['bb'][ti]) < .0015 and abs(pj['bb'][ti + 3] - pi['bb'][ti + 3]) < .0015 and ov(pi['bb'], pj['bb'], .002)]
+    if not mates: continue
+    pj = mates[0]; ub = [min(pi['bb'][k], pj['bb'][k]) for k in range(3)] + [max(pi['bb'][k], pj['bb'][k]) for k in range(3, 6)]
+    pj['grp'] = 'main'; pi['grp'] = 'sub'; pj['subs'] = [pj['bb'], pi['bb']]; pi['main'] = pj
+    pj['ubb'] = ub; pi['ubb'] = ub
+    pj['nm'] = pj['nm'].split('（')[0] + '（一體）'; pi['nm'] = pj['nm']
+
+# ---------- 零件編號（同尺寸、同孔位＝同號，含翻面） ----------
+def partGeom(p):
+    b = p.get('ubb', p['bb']); dm = dims(b); ti = dm.index(min(dm)); ax = [i for i in range(3) if i != ti]
+    if dm[ax[0]] < dm[ax[1]]: ax = ax[::-1]
+    W, H, t = MM(dm[ax[0]]), MM(dm[ax[1]]), MM(dm[ti])
+    hs = [(MM(h['p'][ax[0]] - b[ax[0]]), MM(h['p'][ax[1]] - b[ax[1]]), holeD(h['info'])) for h in p['holes']]
+    rs = [(MM(r[ax[0]] - b[ax[0]]), MM(r[ax[1]] - b[ax[1]]), MM(r[ax[0] + 3] - b[ax[0]]), MM(r[ax[1] + 3] - b[ax[1]])) for r in p.get('subs', [b])]
+    return t, W, H, hs, rs
+def canon(t, W, H, hs, rs=None):
+    rs = rs or [(0, 0, W, H)]; best = None
+    for tr in ((0, 1) if W == H else (0,)):
+     hs_ = [(y, x, d) for x, y, d in hs] if tr else hs
+     rs_ = [(y0, x0, y1, x1) for x0, y0, x1, y1 in rs] if tr else rs
+     for fx in (0, 1):
+        for fy in (0, 1):
+            k = sorted(((W - x if fx else x), (H - y if fy else y), d) for x, y, d in hs_)
+            kr = sorted(((W - x1 if fx else x0), (H - y1 if fy else y0), (W - x0 if fx else x1), (H - y0 if fy else y1)) for x0, y0, x1, y1 in rs_)
+            s = json.dumps([t, W, H, k] + ([kr] if len(rs) > 1 else []))
+            if best is None or s < best[0]: best = (s, k, kr)
+    return best
+STIFA = (250 + 25) / 2 / 250      # 柱腳加勁板三角形（外端 25）面積比
+PM = {}; plist = []
+for p in parts:
+    if p.get('grp') == 'sub': continue
+    t, W, H, hs, rs = partGeom(p)
+    key, hs2, rs2 = canon(t, W, H, hs, rs)
+    if key not in PM:
+        PM[key] = {'t': t, 'W': W, 'H': H, 'hs': hs2, 'rects': rs2, 'A': sum((x1 - x0) * (y1 - y0) for x0, y0, x1, y1 in rs2),
+                   'nm': p['nm'], 'info': p['info'], 'n': 0, 'used': collections.Counter(), 'loose': p.get('host') is None}
+        plist.append(PM[key])
+    PM[key]['n'] += 1
+    if p['nm'].startswith('柱腳加勁板') and 'tri' not in PM[key]: PM[key]['tri'] = 1; PM[key]['A'] *= STIFA
+    PM[key].setdefault('names', collections.Counter())[re.sub(r'\s*PL-[\d.×]+T?t?', '', p['nm']).replace('（板內段：柱翼／主梁翼板之間）', '')] += 1
+    p['pm'] = PM[key]
+def _near(a, b):
+    if a['t'] != b['t'] or bool(a.get('tri')) != bool(b.get('tri')) or a['loose'] != b['loose']: return False
+    if len(a['hs']) != len(b['hs']) or len(a['rects']) != len(b['rects']): return False
+    if abs(a['W'] - b['W']) > 1.01 or abs(a['H'] - b['H']) > 1.01: return False
+    if any(abs(x - y) > 1.01 or abs(u - v) > 1.01 or d != e for (x, u, d), (y, v, e) in zip(sorted(a['hs']), sorted(b['hs']))): return False
+    return all(abs(p_ - q_) <= 1.01 for r1, r2 in zip(sorted(a['rects']), sorted(b['rects'])) for p_, q_ in zip(r1, r2))
+_mg = []
+for q in plist:
+    tgt = next((g for g in _mg if _near(g, q)), None)
+    if tgt is None: _mg.append(q); continue
+    if q['W'] * q['H'] < tgt['W'] * tgt['H']:      # 取較小者（組裝不干涉）
+        for k_ in ('W', 'H', 'hs', 'rects', 'A'): tgt[k_] = q[k_]
+    tgt['n'] += q['n']; tgt['names'].update(q['names']); q['_into'] = tgt
+for p in parts:
+    if p.get('grp') == 'sub': continue
+    while p['pm'].get('_into'): p['pm'] = p['pm']['_into']
+print('近同件合併', len(plist) - len(_mg)); plist = _mg
+for p in parts:
+    if p.get('grp') == 'sub': p['pm'] = p['main']['pm']
+plist.sort(key=lambda q: (q['loose'], -q['t'], -q['W'] * q['H']))
+for i, q in enumerate(plist):
+    q['mark'] = ('LP' if q['loose'] else 'P') + '%03d' % (i + 1)
+    if len(q['names']) > 1: q['nm'] = '／'.join(k for k, _ in q['names'].most_common()) + f' PL-{q["t"]:g}'
+
+# ---------- 構件編號 ----------
+def loc(m, v):
+    """世界座標 → 構件區域座標 (u,v,w)"""
+    if m.kind == 'beam':
+        return (v[0], v[1], v[2]) if m.ax == 'x' else (v[2], v[1], v[0])
+    return (v[1], v[0], v[2])
+def locBox(m, b):
+    a = loc(m, b[:3]); c = loc(m, b[3:])
+    return [min(a[0], c[0]), min(a[1], c[1]), min(a[2], c[2]), max(a[0], c[0]), max(a[1], c[1]), max(a[2], c[2])]
+def memRef(m):
+    if m.kind == 'beam': return (m.u0, m.yT - m.sz[0], m.pc)
+    return (m.u0, m.x, m.z)
+for m in mems:
+    u0, v0, w0 = memRef(m); L = m.u1 - m.u0
+    def rel(b, fu=0, fv=0, fw=0):
+        lb = locBox(m, b); r = [lb[0] - u0, lb[1] - v0, lb[2] - w0, lb[3] - u0, lb[4] - v0, lb[5] - w0]
+        if fu: r[0], r[3] = L - r[3], L - r[0]
+        if fv: r[1], r[4] = -r[4], -r[1]
+        if fw: r[2], r[5] = -r[5], -r[2]
+        return [MM(x) for x in r]
+    best = None
+    # 只允許剛體旋轉 180°（不允許鏡像，避免左右手件誤判為同號）：梁＝繞鉛直軸（u、w 同時反向）；柱＝繞柱軸（v、w 同時反向）
+    for fl in ([(0, 0, 0), (1, 0, 1)] if m.kind == 'beam' else [(0, 0, 0), (0, 1, 1)]):
+            s = json.dumps([m.sec, MM(L), sorted(rel(b, *fl) for b in m.boxes),
+                            sorted([p['pm']['mark']] + rel(p['bb'], *fl) for p in m.parts),
+                            sorted(rel([*h['p'], *h['p']], *fl)[:3] + [h['ax'] if m.kind == 'col' else ('v' if h['ax'] == 'y' else 'w')] for h, _ in m.holes)])
+            if best is None or s < best: best = s
+    mbest = None   # 鏡像（左右相反件）
+    for fl in ([(1, 0, 0), (0, 0, 1)] if m.kind == 'beam' else [(0, 1, 0), (0, 0, 1)]):
+            s = json.dumps([m.sec, MM(L), sorted(rel(b, *fl) for b in m.boxes),
+                            sorted([p['pm']['mark']] + rel(p['bb'], *fl) for p in m.parts),
+                            sorted(rel([*h['p'], *h['p']], *fl)[:3] + [h['ax'] if m.kind == 'col' else ('v' if h['ax'] == 'y' else 'w')] for h, _ in m.holes)])
+            if mbest is None or s < mbest: mbest = s
+    m.key = best; m.mkey = mbest; m.L = L
+AM = collections.OrderedDict()
+for m in sorted(mems, key=lambda m: (m.kind != 'col', m.tag, m.fl, -m.L)):
+    AM.setdefault(m.key, []).append(m)
+cnt = collections.Counter(); amarks = []; MIRR = {}; _k2mk = {}
+for key, ms in AM.items():
+    t = ms[0].tag; mk0 = _k2mk.get(ms[0].mkey)
+    if mk0 and ms[0].mkey != key and mk0 not in MIRR:   # 與已編號構件互為鏡像 → 同號加 R，畫在原構件圖上
+        mk = mk0 + 'R'; MIRR[mk0] = (mk, ms)
+    else:
+        cnt[t] += 1; mk = f"{t}-{cnt[t]:02d}"; amarks.append((mk, ms)); _k2mk[key] = mk
+    for m in ms: m.mark = mk
+    for m in ms:
+        for p in m.parts:
+            if p.get('grp') != 'sub': p['pm']['used'][mk] += 1
+
+def wt(b): d = dims(b); return d[0] * d[1] * d[2] * RHO
+def pwt(p): return wt(p['bb']) * (STIFA if p['nm'].startswith('柱腳加勁板') else 1)
+def locStr(m):
+    f = FL[m.fl]['id']
+    if m.kind == 'col': return f"{f} {gref(m.x, m.z)}" + (f"（續接{m.splice}）" if getattr(m, 'splice', None) else '')
+    return f"{f} {gref(*m.p1)}～{gref(*m.p2)}"
+
+# ======================================================================
+# DXF 共用
+# ======================================================================
+SCALES = [1, 2, 2.5, 5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100, 120, 150]
+def _realdoc():
+    doc = ezdxf.new('R2010', setup=['linetypes'])
+    doc.units = ezdxf.units.MM
+    doc.header['$INSUNITS'] = 4
+    doc.styles.new('CJK', dxfattribs={'font': 'msjh.ttc'})
+    for nm_, ds_, pt_ in [('ACAD_ISO02W100', 'ISO dash __ __ __', [15, 12, -3]), ('ACAD_ISO10W100', 'ISO dash dot __ . __ .', [18, 12, -3, 0, -3]),
+                          ('ACAD_ISO05W100', 'ISO long-dash double-dot ____ .. ____', [33, 24, -3, 0, -3, 0, -3]), ('SHORTDASH', 'Short dash _ _ _', [6, 3, -3])]:
+        if nm_ not in doc.linetypes: doc.linetypes.add(nm_, pattern=pt_, description=ds_)
+    st = doc.styles.get('CJK'); st.set_extended_font_data(family='Microsoft JhengHei'); doc.header['$TEXTSTYLE'] = 'CJK'
+    for nm, col, lt, lw in [('外框', 7, 'CONTINUOUS', 35), ('詳圖框', 8, 'CONTINUOUS', 18), ('輪廓', 7, 'CONTINUOUS', 35), ('隱藏線', 30, 'ACAD_ISO02W100', 13), ('中心線', 1, 'ACAD_ISO10W100', 13),
+                            ('孔', 3, 'CONTINUOUS', 25), ('尺寸', 4, 'CONTINUOUS', 18), ('文字', 2, 'CONTINUOUS', 18), ('零件', 6, 'CONTINUOUS', 25), ('引線', 2, 'CONTINUOUS', 18), ('軸線', 1, 'ACAD_ISO10W100', 13), ('局部梁', 5, 'ACAD_ISO05W100', 25), ('接合板', 6, 'CONTINUOUS', 35), ('接合板隱藏', 6, 'SHORTDASH', 25)]:
+        if nm not in doc.layers: doc.layers.add(nm, color=col, linetype=lt, lineweight=lw)
+    doc.header['$LWDISPLAY'] = 0   # 螢幕不顯示線寬（模型空間縮小時圖框不會變粗）；出圖仍依圖層線寬
+    ds = doc.dimstyles.new('SHOP')
+    ds.dxf.dimtxsty = 'CJK'; ds.dxf.dimtxt = 2.5; ds.dxf.dimasz = 2; ds.dxf.dimexo = 1; ds.dxf.dimexe = 1.25
+    ds.dxf.dimdec = 0; ds.dxf.dimtad = 1; ds.dxf.dimgap = .8; ds.dxf.dimclrd = 4; ds.dxf.dimclre = 4; ds.dxf.dimclrt = 4
+    ds.dxf.dimtih = 0; ds.dxf.dimtoh = 0; ds.dxf.dimzin = 8; ds.dxf.dimblk = 'ARCHTICK'; ds.dxf.dimlfac = 1
+    return doc
+def DS(S, lf=1.0):
+    nm = f'SHOP_{S:g}' + ('' if abs(lf - 1) < 1e-9 else f'_D{1 / lf:g}')
+    if nm not in MASTER.dimstyles:
+        ds = MASTER.dimstyles.duplicate_entry('SHOP', nm); ds.dxf.dimscale = S; ds.dxf.dimlfac = lf
+    return nm
+# 全部圖面畫在同一份 DXF：每張圖先畫進一個圖塊，最後依類別排進模型空間並分解
+MASTER = _realdoc()
+SHEETREG = []
+_SHN_ = 0
+class _Sheet:
+    def __init__(self):
+        global _SHN_; _SHN_ += 1
+        self.blk = MASTER.blocks.new(f'_SHEET{_SHN_}')
+    def modelspace(self): return self.blk
+    def saveas(self, path):
+        cat = os.path.basename(os.path.dirname(path)); nm = os.path.splitext(os.path.basename(path))[0]
+        SHEETREG.append((cat, nm, self.blk))
+def newdoc(): return _Sheet()
+def txt(ms, s, x, y, h, al=TA.LEFT, layer='文字', rot=0):
+    e = ms.add_text(s, height=h, dxfattribs={'style': 'CJK', 'layer': layer, 'rotation': rot}); e.set_placement((x, y), align=al); return e
+def rect(ms, x0, y0, x1, y1, layer='輪廓'):
+    ms.add_lwpolyline([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], close=True, dxfattribs={'layer': layer})
+def pickScale(w, h, aw=380, ah=215):
+    for s in SCALES:
+        if w / s <= aw and h / s <= ah: return s
+    return SCALES[-1]
+def frame(ms, S, title, sub, mark, extra=(), **kw):
+    return frameAt(ms, S, 0, title, sub, mark, extra, **kw)
+
+FRAMES = collections.defaultdict(list)   # 圖塊名 → [(圖框左下 X, S, title, sub)]
+BIND = 25   # CNS A3：左側裝訂邊 25 mm，其餘 10 mm
+FSHIFT = 7  # 圖框整體左移 7 mm（圖內各視圖自 x=20 起畫，內框左線落在 x=18，不壓內容）；OX 仍為呼叫端座標原點
+def _fw(s, h=1.0):   # 標題欄用文字寬度估計：TTF 字高＝大寫字高，實際字寬 全形≈1.4h、半形≈0.85h（取保守值）
+    return sum(1.4 * h if ord(c) > 255 else .85 * h for c in str(s))
+def _fit(s, w, hmax, hmin, lines=1, cellh=3.4):
+    """欄內文字自動縮字／換行：回傳 ([行...], 字高)。先縮字至 hmin；仍放不下且允許兩行時，於「　」或中點斷行"""
+    s = str(s); h = min(hmax, w / max(.1, _fw(s)))
+    if h >= hmin or lines < 2: return [s], max(h, .1)
+    k = len(s) // 2; best = None
+    for seps in ('　', '／、', ' ', '（'):   # 斷行優先：全形空白 → 斜線／頓號 → 空白 → 括號前
+        cut = [i for i, c in enumerate(s) if c in seps and 0 < i < len(s) - 1]
+        cut = [i for i in cut if abs(i - k) <= len(s) * .3]
+        if cut: best = min(cut, key=lambda i: abs(i - k)); break
+    if best is None: best = k
+    a_, b_ = s[:best].rstrip('　 '), s[best:].lstrip('　 ')
+    if b_[:1] in '／、': a_, b_ = a_ + b_[0], b_[1:]
+    ls = [a_, b_]
+    return ls, min(hmax, cellh, w / max(.1, max(_fw(t) for t in ls)))
+PAPER = {'A3': (420, 297), 'A2': (594, 420), 'A1': (841, 594)}
+def frameAt(ms, S, OX, title, sub, mark, extra=(), topdown=False, sheet=None, size='A3'):
+    """圖框＋簡潔標題欄（參考圖格式，7 列表格，右下角 140×45 mm）：工程名稱／項目／依據／圖名／比例｜張次／日期／圖號。
+    extra：標題欄上方附註行（topdown=True 時第一行在最上方）。回傳 (W, H)。"""
+    PW, PH = PAPER[size]; W, H = PW * S, PH * S; F0 = OX - FSHIFT * S
+    FRAMES[ms.name].append((F0, S, title, sub, PW, PH))
+    L = lambda a, b, c, d, ly='外框': ms.add_line((a, b), (c, d), dxfattribs={'layer': ly})
+    rect(ms, F0, 0, F0 + W, H, '詳圖框'); rect(ms, F0 + BIND * S, 10 * S, F0 + W - 10 * S, H - 10 * S, '外框')
+    xr = F0 + W - 10 * S; x0, y0 = xr - 140 * S, 10 * S
+    RH = [9, 6, 6, 6, 6, 6, 6]           # 由下而上：圖號、日期、比例｜張次、圖名、依據、項目、工程名稱
+    yt = y0 + sum(RH) * S
+    rect(ms, x0, y0, xr, yt, '外框'); L(x0 + 24 * S, y0, x0 + 24 * S, yt, '詳圖框')
+    yy = y0
+    for h in RH[:-1]: yy += h * S; L(x0, yy, xr, yy, '詳圖框')
+    M = TA.MIDDLE_LEFT
+    def cell(s, xa, xb, yc, hmax, hmin=1.8, al=M, lines=1):
+        ls, h = _fit(s, xb - xa - 3, hmax, hmin, lines)
+        xx = x0 + ((xa + 1.5) if al == M else (xa + xb) / 2) * S
+        dy = 1.45
+        for k, t in enumerate(ls): txt(ms, t, xx, y0 + (yc + (len(ls) - 1) * h * dy / 2 - k * h * dy) * S, h * S, al)
+    rows = [('圖號', mark, 6), ('日期', DATE, 3), ('比例', f'1:{S:g}' + ('（剖面比例另註）' if '構件組立圖' in title else ''), 3),
+            ('圖名', title, 3.5), ('依據', '結構圖 S1～S4、建築圖 A2～A8、3D 模型', 3), ('項目', '鋼構施工製作圖', 3), ('工程名稱', PROJ, 3.5)]
+    yy = 0
+    for (lab, val, hh), rh in zip(rows, RH):
+        yc = yy + rh / 2; cell(lab, 0, 24, yc, 2.8, al=TA.MIDDLE_CENTER)
+        if lab == '比例':
+            cell(val, 24, 82, yc, hh); L(x0 + 82 * S, y0 + yy * S, x0 + 82 * S, y0 + (yy + rh) * S, '詳圖框')
+            cell('第 #SHN# 張／共 #SHT# 張', 82, 140, yc, 3)   # 張次於合併時依全套順序填入
+        else: cell(val, 24, 140, yc, hh, 1.8, lines=2 if lab == '圖名' else 1)
+        yy += rh
+    if sub: cell(sub, 0, 140, sum(RH) + 3.5, 3)
+    ex = list(extra)
+    yy = yt + (8 if sub else 4) * S + ((len(ex) - 1) * 4.6 * S if topdown else 0); dy = -4.6 * S if topdown else 4.6 * S
+    for e in ex:
+        txt(ms, e, x0, yy, min(3.0, 140 / max(.1, _fw(e))) * S); yy += dy
+    return W, H
+def dimchain(ms, pts, base, horiz, S, ofs_pts=None, lf=1.0, labels=None, merge=0.9, occ=None, away=-1):
+    """連續尺寸：pts 為圖面座標；base 為尺寸線位置；horiz=True 水平尺寸。
+    lf＝實際尺寸/圖面長度（詳圖放大時 1/f）；labels＝{段序: 取代文字}（如 3×75=225）。
+    紙面避讓：段長/S 小於「位數×1.8+2 mm」時，數字改放尺寸線另一側或再外一層，仍衝突則沿尺寸線外移（location）。"""
+    pts = sorted(set(round(p, 3) for p in pts))
+    if not pts: return []
+    q = [pts[0]]
+    for p in pts[1:]:
+        if (p - q[-1]) * lf >= merge: q.append(p)
+    labels = labels or {}
+    occ = occ if occ is not None else {}
+    perp = [2.05, -2.3]          # 文字中心距尺寸線（紙面 mm；水平：+＝上方，垂直：+＝左方）；只用標準側與對側一層，層距 8 mm 不互壓
+    for i, (a, b) in enumerate(zip(q, q[1:])):
+        val = (b - a) * lf
+        s = labels.get(i) or f'{val:.0f}'
+        w = (len(s) * 2.15 + 2) * S; mid = (a + b) / 2
+        cands = []
+        if b - a >= w: cands.append((0, mid, False))
+        rk = 0 if away > 0 else 1; rn = 1 - rk          # 段內放不下：改寫在尺寸線「遠離圖形」側（不被尺寸界線穿過）
+        cands.append((rk, mid, True))
+        for k in range(1, 8): cands += [(rk, b + w / 2 + (k - 1) * w, True), (rk, a - w / 2 - (k - 1) * w, True)]
+        for k in range(1, 8): cands += [(rn, b + w / 2 + (k - 1) * w, True), (rn, a - w / 2 - (k - 1) * w, True)]
+        pick = cands[-1]
+        for r, c, mv in cands:
+            lo, hi = c - w / 2, c + w / 2
+            if all(hi <= x0 or lo >= x1 for x0, x1 in occ.get(r, [])): pick = (r, c, mv); break
+        r, c, mv = pick
+        occ.setdefault(r, []).append((c - w / 2 + S, c + w / 2 - S))
+        y0 = ofs_pts if ofs_pts is not None else base
+        tx_ = labels.get(i, '<>')
+        if mv:   # 外移文字另以 TEXT 放置（合併段 explode 會重算尺寸而丟失 location）
+            o = perp[r] * S
+            loc = (c, base + o) if horiz else (base - o, c)
+            txt(ms, s, loc[0], loc[1], 2.5 * S, TA.MIDDLE_CENTER, '尺寸', 0 if horiz else 90); tx_ = ' '
+        kw = dict(dimstyle=DS(S, lf), dxfattribs={'layer': '尺寸'}, text=tx_)
+        if horiz: d = ms.add_linear_dim(base=(a, base), p1=(a, y0), p2=(b, y0), angle=0, **kw)
+        else: d = ms.add_linear_dim(base=(base, a), p1=(y0, a), p2=(y0, b), angle=90, **kw)
+        d.render()
+        if d.dimension.dxf.get('text_midpoint') is None: d.dimension.dxf.text_midpoint = ((a + b) / 2, base) if horiz else (base, (a + b) / 2)
+    return q
+
+# ======================================================================
+# 1. 構件組立圖
+# ======================================================================
+os.makedirs(OUT, exist_ok=True)
+for sub in ('01_平面圖', '02_構件組立圖', '03_零件詳圖'):
+    pass
+
+def wrap(s, n):
+    """依「、」「；」分項整項換行（不在「×數字」或編號中間斷行）；單項超過 n 才硬斷；續行前置全形空白"""
+    toks = re.findall(r'[^、；]+[、；]?', s) or ['']
+    out, cur = [], ''
+    for t in toks:
+        if cur and len(cur) + len(t) > n:
+            out.append(cur); cur = '　'
+        cur += t
+        while len(cur) > n: out.append(cur[:n]); cur = '　' + cur[n:]
+    return out + [cur]
+
+VW = {'A': (0, 1, 2), 'B': (0, 2, 1), 'C': (2, 1, 0)}   # 視圖：(水平軸, 垂直軸, 視線軸)，區域座標 0=u 1=v 2=w
+
+PBGRP = []     # 目前構件之零件 → 一體板群組鍵（None＝獨立板）；由 drawAssembly 設定
+def rectsLoops(rs):
+    """軸向矩形聯集之全部外輪廓（每個連通區一圈）"""
+    X_ = sorted({v for r in rs for v in (r[0], r[2])}); Y_ = sorted({v for r in rs for v in (r[1], r[3])})
+    cell = lambda i, j: any(r[0] <= (X_[i] + X_[i + 1]) / 2 <= r[2] and r[1] <= (Y_[j] + Y_[j + 1]) / 2 <= r[3] for r in rs)
+    E = {}
+    for i in range(len(X_) - 1):
+        for j in range(len(Y_) - 1):
+            if not cell(i, j): continue
+            for a, b_ in (((X_[i], Y_[j]), (X_[i + 1], Y_[j])), ((X_[i + 1], Y_[j]), (X_[i + 1], Y_[j + 1])), ((X_[i + 1], Y_[j + 1]), (X_[i], Y_[j + 1])), ((X_[i], Y_[j + 1]), (X_[i], Y_[j]))):
+                if (b_, a) in E: del E[(b_, a)]
+                else: E[(a, b_)] = 1
+    nx = {}
+    for a, b_ in E: nx.setdefault(a, []).append(b_)
+    loops = []
+    while nx:
+        st = next(iter(nx)); poly = [st]; c = nx[st].pop()
+        if not nx[st]: del nx[st]
+        while c != st:
+            poly.append(c); nb = nx[c].pop()
+            if not nx[c]: del nx[c]
+            c = nb
+        out = [p for k, p in enumerate(poly) if (p[0] - poly[k - 1][0]) * (poly[(k + 1) % len(poly)][1] - p[1]) - (p[1] - poly[k - 1][1]) * (poly[(k + 1) % len(poly)][0] - p[0]) != 0]
+        loops.append(out)
+    return loops
+VSGN = {}       # 視圖觀看方向（+1：由視線軸正向看；-1：由負向看；None：不做遮蔽判斷，如剖面）
+PBNAME = []     # 本構件零件名稱（柱腳加勁板畫三角形用）
+def _segX(p, q, a, b):
+    """線段 pq 與 ab 交點參數 t（0<t<1），無則 None"""
+    d1x, d1y = q[0] - p[0], q[1] - p[1]; d2x, d2y = b[0] - a[0], b[1] - a[1]
+    den = d1x * d2y - d1y * d2x
+    if abs(den) < 1e-12: return None
+    t = ((a[0] - p[0]) * d2y - (a[1] - p[1]) * d2x) / den; s_ = ((a[0] - p[0]) * d1y - (a[1] - p[1]) * d1x) / den
+    return t if 1e-9 < t < 1 - 1e-9 and -1e-9 <= s_ <= 1 + 1e-9 else None
+def _inPoly(x, y, poly, eps):
+    ins = False; n = len(poly)
+    for i in range(n):
+        (x1, y1), (x2, y2) = poly[i], poly[(i + 1) % n]
+        dx, dy = x2 - x1, y2 - y1; L2 = dx * dx + dy * dy
+        t = max(0, min(1, ((x - x1) * dx + (y - y1) * dy) / L2)) if L2 else 0
+        if math.hypot(x - x1 - t * dx, y - y1 - t * dy) < eps: return False      # 在邊界上＝不算遮住
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * dx / dy: ins = not ins
+    return ins
+def drawView(msp, view, MB, PB, HS, X, Y, f=1.0, clip=None, S=1.0, vclip=None, nclip=None):
+    """依視圖投影畫構件本體、接合板與孔；看得到的線畫實線，被前方板件擋住的線畫虛線（隱藏線）。
+    柱腳加勁板正視時畫三角形（S3-05 詳02：靠柱面高 250，外端留 25）。"""
+    h, v, n = VW[view]; sg = VSGN.get(view)
+    def cl(a0, a1, c):
+        if c is None: return a0, a1
+        a0, a1 = max(a0, c[0]), min(a1, c[1]); return (a0, a1) if a1 > a0 else None
+    items = []     # (多邊形, 深度下限, 深度上限, 圖層)
+    grp2d = collections.defaultdict(list); gdep = {}
+    for bl, lay in ((MB, '輪廓'), (PB, '零件')):
+        for i, b in enumerate(bl):
+            if lay == '零件' and nclip and not (b[n + 3] >= nclip[0] - .5 and b[n] <= nclip[1] + .5): continue
+            c = cl(b[h], b[h + 3], clip); e = cl(b[v], b[v + 3], vclip)
+            if not (c and e): continue
+            g = PBGRP[i] if lay == '零件' and i < len(PBGRP) else None
+            if g is not None:
+                grp2d[g].append((X(c[0]), Y(e[0]), X(c[1]), Y(e[1])))
+                d0 = gdep.get(g, (1e18, -1e18)); gdep[g] = (min(d0[0], b[n]), max(d0[1], b[n + 3])); continue
+            dm_ = [b[k + 3] - b[k] for k in range(3)]
+            if lay == '零件' and i < len(PBNAME) and PBNAME[i].startswith('柱腳加勁板') and dm_.index(min(dm_)) == n and clip is None and vclip is None:
+                sin_, sout = (b[v], b[v + 3]) if abs(b[v]) < abs(b[v + 3]) else (b[v + 3], b[v])
+                u0_, u1_ = b[h], b[h + 3]
+                poly = [(X(u0_), Y(sin_)), (X(u0_), Y(sout)), (X(u0_ + 25), Y(sout)), (X(u1_), Y(sin_))]
+            else:
+                poly = [(X(c[0]), Y(e[0])), (X(c[1]), Y(e[0])), (X(c[1]), Y(e[1])), (X(c[0]), Y(e[1]))]
+            items.append((poly, b[n], b[n + 3], lay))
+    for g, rs in grp2d.items():
+        rs = [(round(min(a0, a1), 4), round(min(b0, b1), 4), round(max(a0, a1), 4), round(max(b0, b1), 4)) for a0, b0, a1, b1 in rs]
+        for loop in rectsLoops(rs): items.append((list(loop), gdep[g][0], gdep[g][1], '零件'))
+    eps = .02 * S
+    segs = []      # (p0, p1, 圖層, 隱藏)
+    for k, (poly, d0, d1, lay) in enumerate(items):
+        occ = []
+        if sg is not None:
+            occ = [o for j, o in enumerate(items) if j != k and ((sg > 0 and o[1] >= d1 - .5) or (sg < 0 and o[2] <= d0 + .5))]
+        for a_, b_ in zip(poly, poly[1:] + poly[:1]):
+            if math.hypot(b_[0] - a_[0], b_[1] - a_[1]) < 1e-6: continue
+            ts = {0.0, 1.0}
+            for o in occ:
+                for p_, q_ in zip(o[0], o[0][1:] + o[0][:1]):
+                    t = _segX(a_, b_, p_, q_)
+                    if t is not None: ts.add(t)
+            ts = sorted(ts); part = []
+            for t0, t1 in zip(ts, ts[1:]):
+                tm = (t0 + t1) / 2; mx, my = a_[0] + (b_[0] - a_[0]) * tm, a_[1] + (b_[1] - a_[1]) * tm
+                hid = any(_inPoly(mx, my, o[0], eps) for o in occ)
+                part.append([t0, t1, hid])
+            L_ = math.hypot(b_[0] - a_[0], b_[1] - a_[1])
+            for z_ in part:      # 外露段紙面 < 0.8 mm → 併入虛線
+                if not z_[2] and (z_[1] - z_[0]) * L_ / S < .8 and any(o[2] for o in part): z_[2] = True
+            mg = []
+            for z_ in part:
+                if mg and mg[-1][2] == z_[2]: mg[-1][1] = z_[1]
+                else: mg.append(list(z_))
+            for t0, t1, hid in mg:
+                p0 = (a_[0] + (b_[0] - a_[0]) * t0, a_[1] + (b_[1] - a_[1]) * t0); p1 = (a_[0] + (b_[0] - a_[0]) * t1, a_[1] + (b_[1] - a_[1]) * t1)
+                segs.append((p0, p1, lay, hid))
+    vis = [s_ for s_ in segs if not s_[3]]
+    def onVis(p):
+        for p0, p1, _, _ in vis:
+            dx, dy = p1[0] - p0[0], p1[1] - p0[1]; L2 = dx * dx + dy * dy
+            if not L2: continue
+            t = ((p[0] - p0[0]) * dx + (p[1] - p0[1]) * dy) / L2
+            if -1e-6 <= t <= 1 + 1e-6 and math.hypot(p[0] - p0[0] - t * dx, p[1] - p0[1] - t * dy) < eps: return True
+        return False
+    for p0, p1, lay, hid in segs:
+        if hid:
+            mid = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2)
+            if onVis(mid): continue           # 與實線重疊的虛線不畫
+            msp.add_line(p0, p1, dxfattribs={'layer': '隱藏線'})
+        else: msp.add_line(p0, p1, dxfattribs={'layer': lay})
+    for H in HS:
+        if not holeIn(H, view, clip, vclip, nclip): continue
+        p, a, d, t0, t1 = H['p'], H['a'], H['d'], H['t0'], H['t1']
+        short = (t1 - t0) * f / S < 2
+        if a == n:
+            cx, cy = X(p[h]), Y(p[v]); msp.add_circle((cx, cy), d / 2 * f, dxfattribs={'layer': '孔'})
+            r = (d / 2 + 3) * f
+            msp.add_line((cx - r, cy), (cx + r, cy), dxfattribs={'layer': '中心線'}); msp.add_line((cx, cy - r), (cx, cy + r), dxfattribs={'layer': '中心線'})
+        elif a == h:
+            e = 1.5 * S / max(f, 1e-9)
+            if not short:
+                for o in (-d / 2, d / 2): msp.add_line((X(t0), Y(p[v] + o)), (X(t1), Y(p[v] + o)), dxfattribs={'layer': '隱藏線'})
+            msp.add_line((X(t0 - e), Y(p[v])), (X(t1 + e), Y(p[v])), dxfattribs={'layer': '中心線'})
+        else:
+            e = 1.5 * S / max(f, 1e-9)
+            if not short:
+                for o in (-d / 2, d / 2): msp.add_line((X(p[h] + o), Y(t0)), (X(p[h] + o), Y(t1)), dxfattribs={'layer': '隱藏線'})
+            msp.add_line((X(p[h]), Y(t0 - e)), (X(p[h]), Y(t1 + e)), dxfattribs={'layer': '中心線'})
+
+def holeIn(H, view, clip=None, vclip=None, nclip=None):
+    h, v, n = VW[view]; p, a = H['p'], H['a']
+    def inside(ax, c):
+        if c is None: return True
+        if a == ax: return H['t1'] >= c[0] - .5 and H['t0'] <= c[1] + .5
+        return c[0] - H['d'] / 2 <= p[ax] <= c[1] + H['d'] / 2
+    return inside(h, clip) and inside(v, vclip) and inside(n, nclip)
+
+# ---------- 組立圖輔助 ----------
+def tw(s, hgt):
+    """文字寬估計（圖面單位，偏保守）：全形字 1.35 字高、半形 0.78 字高"""
+    return sum(1.35 if ord(c) > 255 else .78 for c in s) * hgt
+TW0_ = tw
+
+def wrapw(s, hgt, width, ind='　'):
+    """依字寬折行（紙面 mm）：優先在「。；，、／」及空白後斷行（不把數字、編號拆開）；單一片段過長才逐字硬斷；續行縮排 ind"""
+    toks = re.findall(r'[^。；，、／　 ]+[。；，、／　 ]*|[。；，、／　 ]+', s) or ['']
+    out, cur = [], ''
+    for t in toks:
+        if cur.strip() and tw(cur + t, hgt) > width: out.append(cur); cur = ind
+        for c in t:
+            if cur.strip() and tw(cur + c, hgt) > width: out.append(cur); cur = ind
+            cur += c
+    return out + [cur]
+
+def arrowhead(msp, tip, frm, S):
+    dx, dy = tip[0] - frm[0], tip[1] - frm[1]; L = math.hypot(dx, dy) or 1; ux, uy = dx / L, dy / L
+    a = 2.2 * S; w = .7 * S
+    bx, by = tip[0] - ux * a, tip[1] - uy * a
+    msp.add_solid([tip, (bx - uy * w, by + ux * w), (bx + uy * w, by - ux * w)], dxfattribs={'layer': '引線'})
+
+def dot(msp, p, S, r=.7):
+    """引線末端小黑點（實心圓＝等寬聚合線 donut，直徑 r mm 紙面）"""
+    msp.add_lwpolyline([(p[0] - r * S / 4, p[1], r * S / 2, r * S / 2, 1), (p[0] + r * S / 4, p[1], r * S / 2, r * S / 2, 1)],
+                       format='xyseb', close=True, dxfattribs={'layer': '引線'})
+
+LEADER_K = 1 / math.tan(math.radians(60))    # 引線統一 60°（與水平）
+
+def _xseg(p1, p2, p3, p4):
+    """兩線段是否真正相交（端點相接不算）"""
+    d = lambda a, b, c: (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    d1, d2, d3, d4 = d(p3, p4, p1), d(p3, p4, p2), d(p1, p2, p3), d(p1, p2, p4)
+    return d1 * d2 < -1e-9 and d3 * d4 < -1e-9
+
+def placeLabels(msp, S, items, y0, x_min, x_max, hgt=2.5, dy=4.2, up=True, maxrows=4, prefer=1):
+    """引出標籤（施工圖慣例）：items＝[(目標點, 文字)] 或 [(孔心, 文字, 孔半徑)]；標籤一律在目標上方（up 參數保留相容）。
+    引線一律 60° 斜出，末端接水平肩線兼文字底線（「P012」加底線格式）；零件目標＝小黑點指在零件面上，
+    孔群目標＝箭頭指到第一孔孔緣。同列由左而右排開（間距 ≥ 2 mm），引線不穿過內側各列文字；放不下才往外換列。
+    回傳最外列文字基線 y。"""
+    items = sorted(items, key=lambda t: t[0][0])
+    rows = []           # 每列已佔用 [(x0, x1)]（含肩線）
+    segs = []           # 已畫引線與肩線（檢查交叉）
+    ylast = y0
+    ty_of = lambda r: y0 + r * dy * S
+    # 同列標籤依目標 x 由左而右排列（新標籤一律落在已排者右側）→ 同列引線不交叉
+    free = lambda r, lo, hi: all(lo - 2 * S >= b for a, b in rows[r])
+    for it in items:
+        (cx, cy), s = it[0], it[1]; rh = it[2] if len(it) > 2 else None
+        isMk = bool(re.match(r'^L?P\d{3}$', s))
+        w = tw(s, hgt * S) * 1.08 + (3.2 if isMk else .8) * S
+        best = None
+        # 依序嘗試：標準列數內且引線不穿過內側文字 → 標準列數內只求不重疊 → 外加 2 列（同上兩級）；引線 60°，不行再 45°
+        for strict, nr_, ks in ((True, maxrows, (LEADER_K, 1.0)), (False, maxrows, (LEADER_K, 1.0)), (True, maxrows + 2, (LEADER_K, 1.0)), (False, maxrows + 2, (LEADER_K, 1.0))):
+            for r in range(nr_):
+                while r >= len(rows): rows.append([])
+                uy = ty_of(r) - .8 * S
+                for k_ in ks:
+                    for sgn in (prefer, -prefer):
+                        px, py = (cx + sgn * rh * .5, cy + rh * .866) if rh else (cx, cy)
+                        xe = px + sgn * max(uy - py, 0) * k_
+                        if not (x_min <= xe <= x_max): continue
+                        x0_ = xe if sgn > 0 else xe - w
+                        # 文字可沿肩線滑動（引線端仍落在肩線上），以避開同列標籤與格框
+                        xc_ = [x0_] + [b + 2 * S for a, b in rows[r]]
+                        xc_ = sorted({max(x_min, min(x_max - w, c_)) for c_ in xc_}, key=lambda c_: abs(c_ - x0_))
+                        x = next((c_ for c_ in xc_ if free(r, min(xe, c_), max(xe, c_ + w))), None)
+                        if x is None: continue
+                        lo, hi = min(xe, x), max(xe, x + w)
+                        ok = True       # 引線不穿過內側各列文字
+                        for rr in range(r if strict else 0):
+                            for yy in (ty_of(rr) - 1.2 * S, ty_of(rr) + hgt * S):
+                                xx = px + sgn * max(yy - py, 0) * k_
+                                if any(a - 1 * S <= xx <= b + 1 * S for a, b in rows[rr]): ok = False
+                        if ok and strict and any(_xseg((px, py), (xe, uy), p_, q_) or _xseg((lo, uy), (hi, uy), p_, q_) for p_, q_ in segs): ok = False   # 引線、肩線互不交叉
+                        if ok: best = (r, px, py, xe, x, uy, lo, hi); break
+                    if best: break
+                if best: break
+            if best: break
+        if not best:      # 最後手段：另開一列
+            r = len(rows); rows.append([]); uy = ty_of(r) - .8 * S
+            px, py = (cx + rh * .5, cy + rh * .866) if rh else (cx, cy)
+            xe = px + max(uy - py, 0) * LEADER_K; x = max(x_min, min(xe, x_max - w))
+            best = (r, px, py, xe, x, uy, min(xe, x), max(xe, x + w))
+        r, px, py, xe, x, uy, lo, hi = best
+        rows[r].append((lo, hi)); ylast = max(ylast, ty_of(r))
+        segs += [((px, py), (xe, uy)), ((lo, uy), (hi, uy))]
+        msp.add_line((px, py), (xe, uy), dxfattribs={'layer': '引線'})
+        msp.add_line((lo, uy), (hi, uy), dxfattribs={'layer': '引線'})
+        if rh: arrowhead(msp, (px, py), (xe, uy), S)
+        else: dot(msp, (px, py), S)
+        if isMk:      # 零件編號泡泡（長圓框，只寫編號）
+            r_ = (hgt + 1.8) * S / 2; xa_, xb_ = x + r_ * .6, x + w - r_ * .6; yc_ = uy + r_
+            msp.add_line((xa_, uy), (xb_, uy), dxfattribs={'layer': '引線'}); msp.add_line((xa_, uy + 2 * r_), (xb_, uy + 2 * r_), dxfattribs={'layer': '引線'})
+            msp.add_arc((xa_, yc_), r_, 90, 270, dxfattribs={'layer': '引線'}); msp.add_arc((xb_, yc_), r_, 270, 90, dxfattribs={'layer': '引線'})
+            txt(msp, s, (xa_ + xb_) / 2, yc_, hgt * S, TA.MIDDLE_CENTER)
+        else: txt(msp, s, x, uy + .8 * S, hgt * S)
+        if re.match(r'^\d+-φ', s): rect(msp, x - .8 * S, uy, x + w + .8 * S, uy + (1.6 + hgt) * S, '引線')   # 孔群標註加方框
+    return ylast
+
+def weldOf(p, touch, t):
+    """焊接規格（依 S3-06 詳06～12：PL-10 接合板角焊 8、PL-14 加勁板 3 SIDE 11 → 腳長取 0.8t）"""
+    nm, info = p['nm'], p['info']; leg = max(6, round(.8 * t))
+    if nm.startswith(('柱座板', '梁上柱座板', '柱頂蓋板', '柱頂承壓板', '倒吊柱頂板')): return ('CJP', '', '與柱身 全滲透')
+    if p.get('grp'): return ('F', leg, '3 SIDE（板內段）')
+    if not touch: return ('CJP', '', f'與相鄰板 對接全滲透')
+    if '3 SIDE' in info or '加勁板' in nm or '板內段' in nm: return ('F', leg, '3 SIDE')
+    return ('F', leg, '兩側')
+
+def weldSym(msp, S, tip, x0, y0, spec, tail):
+    """焊接符號（CNS 3-6／AWS A2.4）參考線水平；符號在參考線下側＝箭頭側、上側＝另一側；角焊垂直邊在左、腳長寫在符號左側；
+    全滲透以單斜開槽（⊿，頂點在參考線）＋「CJP」；尾端「<」後寫補充說明與零件號。字高 2.5。回傳右端 x。"""
+    kind, leg, note = spec
+    th = 2.5 * S; hs = 2.6 * S
+    msp.add_line(tip, (x0, y0), dxfattribs={'layer': '引線'}); arrowhead(msp, tip, (x0, y0), S)
+    L = 18 * S
+    msp.add_line((x0, y0), (x0 + L, y0), dxfattribs={'layer': '引線'})
+    xs = x0 + 7 * S
+    if kind == 'F':
+        for sg in (-1, 1):    # 兩側（箭頭側在下、另一側在上）
+            msp.add_lwpolyline([(xs, y0), (xs, y0 + sg * hs), (xs + hs, y0)], close=True, dxfattribs={'layer': '引線'})
+            txt(msp, f'{leg:g}', xs - .8 * S, y0 + sg * (hs / 2 + .1 * S), th, TA.MIDDLE_RIGHT)
+    else:
+        msp.add_line((xs, y0), (xs, y0 - hs), dxfattribs={'layer': '引線'}); msp.add_line((xs, y0), (xs + hs, y0 - hs), dxfattribs={'layer': '引線'})
+        txt(msp, 'CJP', xs + hs + .8 * S, y0 - hs / 2, th, TA.MIDDLE_LEFT)
+    msp.add_line((x0 + L, y0), (x0 + L + 2.2 * S, y0 + 2.2 * S), dxfattribs={'layer': '引線'}); msp.add_line((x0 + L, y0), (x0 + L + 2.2 * S, y0 - 2.2 * S), dxfattribs={'layer': '引線'})
+    txt(msp, f'{note}　{tail}', x0 + L + 2.8 * S, y0, th, TA.MIDDLE_LEFT)
+    return x0 + L + 2.8 * S + tw(f'{note}　{tail}', th)
+
+def gname(val, G):
+    lab, g = min(G, key=lambda t: abs(t[1] - val)); dv = val - g
+    return lab if abs(dv) < .03 else f"{lab}{'+' if dv > 0 else '-'}{abs(MM(dv)):.0f}"
+
+def detail(msp, S, cx, cy, cw, ch, Dt, C, measure=False):
+    """放大詳圖（格子左下 cx,cy；紙面寬高 cw×ch mm）。Dt：title/view/ua,ub（水平取景）/end（'L','R',None,'all'）/nclip（剖面沿視線範圍）/kind/note
+    比例 ≤ 主圖 1/2，優先 1、2、5、10、20、50；垂直範圍裁到接合板周邊；
+    垂直尺寸：每個孔群一條鏈（基準面→板邊→孔→孔→板邊），梁以梁頂 TOS 為基準；斷面詳圖橫向由腹板中心線起算。"""
+    view = Dt['view']; h, v, n = VW[view]; MB, PB, HS = C['MB'], C['PB'], C['HS']
+    nclip = Dt.get('nclip'); end = Dt.get('end'); kind = Dt.get('kind', 'end')
+    inN = lambda b: nclip is None or (b[n + 3] >= nclip[0] - .5 and b[n] <= nclip[1] + .5)
+    ua, ub = Dt['ua'], Dt['ub']
+    if ua is None:
+        bs = MB + [b for b in PB if inN(b)]; ua = min(b[h] for b in bs); ub = max(b[h + 3] for b in bs)
+    inR = lambda b: b[h + 3] > ua - .1 and b[h] < ub + .1
+    PBv = [(i, b) for i, b in enumerate(PB) if inN(b) and inR(b)]
+    MBv = [b for b in MB if inR(b)]
+    pmin = min(b[v] for b in MBv + [b for _, b in PBv]); pmax = max(b[v + 3] for b in MBv + [b for _, b in PBv])
+    vclip = None
+    if PBv and pmax - pmin > 900:     # 垂直範圍裁到接合板周邊
+        q0 = min(b[v] for _, b in PBv) - 80; q1 = max(b[v + 3] for _, b in PBv) + 80
+        pmin, pmax = max(pmin, q0), min(pmax, q1); vclip = (pmin, pmax)
+    clip = None if end == 'all' else (ua, ub)
+    HSv = [H for H in HS if holeIn(H, view, clip, vclip, nclip)]
+    # 垂直鏈分組（孔呈圓者，依所屬零件／本體分群）
+    grpv = collections.OrderedDict()
+    for H in HSv:
+        if H['a'] == n: grpv.setdefault(H['own'], []).append(H)
+    hc = (ua + ub) / 2
+    sides = {'L': [], 'R': []}
+    for own, hs in grpv.items():
+        sides['R' if (sum(H['p'][h] for H in hs) / len(hs) >= hc or end == 'L') and end != 'R' else 'L'].append((own, hs))
+    nL = len(sides['L']) + (1 if kind == 'sect' else 0); nR = len(sides['R'])
+    if kind != 'sect' and not sides['L'] and not sides['R']: nR = 1
+    lim = S / 2
+    cands = [s for s in (1, 2, 5, 10, 20, 50) if s <= lim] or [lim]
+    mw = 14 + 11 * (max(nL, 1) + max(nR, 1))
+    Sd = Dt.get('Sd') or next((s for s in cands if (ub - ua) / s <= 150 and (pmax - pmin) / s <= 62), cands[-1])
+    if not Dt.get('Sd') and Sd >= 20:     # 1:20 以上時若 1:10 高度 ≤ 80 mm 則改用 1:10（孔位較易讀）
+        sm = [s for s in cands if s < Sd]
+        if sm and (ub - ua) / sm[-1] <= 150 and (pmax - pmin) / sm[-1] <= 80: Sd = sm[-1]
+    if measure:     # 只量尺寸：回傳（格寬, 格高, 比例）供排版
+        wd = max((ub - ua) / Sd + mw, tw(f'{Dt["title"]}　1:{Sd:g}', 3.5) + 8, 66)
+        nn = sum(len(wrapw(s_, 3.0, wd - 10)) for s_ in Dt.get('note', []))
+        lw = len(set(C['marks'][i] for i, _ in PBv)) * (tw('P000', 3.0) + 8) + len(grpv) * (tw('6-φ25.5（F10T M24）', 3.0) + 8)
+        nr = math.ceil(lw / max(20, wd - 12)) + 1       # 引出標籤預估列數（列距 6）
+        return wd, (pmax - pmin) / Sd + 42 + 6.0 * nr + 4.2 * nn, Sd
+    aw = cw - mw
+    f = S / Sd
+    x0 = cx + (7 + 11 * max(nL, 1)) * S + max(0, (aw * S - (ub - ua) * f) / 2)
+    X = lambda u: x0 + (u - ua) * f
+    Y = lambda p: cy + 26 * S + (p - pmin) * f
+    drawView(msp, view, MB, PB, HS, X, Y, f, clip, S, vclip, nclip)
+    if clip:
+        cuts = [ua, ub] if end not in ('L', 'R') else ([ub] if end == 'L' else [ua])
+        for c_ in cuts: msp.add_line((X(c_), Y(pmin) - 2 * S), (X(c_), Y(pmax) + 2 * S), dxfattribs={'layer': '中心線'})
+    lf = 1 / f
+    # ---- 水平尺寸
+    if kind == 'sect':
+        hp = [0.0]
+        for i, b in PBv:
+            if b[n + 3] - b[n] <= 30: hp += [b[h], b[h + 3]]     # 板厚沿視線者：板邊
+        hp += [H['p'][h] for H in HSv if H['a'] == n]
+        hp = [x for x in hp if ua - .1 <= x <= ub + .1 and not (0 < abs(x) < 2.5 * Sd)]   # 基準（腹板中心 0）旁 2.5 mm 紙面內的板邊不另標（免擠成一團）
+        dimchain(msp, [X(x) for x in hp], Y(pmin) - 8 * S, True, S, lf=lf)
+        fl = ([b for b in MB if b[v + 3] - b[v] < b[h + 3] - b[h]] or MB) if C['beam'] else MB
+        dimchain(msp, [X(min(b[h] for b in fl)), X(max(b[h + 3] for b in fl))], Y(pmin) - 16 * S, True, S, lf=lf)   # 層距 8 mm
+    else:
+        hp = []
+        if end in ('L', 'R'): hp.append(ua if end == 'L' else ub)
+        for b in MBv:
+            for x in (b[h], b[h + 3]):
+                if ua + .1 < x < ub - .1: hp.append(x)
+        for i, b in PBv:      # 板厚沿水平軸者標板中心；正視（板厚沿視線）且有孔之接合板標板邊；側視板不標（由他向詳圖標）
+            dm_ = [b[k + 3] - b[k] for k in range(3)]; ta = dm_.index(min(dm_))
+            if ta == h: hp.append(b[h])      # 板片位置一律標到左側板邊
+            elif ta == n and (C['parts'][i]['holes'] or len(PBv) <= 2): hp += [x for x in (b[h], b[h + 3]) if ua - .1 <= x <= ub + .1]
+        hp += [H['p'][h] for H in HSv if H['a'] == n]
+        if end == 'all': hp += [ua, ub]
+        if len(set(round(x, 1) for x in hp)) >= 2: dimchain(msp, [X(x) for x in hp], Y(pmin) - 8 * S, True, S, lf=lf)
+    # ---- 垂直尺寸：每孔群一條（基準＝梁頂 TOS／柱面）
+    vtop = max(b[v + 3] for b in MB); vbot = min(b[v] for b in MB)
+    for sd in ('L', 'R'):
+        k = 0
+        if sd == 'L' and kind == 'sect':
+            dimchain(msp, [Y(vbot), Y(vtop)], X(ua) - 8 * S, False, S, lf=lf, away=1); k = 1
+        for own, hs in sides[sd]:
+            vs = [H['p'][v] for H in hs]
+            if own[0] == 'P':
+                b = PB[own[1]]; pe = [b[v], b[v + 3]]
+            else: pe = []
+            if C['beam'] and view != 'B': ref = [vtop] + ([vbot] if not pe else [])
+            else:
+                ref = [min((vbot, vtop), key=lambda r: min(abs(r - x) for x in vs + pe))]
+            pts = [Y(x) for x in ref + pe + vs if pmin - .1 <= x <= pmax + .1]
+            base = X(ua) - (8 + 8 * k) * S if sd == 'L' else X(ub) + (8 + 8 * k) * S      # 由內而外，層距 8 mm
+            dimchain(msp, pts, base, False, S, lf=lf, away=1 if sd == 'L' else -1); k += 1
+        if sd == 'R' and not sides['R'] and kind != 'sect' and not sides['L']:
+            pts = [Y(x) for x in [vbot, vtop] + [b[v] for _, b in PBv] + [b[v + 3] for _, b in PBv] if pmin - .1 <= x <= pmax + .1]
+            dimchain(msp, pts, X(ub) + 8 * S, False, S, lf=lf)
+    # ---- 引出標籤：零件號（同號同位置合併）＋孔群 n-φd（螺栓規格）
+    items = collections.OrderedDict()
+    _ids = {id(C['parts'][i]) for i, _ in PBv}
+    for i, b in PBv:
+        _p = C['parts'][i]
+        if _p.get('grp') == 'sub' and id(_p['main']) in _ids: continue     # 一體板只標一次（標在凸出段）
+        c0, c1 = max(b[h], ua), min(b[h + 3], ub)
+        if c1 <= c0 and b[h + 3] - b[h] > .1: continue
+        e0, e1 = (b[v], b[v + 3]) if vclip is None else (max(b[v], vclip[0]), min(b[v + 3], vclip[1]))
+        tgt = (X((c0 + c1) / 2), Y(e1))
+        mk_ = C['marks'][i]
+        key = next((k_ for k_ in items if abs(k_[0] - tgt[0]) < 6 * S and (abs(k_[1] - tgt[1]) < 2 * S or mk_ in items[k_][1])), None)
+        if key is None: items[(tgt[0], tgt[1])] = [tgt, []]; key = (tgt[0], tgt[1])     # 同一目標點（或同號鄰近）合併為一個標籤
+        if mk_ not in items[key][1]: items[key][1].append(mk_)
+    lab = [((t_[0] + (k - (len(ms__) - 1) / 2) * 0.01, t_[1]), mk__) for t_, ms__ in items.values() for k, mk__ in enumerate(sorted(ms__))]
+    _hl = collections.OrderedDict()     # 同規格孔群只標一次，註「共 n 處」（減少重複標籤）
+    for own, hs in grpv.items():
+        H0 = max(hs, key=lambda H: (H['p'][v], -H['p'][h]))
+        dd = collections.Counter(H['d'] for H in hs)
+        t_ = '、'.join(f'{c}-φ{d:g}' for d, c in dd.items()) + f'（{H0["bn"]}）'
+        if t_ in _hl:
+            if H0['p'][v] > _hl[t_][0]['p'][v]: _hl[t_][0] = H0
+            _hl[t_][1] += 1
+        else: _hl[t_] = [H0, 1]
+    for t_, (H0, k_) in _hl.items():
+        lab.append(((X(H0['p'][h]), Y(H0['p'][v])),         # 引線箭頭指到孔群第一孔（最上排最左）孔緣
+                    t_ + (f' 共 {k_} 處' if k_ > 1 else ''), H0['d'] / 2 * f))
+    if Dt.get('scallop'):
+        u_, r_ = Dt['scallop'][0]
+        lab.append(((X(u_ + (35 if r_ > 0 else -35) * .7), Y(vtop - C['tf'] - 35 * .7)), 'R35 扇形孔（腹板端上下）'))
+    ytop = Y(pmax) + 4 * S
+    nlines = [l_ for s_ in Dt.get('note', []) for l_ in wrapw(s_, 3.0, cw - 10)]
+    ylim = cy + ch * S - (12 + 4.2 * len(nlines)) * S - 3 * S
+    placeLabels(msp, S, lab, ytop, cx + 3 * S, cx + (cw - 3) * S, 2.5, 6.0, True, max(1, int((ylim - ytop) / (6.0 * S)) + 1))
+    # ---- 標題（置中於詳圖正上方、字高 3.5、加底線，比例寫在標題後）、說明（字高 3.0）
+    tt = f'{Dt["title"]}　1:{Sd:g}'; tcx = cx + cw * S / 2; twd = tw(tt, 3.5 * S)
+    txt(msp, tt, tcx, cy + ch * S - 6.5 * S, 3.5 * S, TA.BOTTOM_CENTER)
+    msp.add_line((tcx - twd / 2, cy + ch * S - 7.3 * S), (tcx + twd / 2, cy + ch * S - 7.3 * S), dxfattribs={'layer': '文字'})
+    for j, s in enumerate(nlines):
+        txt(msp, s, cx + 3 * S, cy + ch * S - (11.5 + 4.2 * j) * S, 3.0 * S)
+    for (u_, r_) in Dt.get('scallop', []):   # 扇形孔 R35（翼板與腹板交角）
+        for vv, sg in ((vtop - C['tf'], -1), (vbot + C['tf'], 1)):
+            a0 = 0 if sg > 0 else 270
+            if r_ < 0: a0 = 90 if sg > 0 else 180
+            msp.add_arc((X(u_), Y(vv)), 35 * f, a0, a0 + 90, dxfattribs={'layer': '輪廓'})
+    return Sd
+
+def ordchain(msp, pts, x0, y, S, yext=None):
+    """累進尺寸（CNS 3-4 累進尺寸法）：起點 x0（構件端）畫起點記號（小圓）並註「0」，各點以 ARCHTICK 同大小斜線（紙面 2 mm）
+    標於共同尺寸線上；數字一律沿尺寸界線方向（旋轉 90°）寫在尺寸線外側，間距 ≥ 3.4 mm，擠在一起時以折線錯開。
+    yext＝圖形邊緣 y：由此（留 1 mm 間隙）畫尺寸界線到尺寸線。"""
+    pts = sorted(pts); g = 3.4 * S
+    if yext is not None:
+        for x in pts: msp.add_line((x, yext - 1 * S), (x, y + 1.25 * S), dxfattribs={'layer': '尺寸'})
+    for x in pts[1:]: msp.add_line((x - .7 * S, y - .7 * S), (x + .7 * S, y + .7 * S), dxfattribs={'layer': '尺寸'})
+    xs = []
+    for x in pts: xs.append(max(x, xs[-1] + g) if xs else x)
+    over = xs[-1] - pts[-1]
+    if over > 0:     # 往左平衡
+        for i in range(len(xs) - 1, -1, -1):
+            xs[i] = min(xs[i], (xs[i + 1] - g) if i + 1 < len(xs) else pts[-1] + over / 2)
+    msp.add_line((pts[0], y), (pts[-1], y), dxfattribs={'layer': '尺寸'})
+    for x, xt in zip(pts, xs):
+        msp.add_line((x, y if yext is not None else y + 1.2 * S), (x, y - 1.2 * S), dxfattribs={'layer': '尺寸'})
+        msp.add_line((x, y - 1.2 * S), (xt, y - 3.2 * S), dxfattribs={'layer': '尺寸'})
+        msp.add_line((xt, y - 3.2 * S), (xt, y - 4 * S), dxfattribs={'layer': '尺寸'})
+        txt(msp, f'{x - x0:.0f}', xt, y - 4.4 * S, 2.5 * S, TA.MIDDLE_RIGHT, '尺寸', 90)
+    msp.add_circle((pts[0], y), .8 * S, dxfattribs={'layer': '尺寸'})
+
+def secMark(msp, S, x, ytop, ybot, lab, dirn):
+    """主視圖剖切符號：上下粗短線＋視線方向箭頭＋代號"""
+    for y, sg in ((ytop, 1), (ybot, -1)):
+        msp.add_lwpolyline([(x, y), (x, y + sg * 3.5 * S)], dxfattribs={'layer': '外框'})
+        msp.add_line((x, y + sg * 3.5 * S), (x + dirn * 4 * S, y + sg * 3.5 * S), dxfattribs={'layer': '外框'})
+        arrowhead(msp, (x + dirn * 4.5 * S, y + sg * 3.5 * S), (x, y + sg * 3.5 * S), S)
+        txt(msp, lab, x + dirn * 5.5 * S, y + sg * 3.5 * S, 3.5 * S, TA.MIDDLE_LEFT if dirn > 0 else TA.MIDDLE_RIGHT)
+
+def vtitle(msp, S, s, x, y, al='L'):
+    """視圖標題（統一格式）：「視圖 X　名稱　1:S」字高 3.5＋底線；al='C' 時 x 為中心"""
+    w = tw(s, 3.5 * S); x0 = x - w / 2 if al == 'C' else x
+    txt(msp, s, x0, y, 3.5 * S)
+    msp.add_line((x0, y - .9 * S), (x0 + w, y - .9 * S), dxfattribs={'layer': '文字'})
+
+def fmtEL(v):
+    """高程數值：0 寫 ±0，其餘帶正負號"""
+    return '±0' if abs(round(v)) < .5 else f'{v:+.0f}'
+
+def elev(msp, S, x, y, v, lab='', al='C', hgt=3.0):
+    """高程符號（統一格式）：倒三角 ▽（高 2.5 mm、頂點落在基準 y）＋右側數值（帶正負號）＋說明。
+    al：'L' 符號在 x、文字向右；'R' 整組右端在 x；'C' 符號置於 x。回傳整組右端 x。"""
+    s = f'{fmtEL(v)}' + (f'　{lab}' if lab else '')
+    a = 2.5 * S; w = tw(s, hgt * S) + a + 1 * S
+    x0 = x - w if al == 'R' else x - a / 2 if al == 'C' else x
+    msp.add_lwpolyline([(x0 + a / 2, y), (x0, y + a * .87), (x0 + a, y + a * .87)], close=True, dxfattribs={'layer': '文字'})
+    msp.add_line((x0 - 1 * S, y), (x0 + a + 1 * S, y), dxfattribs={'layer': '文字'})
+    txt(msp, s, x0 + a + 1 * S, y + .3 * S, hgt * S)
+    return x0 + w
+
+# ---- 螺栓夾厚與市售長度（夾厚＋2 墊圈＋螺帽＋3 牙，進位至 5 mm）
+GRIP = collections.defaultdict(list)
+for _b in [b for m_ in mems for b in m_.boxes] + [p['bb'] for p in parts]:
+    for _bo in boltsNear(_b):
+        if through(_bo, _b): a_ = AXI[_bo['ax']]; GRIP[id(_bo)].append((_b[a_], _b[a_ + 3]))
+def gripOf(bo):
+    tot = 0; cur = None
+    for a_, c_ in sorted(GRIP.get(id(bo), [])):
+        if cur and a_ <= cur[1] + 1e-6: cur[1] = max(cur[1], c_)
+        else:
+            if cur: tot += cur[1] - cur[0]
+            cur = [a_, c_]
+    if cur: tot += cur[1] - cur[0]
+    return MM(tot)
+BSPEC = {16: (4.5, 16, 2), 20: (4.5, 20, 2.5), 22: (6, 22, 2.5), 24: (6, 24, 3)}   # 墊圈厚、螺帽高、牙距（JIS B1186）
+def boltLen(bo):
+    m_ = re.search(r'M(\d\d)', bo['info'])
+    if not m_ or '基礎錨錠' in bo['info']: return None
+    d_ = int(m_.group(1)); w_, n_, p_ = BSPEC.get(d_, (6, d_, 3))
+    g_ = gripOf(bo) or MM(bo['len'])
+    return int(math.ceil((g_ + 2 * w_ + n_ + 3 * p_) / 5 - 1e-9) * 5), g_
+def weldText(spec):
+    """焊接白話說明（取代焊接符號）"""
+    k, leg, d = spec
+    if k == 'CJP': return '全滲透焊（CJP）' if d.startswith('與柱身') else d.replace('對接全滲透', '對接全滲透焊（CJP）')
+    if '3 SIDE' in d: return f'三邊角焊 {leg} mm' + ('（板內段）' if '板內段' in d else '')
+    return f'雙面角焊 {leg} mm'
+def nbrMarks(box, me, tol=.012):
+    out = []
+    for o in mems:
+        if o is me or getattr(o, 'mark', None) is None: continue
+        if ov(o.bb, box, tol) and o.mark not in out: out.append(o.mark)
+    return out
+
+def drawAssembly(mk, ms_, mir=None, paper='A3', Sfix=None, half=None):
+    """構件組立圖（一構件一張 A3）：左上大字編號＋數量＋位置；右上零件表（含白話焊接、螺栓市售長度）；
+    主視圖採截斷畫法（只留接合板／孔位區 ±150 mm，中段壓縮），連續尺寸；下方剖面（相同者只畫一次）。"""
+    m = ms_[0]; doc = newdoc(); msp = doc.modelspace(); PW, PH = PAPER[paper]; XR = PW - 17
+    if half: PH = 148.5      # 半張 A3（兩支短構件合併一張）
+    u0, v0, w0 = memRef(m); L = MM(m.u1 - m.u0); beam = m.kind == 'beam'
+    def R(b):
+        lb = locBox(m, b)
+        return [MM(lb[0] - u0), MM(lb[1] - v0), MM(lb[2] - w0), MM(lb[3] - u0), MM(lb[4] - v0), MM(lb[5] - w0)]
+    MB = [R(b) for b in m.boxes]; PB = [R(p['bb']) for p in m.parts]; allb = MB + PB
+    global PBGRP, PBNAME; PBNAME[:] = [p['nm'] for p in m.parts]
+    VSGN.clear(); VSGN.update({'A': (1 if m.ax == 'x' else -1), 'B': 1} if m.kind == 'beam' else {'A': -1, 'B': 1})
+    PBGRP = [id(p['main']) if p.get('grp') == 'sub' else id(p) if p.get('grp') == 'main' else None for p in m.parts]
+    marks = [p['pm']['mark'] for p in m.parts]
+    vmin = min(b[1] for b in allb); vmax = max(b[4] for b in allb); wmin = min(b[2] for b in allb); wmax = max(b[5] for b in allb)
+    umin = min(b[0] for b in allb); umax = max(b[3] for b in allb)
+    HS = []; seenH = {}
+    src = [(hh, bx, ('B', 0)) for hh, bx in m.holes] + [(hh, p['bb'], ('P', i)) for i, p in enumerate(m.parts) for hh in p['holes']]
+    for hh, bx, own in src:
+        lp = loc(m, hh['p']); p = [MM(lp[0] - u0), MM(lp[1] - v0), MM(lp[2] - w0)]
+        la = loc(m, [1 if hh['ax'] == 'x' else 0, 1 if hh['ax'] == 'y' else 0, 1 if hh['ax'] == 'z' else 0]); a = [abs(x) for x in la].index(1)
+        rb = R(bx); k = (tuple(p), a)
+        if k in seenH:
+            H = seenH[k]; H['t0'] = min(H['t0'], rb[a]); H['t1'] = max(H['t1'], rb[a + 3])
+            if own[0] == 'P': H['own'] = own
+            continue
+        H = {'p': p, 'a': a, 'd': holeD(hh['info']), 't0': rb[a], 't1': rb[a + 3], 'own': own, 'bo': hh,
+             'bn': ('錨栓 ' + boltName(hh['info'])) if '基礎錨錠' in hh['info'] else boltName(hh['info']).replace('F10T-', 'F10T '), 'len': MM(hh['len']), 'info': hh['info']}
+        seenH[k] = H; HS.append(H)
+    for H in HS: H['p'][H['a']] = (H['t0'] + H['t1']) / 2
+    def clusters(us, gap):
+        us = sorted(us); g = []
+        for u in us:
+            if g and u - g[-1][-1] < gap: g[-1].append(u)
+            else: g.append([u])
+        return g
+    if beam:
+        G = GX if m.ax == 'x' else GZ; k_ = 0 if m.ax == 'x' else 1
+        e0, e1 = sorted([m.p1[k_], m.p2[k_]])
+        endL, endR = f'{gname(e0, G)} 端', f'{gname(e1, G)} 端'
+        sideW = ('Z-', 'Z+') if m.ax == 'x' else ('X-', 'X+')
+        vdir = 1 if m.ax == 'x' else -1
+    else:
+        endL, endR = '柱底', '柱頂'; vdir = 1
+    tf = m.sz[3] * 1000
+    web = MB[2]; fl0 = MB[0]
+    insL = web[0] - fl0[0] if beam else 0; insR = fl0[3] - web[3] if beam else 0     # 腹板內縮＝翼板現場全滲透（扇形孔）
+    # ---- 剖面清單（相同者只畫一次）
+    DET = []; secs = []
+    cand = [(i, b) for i, b in enumerate(PB) if (b[3] - b[0]) <= 30 and umin + 300 < (b[0] + b[3]) / 2 < umax - 300]
+    for c in clusters([(b[0] + b[3]) / 2 for _, b in cand], 600):
+        pl = [(i, b) for i, b in cand if c[0] - .1 <= (b[0] + b[3]) / 2 <= c[-1] + .1]
+        secs.append((min(b[0] for _, b in pl), max(b[3] for _, b in pl), pl))
+    def _cov(b):
+        if any(b[0] <= n1 + .5 and b[3] >= n0 - .5 for n0, n1, _ in secs): return True
+        return beam and (b[3] < umin + 400 or b[0] > umax - 400)
+    unc = [(i, b) for i, b in enumerate(PB) if m.parts[i].get('grp') != 'sub' and not _cov(b) and (m.parts[i]['holes'] or '加勁板' not in m.parts[i]['nm'])
+           and (umin + 150 < (b[0] + b[3]) / 2 < umax - 150 or not beam) and not m.parts[i]['nm'].startswith(('柱頂蓋板', '柱座板', '柱腳加勁板'))]
+    for c in clusters([(b[0] + b[3]) / 2 for _, b in unc], 600):      # 尚未被任何剖面切到之接合板（含有孔板）補切一刀
+        pl = [(i, b) for i, b in unc if c[0] - .1 <= (b[0] + b[3]) / 2 <= c[-1] + .1]
+        secs.append((min(b[0] for _, b in pl), max(b[3] for _, b in pl), pl))
+    secs.sort(key=lambda sc: sc[0])
+    secs = [sc for sc in secs if not all('加勁板' in m.parts[i]['nm'] and not m.parts[i]['holes'] for i, b in enumerate(PB) if b[0] <= sc[1] + .5 and b[3] >= sc[0] - .5)]   # 只有無孔加勁板者免剖面
+    for j, (n0, n1, pl) in enumerate(secs):
+        lab = chr(65 + j)
+        DET.append({'title': f'剖面 {lab}-{lab}', 'view': 'C', 'ua': None, 'ub': None, 'end': 'all', 'kind': 'sect', 'nclip': (n0, n1), 'note': [], 'lab': lab})
+    if beam:
+        DET.insert(0, {'title': f'斷面（{endL}）', 'view': 'C', 'ua': None, 'ub': None, 'end': 'all', 'kind': 'sect', 'nclip': (umin, umin + 400), 'note': []})
+        DET.insert(1, {'title': f'斷面（{endR}）', 'view': 'C', 'ua': None, 'ub': None, 'end': 'all', 'kind': 'sect', 'nclip': (umax - 400, umax), 'note': []})
+    else:
+        for c in clusters([H['p'][0] for H in HS if H['a'] == 0], 300):
+            pl = [(i, b) for i, b in enumerate(PB) if b[3] >= c[0] - 60 and b[0] <= c[-1] + 60 and (b[3] - b[0]) <= 60]
+            n0 = min([c[0]] + [b[0] for _, b in pl]) - 1; n1 = max([c[-1]] + [b[3] for _, b in pl]) + 1
+            nm = '柱底板' if c[0] < (umin + umax) / 2 else '柱頂板'
+            DET.append({'title': f'{nm}端視', 'view': 'C', 'ua': None, 'ub': None, 'end': 'all', 'kind': 'sect', 'nclip': (n0, n1), 'note': []})
+    for view in ('A', 'B'):
+        h, v, n = VW[view]
+        for c in clusters([H['p'][0] for H in HS if H['a'] == n and H['own'][0] == 'B'], 250):   # 只對構件本體鑽孔畫放大詳圖（接合板孔位見零件圖）
+            if c[0] - umin < 500: ua, ub, e, nm = umin, c[-1] + 120, 'L', f'{endL}詳圖'
+            elif umax - c[-1] < 500: ua, ub, e, nm = c[0] - 120, umax, 'R', f'{endR}詳圖'
+            else:
+                pl = [b for b in PB if b[0] <= c[-1] + 20 and b[3] >= c[0] - 20]
+                ua = min([c[0]] + [b[0] for b in pl]) - 120; ub = max([c[-1]] + [b[3] for b in pl]) + 120; e, nm = None, f'距{endL} {ua + 120:.0f} 詳圖'
+            DET.append({'title': f'{"立面" if view == "A" else ("俯視" if beam else "側立面")} {nm}', 'view': view, 'ua': ua, 'ub': ub, 'end': e, 'kind': 'end', 'note': []})
+    def _sig(Dt):
+        h, v, n = VW[Dt['view']]
+        if Dt['kind'] == 'end':
+            ua, ub = Dt['ua'], Dt['ub']
+            if Dt['end'] is not None: return ('E', id(Dt))
+            ps = tuple(sorted((marks[i], round(b[h] - ua), round(b[v]), round(b[n]), round(b[h + 3] - ua), round(b[v + 3]), round(b[n + 3])) for i, b in enumerate(PB) if b[h + 3] >= ua and b[h] <= ub))
+            hs = tuple(sorted((round(H['p'][h] - ua), round(H['p'][v]), round(H['p'][n]), H['a'], H['d']) for H in HS if holeIn(H, Dt['view'], (ua, ub))))
+            return ('M', Dt['view'], round(ub - ua), ps, hs)
+        nc = Dt['nclip']
+        ps = tuple(sorted((marks[i], round(b[h]), round(b[v]), round(b[h + 3]), round(b[v + 3])) for i, b in enumerate(PB) if b[n + 3] >= nc[0] - .5 and b[n] <= nc[1] + .5))
+        hs = tuple(sorted((round(H['p'][h]), round(H['p'][v]), H['d']) for H in HS if holeIn(H, Dt['view'], None, None, nc)))
+        return (ps, hs)
+    _D2 = []; _seen = {}
+    for Dt in DET:
+        k = _sig(Dt)
+        if k in _seen: _seen[k].setdefault('same', []).append(Dt); continue
+        _seen[k] = Dt; _D2.append(Dt)
+    _nl = 0; SECLAB = {}
+    for Dt in _D2:
+        if Dt.get('lab'):
+            L_ = chr(65 + _nl); _nl += 1
+            for o in [Dt] + Dt.get('same', []):
+                if o.get('lab'): SECLAB[o['lab']] = L_
+            Dt['title'] = f'剖面 {L_}-{L_}'
+    for Dt in _D2:
+        if not Dt.get('same'): continue
+        if Dt.get('lab'): pass
+        elif Dt['title'].startswith('斷面'): Dt['title'] = '斷面（兩端同）'
+        elif Dt['kind'] == 'end': Dt['title'] = Dt['title'].replace(' 詳圖', '、'.join([''] + [o['title'].split(' ')[-2] for o in Dt['same']]) + ' 詳圖')
+    DET = [Dt for Dt in _D2 if not (Dt['title'].startswith('斷面') and not _sig(Dt)[0])]   # 無接合板之型鋼斷面不另畫（腹板孔已標於立面，規格見零件表）   # 無板無孔之型鋼斷面不另畫（規格見零件表）
+    # ---- 截斷畫法：保留區（零件、孔、構件端 ±150 mm），其餘壓縮為 14 mm（紙面）
+    keep = [(umin, umin + 150), (umax - 150, umax)]
+    keep += [(b[0] - 150, b[3] + 150) for b in PB]
+    keep += [(H['p'][0] - 150, H['p'][0] + 150) for H in HS if H['a'] != 0]
+    keep.sort(); Z = []
+    for a_, b_ in keep:
+        a_, b_ = max(a_, umin), min(b_, umax)
+        if Z and a_ <= Z[-1][1] + 1: Z[-1][1] = max(Z[-1][1], b_)
+        else: Z.append([a_, b_])
+    GAPP = 14
+    def layout(S):
+        bp = [(Z[0][0], 0.0)]; x = 0.0; gaps = []
+        for j, (a_, b_) in enumerate(Z):
+            if j:
+                g = a_ - Z[j - 1][1]
+                x += g      # 依使用者要求：圖面一律依實際長度（不截斷），量測即實長
+                bp.append((a_, x))
+            x += b_ - a_; bp.append((b_, x))
+        return bp, gaps, x / S
+    showB = (not beam) or any(H['a'] == 1 for H in HS) or any(b[4] > vmax - .5 or b[1] < vmin + .5 for b in PB if (b[3] - b[0]) > 40)
+    hA = vmax - vmin; hB = wmax - wmin
+    S = None
+    for s_ in (10, 15, 20, 25, 30) + ((40, 50, 60, 75, 100) if paper == 'A1' else ()):
+        bp, gaps, wpap = layout(s_)
+        if Sfix and s_ != Sfix: continue
+        if wpap <= (215 if half == 'B' and DET else PW - 90) and (hA / s_ <= 60 and hB / s_ <= 55 if not half else hA / s_ <= 22 and hB / s_ <= 18): S = s_; break
+    if S is None and half: MASTER.blocks.delete_block(doc.blk.name, safe=False); return None
+    if S is None and paper != 'A1': return drawAssembly(mk, ms_, mir, {'A3': 'A2', 'A2': 'A1'}[paper])
+    if S is None: S = 100; bp, gaps, wpap = layout(S)
+    DET = [Dt for Dt in DET if Dt['kind'] != 'end' or S >= 40]   # 主圖 1:25 以上孔位太小 → 加 1:10 等放大詳圖（仍為實比例）
+    def XU(u):
+        if u <= bp[0][0]: return bp[0][1] + (u - bp[0][0])
+        for (ua_, xa_), (ub_, xb_) in zip(bp, bp[1:]):
+            if u <= ub_:
+                return xa_ if ub_ - ua_ < 1e-9 else xa_ + (u - ua_) * (xb_ - xa_) / (ub_ - ua_)
+        return bp[-1][1] + (u - bp[-1][0])
+    # ---- 零件表（右上）
+    pcnt = collections.Counter(marks[i] for i, p in enumerate(m.parts) if p.get('grp') != 'sub')
+    rows = [('編號', '名稱', '規格', '數量', '說明')]
+    rows.append((mk, ('H 型鋼梁' if beam else 'H 型鋼柱'), m.sec, '1', f'切斷長 {L:.0f}' + (f'，腹板內縮 {max(insL, insR):g}' if max(insL, insR) > 1 else '')
+                 + ''.join(f'，{endL if abs(eu[0] - m.u0) < abs(eu[1] - m.u1) else endR}上下翼板切除 {MM(eu[1] - eu[0]):.0f}' for eu, _ in (getattr(m, "cope", None) or []))))
+    seenW = {}
+    for i, (p, b) in enumerate(zip(m.parts, PB)):
+        if marks[i] in seenW: continue
+        touch = any(all(b[k] <= M[k + 3] + 1 and M[k] <= b[k + 3] + 1 for k in range(3)) for M in MB)
+        spec = weldOf(p, touch, p['pm']['t'])
+        if spec[0] == 'CJP' and not touch:
+            nb = [marks[j] for j, c in enumerate(PB) if j != i and marks[j] != marks[i] and all(b[k] <= c[k + 3] + 1 and c[k] <= b[k + 3] + 1 for k in range(3))]
+            spec = ('CJP', '', f'與 {nb[0]} 對接全滲透' if nb else '對接全滲透')
+        seenW[marks[i]] = spec
+    for mk_p in sorted(pcnt):
+        q = next(p['pm'] for p in m.parts if p['pm']['mark'] == mk_p)
+        nm = re.sub(r'\s*PL-[\d.×]+T?t?|\s*H=\d+|（一體）|（板內段.*?）', '', q['nm'].split('／')[0]).strip()
+        rows.append((mk_p, nm, f'PL-{q["t"]:g}×{q["W"]:g}×{q["H"]:g}' + ('（三角）' if q.get('tri') else ''), str(pcnt[mk_p]), weldText(seenW[mk_p])))
+    bt = collections.Counter()
+    for H in HS:
+        if '基礎錨錠' in H['info']: continue
+        bl = boltLen(H['bo'])
+        bt[(H['bn'], bl[0] if bl else H['len'])] += 1
+    for (bn, ln), n_ in sorted(bt.items()):
+        rows.append(('—', f'{bn} 螺栓組', f'L={ln:g}', str(n_), '現場鎖固（含 2 墊圈 1 螺帽）'))
+    if any('基礎錨錠' in H['info'] for H in HS): rows.append(('—', '錨栓', '詳 1F 平面圖', '—', '預埋於基礎，不隨構件'))
+    CW = [14, 26, 32, 9, 50]; TW = sum(CW); TX = XR - TW; RH_ = 4.5; TY = PH - 12
+    for r_, row in enumerate(rows):
+        yy = TY - (r_ + 1) * RH_; xx = TX
+        for c_, (w_, s_) in enumerate(zip(CW, row)):
+            ls, h_ = _fit(s_, w_ - 1.2, 2.5, 1.8)
+            txt(msp, ls[0], (xx + (w_ / 2 if r_ == 0 or c_ == 3 else 1)) * S, (yy + RH_ / 2) * S, h_ * S, TA.MIDDLE_CENTER if r_ == 0 or c_ == 3 else TA.MIDDLE_LEFT)
+            xx += w_
+        msp.add_line((TX * S, yy * S), ((TX + TW) * S, yy * S), dxfattribs={'layer': '外框' if r_ == 0 else '詳圖框'})
+    yTb = TY - len(rows) * RH_
+    rect(msp, TX * S, yTb * S, (TX + TW) * S, TY * S, '外框')
+    xx = TX
+    for w_ in CW[:-1]: xx += w_; msp.add_line((xx * S, TY * S), (xx * S, yTb * S), dxfattribs={'layer': '詳圖框'})
+    wt1 = sum(wt(b) for b in m.boxes); wtp = sum(pwt(p) for p in m.parts); qty = len(ms_); qR = len(mir[1]) if mir else 0
+    txt(msp, f'單重 {wt1 + wtp:.1f} kg（本體 {wt1:.1f}＋零件 {wtp:.1f}）　總重 {(wt1 + wtp) * (qty + qR):.1f} kg', TX * S, (yTb - 4) * S, 2.5 * S)
+    yTb -= 5
+    # ---- 左上：大字編號、數量、位置、兩端接續
+    txt(msp, f'[{mk}]', 22 * S, (PH - 21) * S, 7 * S); xq = 22 + tw(f'[{mk}]', 7) + 5
+    txt(msp, f'數量 {qty}', xq * S, (PH - 21) * S, 5 * S)
+    yH = PH - 27
+    if mir:
+        txt(msp, f'[{mir[0]}] 數量 {qR}：與本圖左右鏡像（反手件）', 22 * S, yH * S, 5 * S); yH -= 7
+    def lstr(x): return locStr(x) + (f' ▽{MM(x.yT):+.0f}' if x.kind == 'beam' else f' 柱底▽{MM(x.y0):+.0f}～柱頂▽{MM(x.y1):+.0f}')
+    locs = sorted(set(lstr(x) for x in ms_))
+    for ln_ in wrapw('位置：' + '；'.join(locs[:2]) + (f' 等共 {len(locs)} 處（詳平面圖）' if len(locs) > 2 else ''), 3.5, TX - 26, '　　　')[:2]:
+        txt(msp, ln_, 22 * S, yH * S, 3.5 * S); yH -= 5
+    a_ = 0 if (beam and m.ax == 'x') else 2 if beam else 1
+    def endBox(lo):
+        b = list(m.bb); w_ = .12
+        if lo: b[a_ + 3] = b[a_] + w_
+        else: b[a_] = b[a_ + 3] - w_
+        return b
+    nL_ = nbrMarks(endBox(True), m, .06); nR_ = nbrMarks(endBox(False), m, .06)
+    if not beam and not nL_ and any('基礎錨錠' in H['info'] for H in HS): nL_ = ['基礎（錨栓）']
+    etxt = f'{endL}接 {"、".join(nL_) or "—"}；{endR}接 {"、".join(nR_) or "—"}'
+    yTop = min(yH, yTb) - 3         # 主視圖區頂（紙面）
+    # ---- 主視圖 A
+    ox = (30 + (22 if insL > 1 else 8)) * S - XU(umin) + max(0, (330 - wpap) / 2) * S * 0
+    XA = lambda u: ox + XU(u)
+    labRows = 2 if half else 3
+    oyA = (yTop - (9 if secs else 6) - labRows * 6.0) * S - vmax
+    drawView(msp, 'A', MB, PB, HS, XA, lambda p: oyA + p, 1, None, S)
+    for g in gaps:     # 截斷線（雙折線）
+        for dx in (-1.2, 1.2):
+            x_ = ox + g + dx * S; ya_, yb_ = oyA + vmin - 2 * S, oyA + vmax + 2 * S; ym = (ya_ + yb_) / 2
+            msp.add_lwpolyline([(x_, ya_), (x_, ym - 1.6 * S), (x_ + 1.2 * S, ym - .5 * S), (x_ - 1.2 * S, ym + .5 * S), (x_, ym + 1.6 * S), (x_, yb_)], dxfattribs={'layer': '輪廓'})
+    # 水平連續尺寸：構件端、孔群（n@p=總長）、零件板邊／板中心
+    pu = [umin, umax]; spans = []
+    bodyC = [H['p'][0] for H in HS if H['own'][0] == 'B' and H['a'] != 0]
+    for c in clusters(sorted(set(round(x, 1) for x in bodyC)), 250):
+        pu += [c[0], c[-1]]
+        if len(c) >= 3:
+            ps = [round(b - a, 1) for a, b in zip(c, c[1:])]
+            if max(ps) - min(ps) < 1: spans.append((c[0], c[-1], f'{len(ps)}@{ps[0]:g}={c[-1] - c[0]:g}'))
+    for i, b in enumerate(PB):
+        if b[3] - b[0] <= 40:
+            if not (b[0] < umin + 1 or b[3] > umax - 1): pu.append(b[0])      # 板片位置一律標到左側板邊
+        elif m.parts[i]['holes'] or b[0] < umin + 1 or b[3] > umax - 1: pu += [b[0], b[3]]
+        else: pu += [b[0]]
+    pts = sorted(set(round(x, 1) for x in pu)); qq = [pts[0]]
+    for x in pts[1:]:
+        if x - qq[-1] >= 3: qq.append(x)
+    lbl = {}
+    for j in range(len(qq) - 1):
+        for a_s, b_s, s_ in spans:
+            if abs(qq[j] - a_s) < .6 and abs(qq[j + 1] - b_s) < .6: lbl[j] = s_
+    yd1 = oyA + vmin - 8 * S
+    if len(qq) > 2: dimchain(msp, [XA(x) for x in qq], yd1, True, S, labels=lbl, merge=0)
+    dimchain(msp, [XA(umin), XA(umax)], yd1 - (8 if len(qq) > 2 else 0) * S, True, S, merge=0)
+    yAbot = yd1 - (8 if len(qq) > 2 else 0) * S - 4 * S
+    dimchain(msp, [oyA + vmin, oyA + vmax], XA(umax) + 12 * S, False, S)
+    # 孔群垂直尺寸（基準＝梁頂／柱面）：每群一條，n@p 合併；端部群放構件端外側，中段群放群左側
+    vtop = vmax
+    for c in clusters([H['p'][0] for H in HS if H['a'] == 2], 250):
+        hs = [H for H in HS if H['a'] == 2 and c[0] - .1 <= H['p'][0] <= c[-1] + .1]
+        vs = sorted(set(round(H['p'][1], 1) for H in hs))
+        pv = [vtop] + vs
+        own = [H['own'] for H in hs if H['own'][0] == 'P']
+        if own: pb_ = PB[own[0][1]]; pv += [pb_[1], pb_[4]]
+        pv = sorted(set(pv)); lv = {}
+        if len(vs) >= 3:
+            ps = [round(b - a, 1) for a, b in zip(vs, vs[1:])]
+            if max(ps) - min(ps) < 1:
+                ia = pv.index(vs[0]); ib = pv.index(vs[-1])
+                if ib - ia == len(vs) - 1:
+                    pv = pv[:ia + 1] + pv[ib:]; lv = {}; lv[ia] = f'{len(ps)}@{ps[0]:g}={vs[-1] - vs[0]:g}'
+        if c[0] - umin < 300: xb_ = XA(umin) - 6 * S
+        elif umax - c[-1] < 300: xb_ = XA(umax) + 6 * S
+        else: xb_ = XA(c[0]) - 8 * S
+        dimchain(msp, [oyA + x for x in pv], xb_, False, S, ofs_pts=XA(c[0]) if xb_ < XA(c[0]) else XA(c[-1]), labels=lv, merge=0, away=1 if xb_ > XA(c[-1]) else -1)
+    # 剖切符號
+    for j, (n0, n1, pl) in enumerate(secs):
+        secMark(msp, S, XA((n0 + n1) / 2), oyA + vmax + 1 * S, oyA + vmin - 1 * S, SECLAB.get(chr(65 + j), chr(65 + j)), vdir)
+    # 引出：每接頭一條白話標籤（零件＋規格＋螺栓＋接何構件）；本體孔群另標「n-φd」方框
+    items = []
+    jc = clusters([(b[0] + b[3]) / 2 for b in PB], 250)
+    for c in jc:
+        idx = [i for i, b in enumerate(PB) if c[0] - .01 <= (b[0] + b[3]) / 2 <= c[-1] + .01 and m.parts[i].get('grp') != 'sub']
+        if not idx: continue
+        main = max(idx, key=lambda i: (len(m.parts[i]['holes']) > 0, (PB[i][3] - PB[i][0]) * (PB[i][4] - PB[i][1]) * (PB[i][5] - PB[i][2])))
+        for mk_ in sorted(set(marks[i] for i in idx)):
+            b = PB[max((i for i in idx if marks[i] == mk_), key=lambda i: PB[i][4])]
+            items.append(((XA((b[0] + b[3]) / 2), oyA + min(b[4], vmax)), mk_))
+    for c in clusters([H['p'][0] for H in HS if H['own'][0] == 'B' and H['a'] == 2], 250):
+        hs = [H for H in HS if H['own'][0] == 'B' and H['a'] == 2 and c[0] - .1 <= H['p'][0] <= c[-1] + .1]
+        top = max(hs, key=lambda H: H['p'][1])
+        items.append(((XA(top['p'][0]), oyA + top['p'][1]), f'{len(hs)}-φ{top["d"]:g}', top['d'] / 2))
+    ylast = placeLabels(msp, S, items, oyA + vmax + (9 if secs else 6) * S, 20 * S, (TX - 2 if oyA + vmax + 6 * S + labRows * 6.0 * S > yTb * S else XR) * S, 2.5, 6.0, True, labRows, -vdir if secs else 1)
+    # 現場全滲透（翼板）旗標
+    for e, ins in ():
+        if ins > 1:
+            x_ = XA(umin if e == 'L' else umax); s_ = '現場 CJP'; w_ = tw(s_, 3.0 * S) + 2 * S
+            xx = x_ - w_ - 2 * S if e == 'L' else x_ + 2 * S; yy = oyA + vmax + 1 * S
+            rect(msp, xx, yy, xx + w_, yy + 5 * S, '文字'); txt(msp, s_, xx + 1 * S, yy + 1 * S, 3.0 * S)
+    if beam: fA = f'立面（自 {sideW[1] if m.ax == "x" else sideW[0]} 側看）'; fB = '俯視（上翼板）'
+    else: fA = '側立面（自 Z- 側看）'; fB = '側立面（自 X+ 側看）'
+    vtitle(msp, S, f'{fA}　1:{S:g}', 22 * S, max(ylast + 7 * S, oyA + vmax + 6 * S + 6.0 * S) if ylast + 9 * S < yTop * S else yTop * S)
+    ye_ = yd1 - (8 if len(qq) > 2 else 0) * S
+    txt(msp, endL + ('（現場 CJP）' if insL > 1 else ''), XA(umin) - 3 * S, ye_, 3.0 * S, TA.MIDDLE_RIGHT); txt(msp, endR + ('（現場 CJP）' if insR > 1 else ''), XA(umax) + 3 * S, ye_, 3.0 * S, TA.MIDDLE_LEFT)
+    ybot = yAbot - 5 * S
+    # ---- 視圖 B
+    if showB:
+        oyB = ybot - 6 * S - wmax
+        drawView(msp, 'B', MB, PB, HS, XA, lambda p: oyB + p, 1, None, S)
+        for g in gaps:
+            for dx in (-1.2, 1.2):
+                x_ = ox + g + dx * S; ya_, yb_ = oyB + wmin - 2 * S, oyB + wmax + 2 * S; ym = (ya_ + yb_) / 2
+                msp.add_lwpolyline([(x_, ya_), (x_, ym - 1.6 * S), (x_ + 1.2 * S, ym - .5 * S), (x_ - 1.2 * S, ym + .5 * S), (x_, ym + 1.6 * S), (x_, yb_)], dxfattribs={'layer': '輪廓'})
+        msp.add_line((XA(umin) - 5 * S, oyB), (XA(umax) + 5 * S, oyB), dxfattribs={'layer': '中心線'})
+        dimchain(msp, [oyB + wmin, oyB + wmax], XA(umax) + 12 * S, False, S)
+        hb = [H for H in HS if H['a'] == 1]
+        yb2 = oyB + wmin - 8 * S
+        if hb:
+            pb = sorted(set([round(H['p'][0], 1) for H in hb] + [umin]))
+            dimchain(msp, [XA(x) for x in pb], yb2, True, S, merge=0)
+            for c in clusters([H['p'][0] for H in hb], 250):
+                hs = [H for H in hb if c[0] - .1 <= H['p'][0] <= c[-1] + .1]
+                ws = sorted(set(round(H['p'][2], 1) for H in hs))
+                dimchain(msp, [oyB + x for x in [wmin] + ws + [wmax]], XA(c[-1]) + 6 * S, False, S, ofs_pts=XA(c[-1]), merge=0)
+                hm = max(hs, key=lambda H: H['p'][2])
+                s_ = f'{len(hs)}-φ{hm["d"]:g}'; w_ = tw(s_, 3.0 * S)
+                xx, yy = XA(c[0]) - w_ - 4 * S, oyB + wmax + 2 * S
+                rect(msp, xx - .8 * S, yy - .8 * S, xx + w_ + .8 * S, yy + 3.8 * S, '引線'); txt(msp, s_, xx, yy, 3.0 * S)
+                msp.add_line((xx + w_ + .8 * S, yy + 1.5 * S), (XA(hm['p'][0]), oyB + hm['p'][2]), dxfattribs={'layer': '引線'})
+            yb2 -= 8 * S
+        vtitle(msp, S, f'{fB}　1:{S:g}', 22 * S, oyB + wmax + 7 * S)
+        ybot = yb2 - 2 * S
+    # ---- 剖面排版：主視圖下方（標題欄左側、標題欄上方），放不下才開第 2 張（只放剖面）
+    C = {'MB': MB, 'PB': PB, 'HS': HS, 'marks': marks, 'beam': beam, 'tf': tf, 'parts': m.parts}
+    def pack(regions, items):
+        placed = []
+        for (xa, ya, xb, yb) in regions:
+            y = yb
+            while items:
+                row = []; x = xa; hmax = 0
+                for Dt in list(items):
+                    wd, hd = Dt['wh']
+                    if x + wd <= xb + .1 and y - hd >= ya - .1:
+                        row.append((x, Dt)); x += wd + 2; hmax = max(hmax, hd); items.remove(Dt)
+                if not row: break
+                for x_, Dt in row: placed.append(((x_, y - hmax, Dt['wh'][0], hmax), Dt))
+                y -= hmax + 2
+        return placed
+    yfree = ybot / S - 2
+    xMR = (XA(umax) + 24 * S) / S + (tw(endR + '（現場 CJP）', 3.0) if beam else 0)
+    reg = ([(xMR, 66, XR, yTb - 2)] if XR - xMR >= 60 else []) + [(20, 12, PW - 160, yfree), (PW - 156, 66, min(XR, xMR if XR - xMR >= 60 else XR), yfree)]
+    if half == 'T': reg = ([(xMR, 3, XR, yTb - 2)] if XR - xMR >= 60 else []) + [(20, 3, XR, yfree)]
+    if half == 'B': reg = ([(xMR, 59, XR, yTb - 2)] if XR - xMR >= 60 else []) + [(20, 3, 261, yfree), (263, 59, XR, yfree)]
+    pg = None
+    for sd in [S / 2]:      # 剖面一律為主視圖比例放大兩倍（整張同一比例）
+        for Dt in DET:
+            Dt['Sd'] = sd; wd, hd, _ = detail(msp, S, 0, 0, 0, 0, Dt, C, measure=True); Dt['wh'] = (wd, hd)
+        DETq = list(DET); pg = pack(reg, DETq)
+        if not DETq: break
+    if half and (DETq or ybot / S < 3 or (half == 'B' and ybot / S < 59 and XA(umax) / S + 20 > 261)):     # 半張放不下：改用較小比例重試（≤ 1:30）
+        MASTER.blocks.delete_block(doc.blk.name, safe=False)
+        nx = [x for x in (10, 15, 20, 25, 30) if x > S]
+        return drawAssembly(mk, ms_, mir, Sfix=nx[0], half=half) if nx else None
+    if DETq and paper != 'A1':      # 同一構件的剖面全部放在同一張：放不下改大一號圖紙
+        MASTER.blocks.delete_block(doc.blk.name, safe=False)
+        return drawAssembly(mk, ms_, mir, {'A3': 'A2', 'A2': 'A1'}[paper])
+    for Dt in DETq: pg.append(((20, 14, Dt['wh'][0], Dt['wh'][1]), Dt))
+    hold = '待確認' in m.info or any('待確認' in p['info'] for p in m.parts)
+    title = f'構件組立圖　{mk}' + (f'／{mir[0]}' if mir else '') + f'　{m.sec}'
+    for (xx, yy, cw_, ch_), Dt in pg:
+        detail(msp, S, xx * S, yy * S, cw_, ch_, Dt, C)
+    if hold:
+        hx, hy = 120 * S, PH / 2 * S
+        rect(msp, hx - 4 * S, hy - 5 * S, hx + tw('HOLD／待確認，暫不加工', 12 * S) + 4 * S, hy + 17 * S, '外框')
+        txt(msp, 'HOLD／待確認，暫不加工', hx, hy, 12 * S)
+    if half: return S, wt1 + wtp, doc.blk, m.sec, title
+    frameAt(msp, S, 0, title, '', mk, size=paper)
+    doc.saveas(os.path.join(OUT, '02_構件組立圖', f'{mk}.dxf'))
+    return S, wt1 + wtp, paper
+
+
+AST = []; ASMPG = collections.Counter()
+def _pairSheet(a, b):
+    (mka, ra), (mkb, rb) = a, b; S = ra[0]; doc = newdoc(); msp = doc.modelspace()
+    for r_, dy in ((ra, 148.5), (rb, 0)):
+        msp.add_blockref(r_[2].name, (0, dy * S)).explode(); MASTER.blocks.delete_block(r_[2].name, safe=False)
+    msp.add_line((18 * S, 148.5 * S), (403 * S, 148.5 * S), dxfattribs={'layer': '外框'})
+    frameAt(msp, S, 0, f'構件組立圖　{mka}／{mkb}　{ra[3]}', '', f'{mka}＋{mkb}')
+    doc.saveas(os.path.join(OUT, '02_構件組立圖', f'{mka}＋{mkb}.dxf'))
+ASW = {}; NPAIR = 0; HT = {}; HB = {}
+for mk, ms_ in amarks:      # 短構件（≤ 6 m）試畫上、下半張
+    m0 = ms_[0]
+    if MM(m0.u1 - m0.u0) > 6000: continue
+    for hf, D_ in (('T', HT), ('B', HB)):
+        r_ = drawAssembly(mk, ms_, MIRR.get(mk), half=hf)
+        if r_: D_[mk] = r_
+PAIRS = {}; used = set()
+for a in [mk for mk, _ in amarks if mk in HT]:
+    if a in used: continue
+    for b in [mk for mk, _ in amarks if mk in HB]:
+        if b in used or b == a or HB[b][3] != HT[a][3]: continue
+        S2 = max(HT[a][0], HB[b][0])
+        ra, rb = HT[a], HB[b]
+        if ra[0] != S2: ra = drawAssembly(a, dict(amarks)[a], MIRR.get(a), Sfix=S2, half='T')
+        if ra and rb[0] != S2: rb = drawAssembly(b, dict(amarks)[b], MIRR.get(b), Sfix=S2, half='B')
+        if not (ra and rb): continue
+        PAIRS[a] = (ra, b, rb); used |= {a, b}; break
+for D_ in (HT, HB):
+    for r_ in D_.values():
+        if r_[2].name in MASTER.blocks and not any(r_[2] is p[0][2] or r_[2] is p[2][2] for p in PAIRS.values()): MASTER.blocks.delete_block(r_[2].name, safe=False)
+for mk, ms_ in amarks:
+    if mk in PAIRS:
+        ra, b, rb = PAIRS[mk]; _pairSheet((mk, ra), (b, rb)); ASW[mk] = ra[1]; ASW[b] = rb[1]; ASMPG['A3（兩支合併）'] += 1; NPAIR += 1; continue
+    if mk in used: continue
+    S, w1, npg = drawAssembly(mk, ms_, MIRR.get(mk)); ASMPG[npg] += 1; ASW[mk] = w1
+for mk, ms_ in amarks:
+    w1 = ASW[mk]
+    for mk2, ms2 in [(mk, ms_)] + ([MIRR[mk]] if mk in MIRR else []):
+        m = ms2[0]
+        AST.append([mk2, '柱' if m.kind == 'col' else '梁', m.tag, m.sec, MM(m.L), len(ms2), round(w1, 1), round(w1 * len(ms2), 1), '；'.join(sorted(set(locStr(x) for x in ms2)))])
+print('構件圖紙張', dict(ASMPG), '鏡像併圖', len(MIRR))
+
+# ======================================================================
+# 2. 零件詳圖
+# ======================================================================
+if '假想線' not in MASTER.layers: MASTER.layers.add('假想線', color=6, linetype='ACAD_ISO05W100', lineweight=13)
+def DSP(S):
+    """零件圖尺寸型式：0.5 mm 精度（dimdec=1，抑制尾零：194.0→194、193.5→193.5）"""
+    nm = f'PART05_{S:g}'
+    if nm not in MASTER.dimstyles:
+        ds = MASTER.dimstyles.duplicate_entry('SHOP', nm); ds.dxf.dimscale = S; ds.dxf.dimdec = 1; ds.dxf.dimzin = 8; ds.dxf.dimrnd = 0.5; ds.dxf.dimdsep = ord('.')
+    return nm
+def pdim(ms, pts, base, horiz, S, ref=None):
+    """零件圖連續尺寸（0.5 mm 精度）；ref＝延伸線起點（預設＝base）"""
+    pts = sorted(set(round(p, 2) for p in pts)); q = [pts[0]]
+    for p in pts[1:]:
+        if p - q[-1] >= .4: q.append(p)
+    r = base if ref is None else ref
+    for a, b in zip(q, q[1:]):
+        if horiz: d = ms.add_linear_dim(base=(a, base), p1=(a, r), p2=(b, r), angle=0, dimstyle=DSP(S), dxfattribs={'layer': '尺寸'})
+        else: d = ms.add_linear_dim(base=(base, a), p1=(r, a), p2=(r, b), angle=90, dimstyle=DSP(S), dxfattribs={'layer': '尺寸'})
+        d.render()
+    return q
+def _ltl(e, S): e.dxf.ltscale = .25 * S; return e
+def pinst(p, q):
+    """零件實例 → 零件圖座標的轉換（與 canon 相同的轉置／翻面），回傳 (f(世界點)→(x,y) mm, 板面兩軸, 板厚軸, tr)"""
+    b = p.get('ubb', p['bb']); dm = dims(b); ti = dm.index(min(dm)); ax = [i for i in range(3) if i != ti]
+    if dm[ax[0]] < dm[ax[1]]: ax = ax[::-1]
+    W, H = q['W'], q['H']
+    raw = [(MM(h['p'][ax[0]] - b[ax[0]]), MM(h['p'][ax[1]] - b[ax[1]]), holeD(h['info'])) for h in p['holes']]
+    tgt = sorted(q['hs'])
+    for tr in ((0, 1) if W == H else (0,)):
+        for fx in (0, 1):
+            for fy in (0, 1):
+                def f(x, y, tr=tr, fx=fx, fy=fy):
+                    if tr: x, y = y, x
+                    return (W - x if fx else x), (H - y if fy else y)
+                if sorted(f(x, y) + (d,) for x, y, d in raw) == tgt:
+                    return (lambda pt, f=f: f((pt[ax[0]] - b[ax[0]]) * 1000, (pt[ax[1]] - b[ax[1]]) * 1000)), ax, ti, tr
+    f0 = lambda pt: ((pt[ax[0]] - b[ax[0]]) * 1000, (pt[ax[1]] - b[ax[1]]) * 1000)
+    return f0, ax, ti, 0
+def clipEdges(p, q, F, ax):
+    """板片緊貼 H 型鋼腹板且填滿上下翼板之間 → 腹板側兩角需截角；回傳零件圖座標中需截角的角點"""
+    m = p.get('host')
+    if m is None or q['hs'] or len(getattr(m, 'boxes', [])) < 3: return []
+    web = m.boxes[2]; wd = dims(web)
+    na = wd.index(min(wd))
+    if na not in ax: return []
+    b = p['bb']; ins = m.sz[0] - 2 * m.sz[3]
+    other = ax[1] if na == ax[0] else ax[0]
+    if abs((b[other + 3] - b[other]) - ins) > .004: return []
+    if abs(b[na] - web[na + 3]) < .004: e = b[na]
+    elif abs(b[na + 3] - web[na]) < .004: e = b[na + 3]
+    else: return []
+    out = []
+    for o in (b[other], b[other + 3]):
+        pt = [0, 0, 0]; pt[na] = e; pt[other] = o; out.append(tuple(round(v, 1) for v in F(pt)))
+    return out
+CLIP = 25
+def rectsOutline(rs):
+    """數個軸向矩形聯集之外輪廓（依序頂點）"""
+    X = sorted({v for r in rs for v in (r[0], r[2])}); Y = sorted({v for r in rs for v in (r[1], r[3])})
+    cell = lambda i, j: any(r[0] <= (X[i] + X[i + 1]) / 2 <= r[2] and r[1] <= (Y[j] + Y[j + 1]) / 2 <= r[3] for r in rs)
+    E = {}
+    for i in range(len(X) - 1):
+        for j in range(len(Y) - 1):
+            if not cell(i, j): continue
+            for a, b_ in (((X[i], Y[j]), (X[i + 1], Y[j])), ((X[i + 1], Y[j]), (X[i + 1], Y[j + 1])), ((X[i + 1], Y[j + 1]), (X[i], Y[j + 1])), ((X[i], Y[j + 1]), (X[i], Y[j]))):
+                if (b_, a) in E: del E[(b_, a)]
+                else: E[(a, b_)] = 1
+    nx = {a: b_ for a, b_ in E}; st = next(iter(nx)); poly = [st]; c = nx[st]
+    while c != st: poly.append(c); c = nx[c]
+    out = []   # 去共線點
+    for k, p in enumerate(poly):
+        a, b_ = poly[k - 1], poly[(k + 1) % len(poly)]
+        if (p[0] - a[0]) * (b_[1] - p[1]) - (p[1] - a[1]) * (b_[0] - p[0]) != 0: out.append(p)
+    return out
+# ---- 零件圖（機械製圖標註，CNS 3／ISO 129-1）輔助 ----
+def DSM(S):
+    """零件圖尺寸型式：實心箭頭 2.5、字高 2.5、尺寸界線離輪廓 1、超出尺寸線 1.5；0.5 mm 精度（抑制尾零）"""
+    nm = f'PARTM_{S:g}'
+    if nm not in MASTER.dimstyles:
+        ds = MASTER.dimstyles.duplicate_entry('SHOP', nm); ds.dxf.dimscale = S; ds.dxf.dimdec = 1; ds.dxf.dimzin = 8; ds.dxf.dimrnd = 0.5
+        ds.dxf.dimdsep = ord('.'); ds.dxf.dimblk = ''; ds.dxf.dimasz = 2.5; ds.dxf.dimexo = 1; ds.dxf.dimexe = 1.5; ds.dxf.dimgap = .8; ds.dxf.dimtxt = 2.5
+    return nm
+def _pw(s, h):   # 文字寬度估計（全形 1.0h、半形 0.8h；CJK 字型之數字較寬），紙面×S 由呼叫端處理
+    return sum(h if ord(c) > 0x2e80 else .8 * h for c in s)
+def _fmt(v): v = round(v * 2) / 2; return f'{v:g}'
+def mdim(ms, p1, p2, base, horiz, S, text=None):
+    """一般線性尺寸（實心箭頭）；尺寸界線間距小於數字寬＋2 mm 時數字外移至尺寸線延長側（第二界線外）"""
+    a, b = (p1[0], p2[0]) if horiz else (p1[1], p2[1])
+    s = text if text is not None else _fmt(abs(b - a))
+    kw = dict(dimstyle=DSM(S), dxfattribs={'layer': '尺寸'})
+    if text is not None: kw['text'] = text
+    if horiz: d = ms.add_linear_dim(base=(p1[0], base), p1=p1, p2=p2, angle=0, **kw)
+    else: d = ms.add_linear_dim(base=(base, p1[1]), p1=p1, p2=p2, angle=90, **kw)
+    w = _pw(s, 2.5) * S
+    if abs(b - a) < w + 2 * S:   # 小尺寸：數字外移
+        hi = max(a, b); c = hi + 3.5 * S + w / 2
+        d.set_location((c, base + 1.8 * S) if horiz else (base - 1.8 * S, c), leader=False)
+    d.render()
+    return d
+def rundim(ms, ox, oy, vals, horiz, S, base=8):
+    """累進尺寸（ISO 129-1 重疊累進尺寸／CNS 3 累進尺寸）：原點小圓（0）＋單一尺寸線，各尺寸界線端點單向箭頭，
+    數值沿尺寸界線方向寫在尺寸線外側；相鄰數值間距不足 3.2 mm 時順移並以短折線引出。
+    horiz=True：沿板寬 X 向，畫在零件下方；False：沿板高 Y 向，畫在零件左方。回傳數字最外緣距零件之紙面距離"""
+    vs = sorted({round(v * 2) / 2 for v in vals if v > .2})
+    if not vs: return 0
+    d = base * S
+    P = (lambda a, o: (ox + a, oy - o)) if horiz else (lambda a, o: (ox - o, oy + a))
+    L = lambda a, b_, ly='尺寸': ms.add_line(a, b_, dxfattribs={'layer': ly})
+    L(P(0, d), P(vs[-1], d))
+    ms.add_circle(P(0, d), .9 * S, dxfattribs={'layer': '尺寸'})
+    rot = 90 if horiz else 0; ext = 0; prev = -1e9
+    for v in [0] + vs:
+        L(P(v, 1 * S), P(v, d + 1 * S))
+        if v: arrowhead(ms, P(v, d), P(v - 3 * S, d), S)
+        s = _fmt(v); tp = max(v, prev + 3.2 * S); prev = tp
+        if abs(tp - v) > .01: L(P(v, d + 1 * S), P(tp, d + 2.6 * S))   # 順移折線
+        o = d + (2.8 if abs(tp - v) > .01 else 1.8) * S
+        txt(ms, s, *P(tp, o), 2.5 * S, TA.MIDDLE_RIGHT, '尺寸', rot)
+        ext = max(ext, o / S + _pw(s, 2.5))
+    return ext
+def notchRects(rs, W, H):
+    """開缺口板：外接矩形扣除各矩形後之空白區（缺口），連通格合併為矩形 (x0,y0,x1,y1)"""
+    X = sorted({0, W} | {v for r in rs for v in (r[0], r[2])}); Y = sorted({0, H} | {v for r in rs for v in (r[1], r[3])})
+    emp = {(i, j) for i in range(len(X) - 1) for j in range(len(Y) - 1)
+           if not any(r[0] <= (X[i] + X[i + 1]) / 2 <= r[2] and r[1] <= (Y[j] + Y[j + 1]) / 2 <= r[3] for r in rs)}
+    out = []
+    while emp:
+        st = [emp.pop()]; grp = list(st)
+        while st:
+            i, j = st.pop()
+            for c in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+                if c in emp: emp.remove(c); st.append(c); grp.append(c)
+        out.append((X[min(i for i, _ in grp)], Y[min(j for _, j in grp)], X[max(i for i, _ in grp) + 1], Y[max(j for _, j in grp) + 1]))
+    return sorted(out)
+def holeTable(ms, x, ytop, rows, S, ng):
+    """孔座標表（原點＝左下角）：孔號｜X｜Y｜孔徑；ng 欄組並排。x, ytop 為紙面 mm"""
+    cw = [11, 17, 17, 16]; rh = 5; TW = sum(cw); per = -(-len(rows) // ng)
+    L = lambda a, b_, c, d: ms.add_line((a * S, b_ * S), (c * S, d * S), dxfattribs={'layer': '詳圖框'})
+    txt(ms, '孔座標表（原點 0＝左下角）', x * S, (ytop - 4.2) * S, 3 * S)
+    y0 = ytop - 6
+    for g in range(ng):
+        rr = rows[g * per:(g + 1) * per]
+        if not rr: break
+        gx = x + g * (TW + 3); n = len(rr) + 1
+        for k in range(n + 1): L(gx, y0 - k * rh, gx + TW, y0 - k * rh)
+        cx = gx
+        for c in [0] + cw:
+            cx += c; L(cx, y0, cx, y0 - n * rh)
+        for r_, row in enumerate([('孔號', 'X', 'Y', '孔徑')] + rr):
+            cx = gx
+            for c, s in zip(cw, row):
+                txt(ms, s, (cx + c / 2) * S, (y0 - r_ * rh - rh / 2) * S, 2.5 * S, TA.MIDDLE_CENTER); cx += c
+def tableSize(n, ng):
+    per = -(-n // ng); return max(ng * 61 + (ng - 1) * 3, _pw('孔座標表（原點 0＝左下角）', 3) + 2), 6 + (per + 1) * 5
+def partInfo(q):
+    W, H = q['W'], q['H']
+    insts = [p for p in parts if p.get('pm') is q and p.get('grp') != 'sub']
+    corners = []
+    for p in insts:
+        F, ax, ti, tr = pinst(p, q); corners = clipEdges(p, q, F, ax)
+        if corners: break
+    cs = float(math.floor(min(CLIP, W / 4, H / 4)))
+    poly = []
+    for (cx_, cy_) in [(0, 0), (W, 0), (W, H), (0, H)]:
+        if any(abs(cx_ - a) < 1 and abs(cy_ - b_) < 1 for a, b_ in corners):
+            sx = 1 if cx_ == 0 else -1; sy = 1 if cy_ == 0 else -1
+            pa = (cx_, cy_ + sy * cs); pb = (cx_ + sx * cs, cy_)
+            poly += [pa, pb] if (cx_, cy_) in ((0, 0), (W, H)) else [pb, pa]
+        else: poly.append((cx_, cy_))
+    if len(q['rects']) > 1: poly = rectsOutline(q['rects'])
+    if q.get('tri'):   # 柱腳加勁板：x＝高度（0＝座板），y＝離柱面距離（0＝柱面）
+        poly = ([(0, cs), (cs, 0)] if corners else [(0, 0)]) + [(W, 0), (25, H), (0, H)]
+    return poly, corners, cs
+def drawPart(msp, q, S, ox, oy):
+    W, H, T = q['W'], q['H'], q['t']
+    insts = [p for p in parts if p.get('pm') is q and p.get('grp') != 'sub']
+    poly, corners, cs = partInfo(q)
+    notch = notchRects(q['rects'], W, H) if len(q['rects']) > 1 else []
+    msp.add_lwpolyline([(ox + x, oy + y) for x, y in poly], close=True, dxfattribs={'layer': '輪廓'})
+    if corners:   # 截角標註「2-C25」（CNS 3：45° 去角以 C 表示），引線箭頭指截角線中點，折線水平朝外
+        ck = sorted(corners, key=lambda c: (c[0] < 1, c[1] < 1))[0]
+        sx = 1 if ck[0] < 1 else -1; sy = 1 if ck[1] < 1 else -1
+        tip = (ox + ck[0] + sx * cs / 2, oy + ck[1] + sy * cs / 2)
+        p1 = (tip[0] - sx * 3.5 * S, tip[1] - sy * 3.5 * S)
+        s = (f'{len(corners)}-' if len(corners) > 1 else '') + f'C{cs:g}'; w = (_pw(s, 2.5) + 1.5) * S
+        p2 = (p1[0] - sx * w, p1[1])
+        msp.add_line(tip, p1, dxfattribs={'layer': '引線'}); msp.add_line(p1, p2, dxfattribs={'layer': '引線'}); arrowhead(msp, tip, p1, S)
+        txt(msp, s, (p1[0] + p2[0]) / 2, p1[1] + .8 * S, 2.5 * S, TA.BOTTOM_CENTER)
+    # 孔：中心線十字（四臂自圓心向外，超出孔緣 2 mm；小孔用細實線）
+    hs = sorted(q['hs'], key=lambda h: (round(h[1], 1), h[0]))
+    for x, y, d in hs:
+        msp.add_circle((ox + x, oy + y), d / 2, dxfattribs={'layer': '孔'})
+        r = d / 2 + 2 * S
+        for ux, uy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            e = msp.add_line((ox + x, oy + y), (ox + x + ux * r, oy + y + uy * r), dxfattribs={'layer': '中心線'})
+            if d / S < 8: e.dxf.linetype = 'CONTINUOUS'
+            else: _ltl(e, S)
+    useTab = len(hs) >= 8
+    # 尺寸：以左下角為基準之累進尺寸（孔 ≥ 8 時孔位改列孔座標表，圖上只標孔號）；總長總寬放最外層
+    xs = [x for x, y, d in hs] if not useTab else []; ys = [y for x, y, d in hs] if not useTab else []
+    if q.get('tri'): xs.append(25.0)
+    for x0, y0, x1, y1 in notch:   # 缺口角點位置
+        xs += [v for v in (x0, x1) if 0.2 < v < W - .2]; ys += [v for v in (y0, y1) if 0.2 < v < H - .2]
+    eb = rundim(msp, ox, oy, xs, True, S); el = rundim(msp, ox, oy, ys, False, S)
+    ob = eb + 6.5 if eb else 10; ol = el + 6.5 if el else 10
+    mdim(msp, (ox, oy), (ox + W, oy), oy - ob * S, True, S)
+    mdim(msp, (ox, oy), (ox, oy + H), ox - ol * S, False, S)
+    for x0, y0, x1, y1 in notch:   # 缺口大小（長×寬，參考值；位置已由累進尺寸標定），寫在缺口空白區內，放不下則引出
+        s = f'缺口 {_fmt(x1 - x0)}×{_fmt(y1 - y0)}'; w = _pw(s, 2.5) * S
+        cx_, cy_ = ox + (x0 + x1) / 2, oy + (y0 + y1) / 2
+        if w + 2 * S <= x1 - x0 and 4 * S <= y1 - y0:   # 靠缺口開口側書寫，避開孔徑引線
+            if x1 > W - .2: txt(msp, s, ox + x1 - 1.5 * S, cy_, 2.5 * S, TA.MIDDLE_RIGHT, '尺寸')
+            elif x0 < .2: txt(msp, s, ox + x0 + 1.5 * S, cy_, 2.5 * S, TA.MIDDLE_LEFT, '尺寸')
+            else: txt(msp, s, cx_, cy_, 2.5 * S, TA.MIDDLE_CENTER, '尺寸')
+            continue
+        up = y1 > H - .2; rt = x1 > W - .2
+        if up: p1 = (cx_, oy + H + 3 * S); sg = -1 if rt else 1   # 上緣缺口：引線垂直向上（不跨越輪廓），折線朝零件內側（避開右側視圖）
+        else: p1 = (cx_ + (6 * S if rt else -6 * S), cy_ + 6 * S); sg = 1 if rt else -1
+        msp.add_line((cx_, cy_), p1, dxfattribs={'layer': '引線'}); msp.add_circle((cx_, cy_), .5 * S, dxfattribs={'layer': '引線'})
+        dx_ = sg * (w + 1 * S)
+        msp.add_line(p1, (p1[0] + dx_, p1[1]), dxfattribs={'layer': '引線'})
+        txt(msp, s, p1[0] + dx_ / 2, p1[1] + .8 * S, 2.5 * S, TA.BOTTOM_CENTER, '尺寸')
+    # 孔號（孔座標表用）＋原點記號
+    if useTab:
+        msp.add_circle((ox, oy), 1.2 * S, dxfattribs={'layer': '尺寸'}); txt(msp, '0', ox - 1.6 * S, oy - 1.6 * S, 2.5 * S, TA.TOP_RIGHT, '尺寸')
+        for k, (x, y, d) in enumerate(hs):
+            o = d / 2 * .72 + .6 * S; s = f'H{k + 1}'
+            if x + o + _pw(s, 2.5) * S > W - 1 * S: txt(msp, s, ox + x - o, oy + y + o, 2.5 * S, TA.BOTTOM_RIGHT)   # 近右緣：寫在左上
+            else: txt(msp, s, ox + x + o, oy + y + o, 2.5 * S, TA.BOTTOM_LEFT)
+    # 孔徑標註「n-φd 貫穿」：每種孔徑一處，引線箭頭止於孔緣（指向圓心），水平折線上寫字
+    for k, (dd, n_) in enumerate(sorted(collections.Counter(d for *_, d in hs).items())):
+        x, y, d = max((h for h in hs if h[2] == dd), key=lambda h: (h[1], -h[0]))
+        s = f'{n_}-φ{dd:g} 貫穿'; w = (_pw(s, 2.5) + 1.5) * S
+        p1 = (ox + x - 6 * S, oy + H + (5 + 5.5 * k) * S); c = (ox + x, oy + y)
+        L_ = math.hypot(p1[0] - c[0], p1[1] - c[1]); tip = (c[0] + (p1[0] - c[0]) / L_ * d / 2, c[1] + (p1[1] - c[1]) / L_ * d / 2)
+        msp.add_line(tip, p1, dxfattribs={'layer': '引線'}); arrowhead(msp, tip, p1, S)
+        msp.add_line(p1, (p1[0] - w, p1[1]), dxfattribs={'layer': '引線'})
+        txt(msp, s, p1[0] - w / 2, p1[1] + .8 * S, 2.5 * S, TA.BOTTOM_CENTER)
+    # 右側視圖（第三角法：置於正視圖右方、同高對齊）：板厚 t、孔以隱藏線表示貫穿並畫中心線
+    sx0 = ox + W + 25 * S; tt = max(T, .5)
+    rect(msp, sx0, oy, sx0 + tt, oy + H)
+    for x, y, d in hs:
+        for o in (-d / 2, d / 2):
+            msp.add_line((sx0, oy + y + o), (sx0 + T, oy + y + o), dxfattribs={'layer': '隱藏線'})
+        _ltl(msp.add_line((sx0 - 3 * S, oy + y), (sx0 + T + 3 * S, oy + y), dxfattribs={'layer': '中心線'}), S)
+    mdim(msp, (sx0, oy + H), (sx0 + T, oy + H), oy + H + 7 * S, True, S, f't={T:g}')
+    txt(msp, '右側視圖', sx0 + tt / 2, oy - 4 * S, 3 * S, TA.TOP_CENTER)
+    # 方向：焊於柱頂／柱底之水平板 → 以假想線畫柱斷面輪廓，並註明柱翼方向；不同安裝方向分列
+    ori = collections.defaultdict(list); outl = {}
+    for p in insts:
+        m = p.get('host')
+        if m is None or m.kind != 'col' or not hasattr(m, 'mark'): continue
+        F, ax, ti, tr = pinst(p, q)
+        if ti != 1 or not (p['bb'][0] <= m.x <= p['bb'][3] and p['bb'][2] <= m.z <= p['bb'][5]): continue   # 只限柱頂／柱底板（板面涵蓋柱心）
+        fa = 2 if m.rot else 0   # 柱翼長向（世界軸）
+        la = (0 if fa == ax[0] else 1) ^ (1 if tr else 0)
+        ori[la].append(getattr(m, 'mark', '?'))
+        if la not in outl:
+            outl[la] = [[F([bx[0], 0, bx[2]]), F([bx[3], 0, bx[2]]), F([bx[3], 0, bx[5]]), F([bx[0], 0, bx[5]])] for bx in m.boxes]
+    dirl = []
+    if ori:
+        la0 = max(ori, key=lambda k: len(ori[k]))
+        for poly_ in outl[la0]:
+            _ltl(msp.add_lwpolyline([(ox + x, oy + y) for x, y in poly_], close=True, dxfattribs={'layer': '假想線'}), S)
+        for la in sorted(ori, key=lambda k: k != la0):
+            mk_ = '、'.join(f'{k}×{v}' for k, v in sorted(collections.Counter(ori[la]).items()))
+            if len(ori) == 1: dirl.append(f'方向：柱翼平行圖面{"水平" if la == 0 else "垂直"}向（如圖假想線）'); continue
+            dirl += wrap(f'方向：柱翼平行圖面{"水平" if la == 0 else "垂直"}向（' + ('如圖' if la == la0 else '圖示旋轉 90° 安裝') + f'）：{mk_}', 52)
+        dirl.append('假想線＝柱斷面輪廓（安裝定位參考，非切割線）')
+    elif insts and insts[0].get('host') is not None and q['hs']:
+        dirl.append('方向：孔位以圖示為準，翻面使用時孔位鏡射對稱')
+    hc = collections.Counter(d for *_, d in q['hs'])
+    items = [f'{k}×{v}' for k, v in sorted(q['used'].items())]
+    if not items: used = ['用於：散件（現場安裝）']
+    else:
+        used = wrap('用於：' + '、'.join(items), 52)
+        if len(used) > 5:
+            n0 = 0; acc = ''
+            for it in items:
+                if len(wrap('用於（詳材料表）：' + acc + it + '、', 52)) > 4: break
+                acc += it + '、'; n0 += 1
+            used = wrap(f'用於（詳材料表）：{acc.rstrip("、")} 等 {len(items)} 種構件', 52)
+    wt1 = T * q['A'] * 1e-9 * RHO
+    extra = used + dirl + ([f'截角：腹板側 {len(corners)} 處 C{cs:g}（避開 H 型鋼圓角／焊道）'] if corners else []) + \
+            ['鑽孔：' + ('、'.join(f'{v}-φ{k:g} 貫穿' for k, v in sorted(hc.items())) if hc else '無'), f'單重 {wt1:.2f} kg　總重 {wt1 * q["n"]:.1f} kg']
+    if '全滲透焊背墊' in q['info']: extra.append('用途：梁翼板現場全滲透開槽焊之背墊板（坡口依 S3-05 詳04）')
+    # 孔座標表：在圖框內找不與正視圖／側視圖／標題欄／附註重疊的位置（紙面 mm），優先放在側視圖右方
+    if useTab:
+        rows = [(f'H{k + 1}', _fmt(x), _fmt(y), f'φ{d:g}') for k, (x, y, d) in enumerate(hs)]
+        holeTable(msp, (sx0 + tt) / S + 14, (oy + H) / S + 6, rows, S, 2 if len(rows) > 12 else 1)
+    if False:
+        occ = [(ox / S - ol - 6, oy / S - ob - 4, ox / S + W / S + 4, 285), (sx0 / S - 10, oy / S - 10, sx0 / S + tt / S + 12, 285),
+               (211, 8, 405, 64 + (len(extra) - 1) * 4.2 + 4), (16, 8, 211, 35)]
+        best = None
+        for ng in (1, 2, 3):
+            tw_, th_ = tableSize(len(rows), ng)
+            for yt in range(282, 30, -2):
+                for xl in range(20, 404 - tw_, 2):
+                    bx = (xl, yt - th_, xl + tw_, yt)
+                    if bx[1] < 11: continue
+                    if all(bx[2] <= o[0] or bx[0] >= o[2] or bx[3] <= o[1] or bx[1] >= o[3] for o in occ): best = (xl, yt, ng); break
+                if best: break
+            if best: break
+        if best: holeTable(msp, best[0], best[1], rows, S, best[2])
+    return extra
+
+# ---- 零件：矩形無孔板免繪（列零件總表即可下料）；其餘依比例分組、多片合排於 A3
+NODRAW = [q for q in plist if len(q['rects']) == 1 and not q['hs'] and not q.get('tri')]
+DRAW = [q for q in plist if q not in NODRAW]
+PSHEET = {}
+def _partCell(q, S):
+    tmp = MASTER.blocks.new(f'_PTMP{q["mark"]}')
+    extra = drawPart(tmp, q, S, 0, 0)
+    e = _bbox.extents(tmp); MASTER.blocks.delete_block(tmp.name, safe=False)
+    cap = [f'{re.sub(r"\s*PL-[\d.×]+T?t?", "", q["nm"].split("／")[0])}　PL-{q["t"]:g}×{q["W"]:g}×{q["H"]:g}　數量 {q["n"]} 片'] + [x for x in extra if not x.startswith('單重')]
+    capL = []
+    for c_ in cap: capL += wrapw(c_, 3.0, 110, '　')
+    w = max((e.extmax.x - e.extmin.x) / S, 90) + 6; h = (e.extmax.y - e.extmin.y) / S + 10 + 4.4 * len(capL) + 6
+    return {'q': q, 'S': S, 'e': e, 'w': w, 'h': h, 'cap': capL}
+from ezdxf import bbox as _bbox
+cells = []
+for q in DRAW:
+    S0 = min(pickScale(q['W'], q['H'], 117, 200), pickScale(q['W'], q['H'], 300, 140))
+    S0 = 5    # 零件圖統一 1:5（實比例，可量測）
+    cells.append(_partCell(q, S0))
+pn = 0
+for S in sorted(set(c['S'] for c in cells)):
+    todo = [c for c in cells if c['S'] == S]
+    while todo:
+        placed = []
+        for (xa, ya, xb, yb) in [(20, 66, 403, 285), (20, 12, 260, 64)]:
+            y = yb
+            while True:
+                row = []; x = xa; hmax = 0
+                for c in list(todo):
+                    if x + c['w'] <= xb + .1 and y - c['h'] >= ya - .1:
+                        row.append((x, c)); x += c['w'] + 4; hmax = max(hmax, c['h']); todo.remove(c)
+                if not row: break
+                for x_, c in row: placed.append((x_, y, c))
+                y -= hmax + 4
+        if not placed:
+            c = todo.pop(0); placed = [(20, 285, c)]
+        pn += 1; nm = f'PD-{pn:02d}'
+        doc = newdoc(); msp = doc.modelspace()
+        for x_, y_, c in placed:
+            q = c['q']; e = c['e']
+            yc = y_ - 3 - 6
+            txt(msp, q['mark'], (x_ + 1) * S, yc * S, 6 * S)
+            for k, l_ in enumerate(c['cap']): txt(msp, l_, (x_ + 1) * S, (yc - 5 - 4.4 * k) * S, 3.0 * S)
+            ytop = yc - 5 - 4.4 * len(c['cap']) - 2
+            ox = (x_ + 3) * S - e.extmin.x; oy = ytop * S - e.extmax.y
+            drawPart(msp, q, S, ox, oy)
+            rect(msp, x_ * S, (y_ - c['h']) * S, (x_ + c['w']) * S, y_ * S, '詳圖框')
+            PSHEET[q['mark']] = nm
+        ms_ = '、'.join(c['q']['mark'] for *_, c in placed)
+        frameAt(msp, S, 0, f'零件詳圖　{ms_}', '', nm)
+        doc.saveas(os.path.join(OUT, '03_零件詳圖', f'{nm}.dxf'))
+# ---- 零件總表（下料清單）
+doc = newdoc(); msp = doc.modelspace(); S = 1
+rows = [('編號', '名稱', '規格（mm）', '數量', '單重 kg', '總重 kg', '截角', '詳圖')]
+tot = 0
+for q in plist:
+    poly, corners, cs = partInfo(q); wt1 = q['t'] * q['A'] * 1e-9 * RHO; tot += wt1 * q['n']
+    rows.append((q['mark'], re.sub(r'\s*PL-[\d.×]+T?t?|\s*H=\d+', '', q['nm'].split('／')[0]), f'PL-{q["t"]:g}×{q["W"]:g}×{q["H"]:g}' + ('（缺口）' if len(q['rects']) > 1 else ''),
+                 q['n'], f'{wt1:.2f}', f'{wt1 * q["n"]:.1f}', (f'{len(corners)}-C{cs:g}' if corners else '—'),
+                 f'#PG:{PSHEET[q["mark"]]}#' if q['mark'] in PSHEET else '免繪（矩形無孔）'))
+CWp = [16, 62, 46, 12, 17, 18, 16, 36]; rh = min(4.6, 250 / len(rows)); tx = 22; ty = 280
+txt(msp, '零件總表（下料清單）　材質 SN400B　合計 %.0f kg' % tot, tx, ty + 2, 4.5)
+for k, row in enumerate(rows):
+    yy = ty - (k + 1) * rh; xx = tx
+    for ci, (c, s_) in enumerate(zip(CWp, row)):
+        ls, h_ = _fit(str(s_), c - 1.5, 2.8, 1.8)
+        txt(msp, ls[0], xx + (c / 2 if k == 0 or ci in (3, 4, 5, 6) else .8), yy + rh / 2, h_, TA.MIDDLE_CENTER if k == 0 or ci in (3, 4, 5, 6) else TA.MIDDLE_LEFT)
+        xx += c
+    msp.add_line((tx, yy), (tx + sum(CWp), yy), dxfattribs={'layer': '外框' if k == 0 else '詳圖框'})
+yb = ty - len(rows) * rh; xx = tx
+for c in CWp[:-1]: xx += c; msp.add_line((xx, ty), (xx, yb), dxfattribs={'layer': '詳圖框'})
+rect(msp, tx, yb, tx + sum(CWp), ty, '外框')
+for k, s_ in enumerate(['註：1.「免繪」＝矩形、無孔之板，依規格尺寸下料即可（截角依本表）。',
+                        '　　2.孔位公差 ±0.5 mm；未註公差依 CNS 4018（ISO 2768-m）。',
+                        '　　3.另附 1:1 NC 下料檔（零件NC下料.dxf），僅外形與孔，不含尺寸。']):
+    txt(msp, s_, 22, yb - 6 - 4.6 * k, 3.0)
+frameAt(msp, 1, 0, '零件總表（下料清單）', '', 'PL-00')
+doc.saveas(os.path.join(OUT, '03_零件詳圖', 'PL-00.dxf'))
+# ---- 1:1 NC 下料檔（另檔，不屬圖面）
+NC = ezdxf.new('R2010'); nms = NC.modelspace()
+for nm_, col in (('CUT', 7), ('HOLE', 3), ('MARK', 2)): NC.layers.add(nm_, color=col)
+xx = yy = 0; rowh = 0
+for q in plist:
+    poly, corners, cs = partInfo(q)
+    if xx + q['W'] > 6000: xx = 0; yy -= rowh + 150; rowh = 0
+    nms.add_lwpolyline([(xx + x, yy - q['H'] + y) for x, y in poly], close=True, dxfattribs={'layer': 'CUT'})
+    for x, y, d in q['hs']: nms.add_circle((xx + x, yy - q['H'] + y), d / 2, dxfattribs={'layer': 'HOLE'})
+    nms.add_text(f'{q["mark"]} t{q["t"]:g} ×{q["n"]}', height=25, dxfattribs={'layer': 'MARK'}).set_placement((xx, yy + 15))
+    xx += q['W'] + 150; rowh = max(rowh, q['H'] + 60)
+NC.saveas(os.path.join(OUT, '零件NC下料.dxf'))
+print('零件圖', pn, '張＋總表 1 張；免繪', len(NODRAW), '種')
+
+# ======================================================================
+# 3. 各層平面圖
+# ======================================================================
+PLANS = []
+SHEETS = []; cmAll = {}
+for fi, f in enumerate(FL):
+    bm0 = [m for m in mems if m.kind == 'beam' and m.fl == fi]
+    cm0 = [m for m in mems if m.kind == 'col' and (m.fl == fi or m.y0 + .3 < f['y'] < m.y1 - .3 or (m.y0 < f['y'] - .6 and f['y'] - 1.2 <= m.y1 <= f['y'] + .3))]   # 本層起、貫穿本層或柱頂止於本層梁下之柱
+    _u = {}
+    for m in sorted(cm0, key=lambda m: m.y0): _u.setdefault((round(m.x, 3), round(m.z, 3)), m)
+    cmAll[fi] = cm0; cm0 = list(_u.values())   # 續接上下段只標下段（平面圖上同一柱位）；遮蔽判斷用全部柱段
+    if not bm0 and not cm0: continue
+    top0 = round(f['y'] - .15, 3)
+    main = [m for m in bm0 if abs(m.yT - top0) <= .7]
+    SHEETS.append((fi, f, main, cm0, [m for m in bm0 if m not in main], top0))
+sub_n = collections.Counter()
+def _ovr(a, b, pad=0):
+    return a[0] - pad < b[2] and b[0] - pad < a[2] and a[1] - pad < b[3] and b[1] - pad < a[3]
+def _tw(s, h):   # 文字寬度估計（TTF：全形≈1.4h、半形≈0.85h）
+    return _fw(s, h)
+NSHEET = len(SHEETS)
+# 平面圖版面（出圖 mm）：平面區 x 47～202、y 30～259；上方/左方由內而外：分段尺寸（距平面 5/7）→ 總尺寸（再外 7）→ 軸線球（φ8，字高 3.5）
+#   右欄：圖例（左上）、指北針（右上）、梁/柱斷面表（y≦255）、註（標題欄上方）；圖名＋比例置平面下方中央加雙底線
+PL_L, PL_R, PL_T, PL_B = 47, 300, 378, 42      # A2 版面：平面區
+GB_R, GB_TH = 5.5, 5            # 軸線球半徑、編號字高
+TH_LAB = 3.5                    # 構件編號字高
+RC = 318                        # 右欄起點
+def _gdim(msp, vals, base, horiz, S, ref=None):
+    """平面圖連續尺寸（整數 mm，SHOP 型式）；ref＝延伸線起點"""
+    vals = sorted(vals); r = base if ref is None else ref
+    for a, b in zip(vals, vals[1:]):
+        if b - a < 1e-6: continue
+        if horiz: d = msp.add_linear_dim(base=(a, base), p1=(a, r), p2=(b, r), angle=0, dimstyle=DS(S), dxfattribs={'layer': '尺寸'})
+        else: d = msp.add_linear_dim(base=(base, a), p1=(r, a), p2=(r, b), angle=90, dimstyle=DS(S), dxfattribs={'layer': '尺寸'})
+        d.render()
+for si, (fi, f, bm, cm, pbm, flTop) in enumerate(SHEETS):
+    part = ''; sid = f'S-{fi:02d}'
+    doc = newdoc(); msp = doc.modelspace()
+    bx = [b for m in bm + cm + pbm for b in m.boxes]
+    px0 = min([GX[0][1]] + [b[0] for b in bx]); px1 = max([GX[-1][1]] + [b[3] for b in bx])
+    pz0 = min([GZ[0][1]] + [b[2] for b in bx]); pz1 = max([GZ[-1][1]] + [b[5] for b in bx])
+    S = next((s_ for s_ in (50, 60, 75, 100) if (px1 - px0) * 1000 / s_ <= PL_R - PL_L and (pz1 - pz0) * 1000 / s_ <= PL_T - PL_B), 150)
+    X = lambda x: PL_L * S + (x - px0) * 1000
+    Y = lambda z: PL_T * S - (z - pz0) * 1000
+    th = TH_LAB * S
+    OCC = []   # 已佔用矩形（圖面座標）
+    def occ(r): OCC.append(r)
+    def free(r, skip=()):
+        return not any(_ovr(r, o) for i, o in enumerate(OCC) if i not in skip)
+    def pick(cands, skip=(), mg=.4):   # 第一個無衝突位置；全部衝突時取重疊面積最小者（不讓標籤落在預設位置硬壓）
+        for c in cands:
+            if not any(_ovr(c[0], o, mg * S) for i, o in enumerate(OCC) if i not in skip): return c
+        def ar(r):
+            return sum(max(0, min(r[2], o[2]) - max(r[0], o[0])) * max(0, min(r[3], o[3]) - max(r[1], o[1])) for i, o in enumerate(OCC) if i not in skip)
+        return min(cands, key=lambda c: ar(c[0]))
+    # ---- 軸線：上方／左方軸線球＋兩道尺寸（分段、總長）；遠端延伸 4 mm 止
+    GOCC = {}   # 軸線佔位索引（偏軸尺寸由該軸線起算，不算衝突）
+    ySeg, yTot, yBub = (PL_T + 5) * S, (PL_T + 12) * S, (PL_T + 23.5) * S
+    xSeg, xTot, xBub = (PL_L - 7) * S, (PL_L - 14) * S, (PL_L - 25) * S
+    for lab, g in GX:
+        msp.add_line((X(g), yBub - GB_R * S), (X(g), Y(pz1) - 4 * S), dxfattribs={'layer': '軸線'})
+        msp.add_circle((X(g), yBub), GB_R * S, dxfattribs={'layer': '軸線'}); txt(msp, lab, X(g), yBub, GB_TH * S, TA.MIDDLE_CENTER)
+        GOCC[lab] = len(OCC); occ((X(g) - .4 * S, Y(pz1) - 4 * S, X(g) + .4 * S, yBub))
+    for lab, g in GZ:
+        msp.add_line((xBub + GB_R * S, Y(g)), (X(px1) + 4 * S, Y(g)), dxfattribs={'layer': '軸線'})
+        msp.add_circle((xBub, Y(g)), GB_R * S, dxfattribs={'layer': '軸線'}); txt(msp, lab, xBub, Y(g), GB_TH * S, TA.MIDDLE_CENTER)
+        GOCC[lab] = len(OCC); occ((xBub, Y(g) - .4 * S, X(px1) + 4 * S, Y(g) + .4 * S))
+    gx_ = [X(g) for _, g in GX]; gz_ = [Y(g) for _, g in GZ]
+    _gdim(msp, gx_, ySeg, True, S); _gdim(msp, [gx_[0], gx_[-1]], yTot, True, S)
+    _gdim(msp, gz_, xSeg, False, S); _gdim(msp, [gz_[0], gz_[-1]], xTot, False, S)
+    occ((PL_L * S, (PL_T + 3.9) * S, X(px1) + 4 * S, yBub)); occ((xBub - GB_R * S, Y(pz1), (PL_L - 3.9) * S, PL_T * S))
+    # ---- 柱（先佔位）
+    for m in cm:     # 柱：依實際 H 斷面畫外形線（翼板、腹板實際厚度），不塗實
+        rs = [(round(min(X(b[0]), X(b[3])), 3), round(min(Y(b[2]), Y(b[5])), 3), round(max(X(b[0]), X(b[3])), 3), round(max(Y(b[2]), Y(b[5])), 3)) for b in m.boxes]
+        for loop in rectsLoops(rs): msp.add_lwpolyline(loop, close=True, dxfattribs={'layer': '輪廓'})
+        occ((X(m.bb[0]) - .5 * S, Y(m.bb[5]) - .5 * S, X(m.bb[3]) + .5 * S, Y(m.bb[2]) + .5 * S))
+        for p in m.parts:
+            if p['nm'].startswith(('柱座板', '梁上柱座板')) and m.fl == fi:      # 柱底板只畫於柱起始樓層
+                b = p['bb']; rect(msp, X(b[0]), Y(b[2]), X(b[3]), Y(b[5]), '零件')
+    # ---- 梁：輪廓、中心線、剛接符號（等腰實心三角 3.5×3.2 mm，底邊貼梁端、尖端指向跨內；佔位＝梁帶）
+    band0 = len(OCC); RIG = 0
+    TL, TB = 3.5 * S, 1.6 * S
+    for m in bm + pbm:
+        d, bw, tw, tf = m.sz; LY = '輪廓' if m in bm else '局部梁'
+        if m.ax == 'x':
+            for o in (-bw / 2, bw / 2): msp.add_line((X(m.u0), Y(m.pc + o)), (X(m.u1), Y(m.pc + o)), dxfattribs={'layer': LY})
+            for u_ in (m.u0, m.u1): msp.add_line((X(u_), Y(m.pc - bw / 2)), (X(u_), Y(m.pc + bw / 2)), dxfattribs={'layer': LY})   # 梁端線（翼板端，與柱面／主梁翼板邊相距 10）
+            for o in (-tw / 2, tw / 2): msp.add_line((X(m.u0w), Y(m.pc + o)), (X(m.u1w), Y(m.pc + o)), dxfattribs={'layer': '隱藏線'})   # 腹板（在上翼板下＝虛線）
+            occ((X(m.u0), Y(m.pc + bw / 2), X(m.u1), Y(m.pc - bw / 2)))
+        else:
+            for o in (-bw / 2, bw / 2): msp.add_line((X(m.pc + o), Y(m.u0)), (X(m.pc + o), Y(m.u1)), dxfattribs={'layer': LY})
+            for u_ in (m.u0, m.u1): msp.add_line((X(m.pc - bw / 2), Y(u_)), (X(m.pc + bw / 2), Y(u_)), dxfattribs={'layer': LY})   # 梁端線
+            for o in (-tw / 2, tw / 2): msp.add_line((X(m.pc + o), Y(m.u0w)), (X(m.pc + o), Y(m.u1w)), dxfattribs={'layer': '隱藏線'})   # 腹板
+            occ((X(m.pc - bw / 2), Y(m.u1), X(m.pc + bw / 2), Y(m.u0)))
+    # ---- 接合板位置（俯視投影，零件圖層）：梁所帶零件＋柱於本層梁深範圍內之接合板；一體板畫聯集外形；柱斷面內之隔板不畫
+    pls = [p for m in bm + pbm for p in m.parts if not p['nm'].startswith(('柱座板', '梁上柱座板'))]
+    for m in mems:
+        if m.kind != 'col': continue
+        for p in m.parts:
+            b = p['bb']
+            if p['nm'].startswith(('柱座板', '梁上柱座板')): continue
+            if m not in cmAll[fi]: continue
+            if not (b[4] > flTop - .75 and b[1] < flTop + .05): continue      # 本層樓板下梁深範圍內（柱內加勁板、剪力板、柱腳加勁板等）
+            pls.append(p)
+    # 板厚依實際畫兩條線；出圖小於 0.5 mm 者加厚至 0.5 mm（示意），可見者實線、被上方梁翼板／柱遮蔽者虛線
+    tmin = 0.0   # 依真實板厚（量測即實尺寸）
+    def _thk(b):
+        x0, z0, x1, z1 = b[0], b[2], b[3], b[5]
+        if x1 - x0 < tmin: c = (x0 + x1) / 2; x0, x1 = c - tmin / 2, c + tmin / 2
+        if z1 - z0 < tmin: c = (z0 + z1) / 2; z0, z1 = c - tmin / 2, c + tmin / 2
+        return x0, z0, x1, z1
+    cov = [(X(b[0]), Y(b[5]), X(b[3]), Y(b[2]), b[4]) for m in bm + pbm + cmAll[fi] for b in m.boxes]   # 含上段柱
+    pg = collections.defaultdict(list); ptop = {}
+    for p in pls:
+        b = p['bb']; k = id(p['main']) if p.get('grp') == 'sub' else id(p)
+        x0, z0, x1, z1 = _thk(b)
+        pg[k].append((round(X(x0), 3), round(Y(z1), 3), round(X(x1), 3), round(Y(z0), 3)))
+        ptop[k] = max(ptop.get(k, -1e9), b[4])
+    def _covered(px, py, yt):
+        return any(c[0] + 1e-6 < px < c[2] - 1e-6 and c[1] + 1e-6 < py < c[3] - 1e-6 for c in _CV)
+    NPL = 0
+    cfp = [(X(c.bb[0]), Y(c.bb[5]), X(c.bb[3]), Y(c.bb[2])) for c in cmAll[fi]]
+    for k, rs in pg.items():
+        yt = ptop[k]; cv = [c for c in cov if c[4] > yt + .002]
+        if all(any(f_[0] - 1 <= r_[0] and r_[2] <= f_[2] + 1 and f_[1] - 1 <= r_[1] and r_[3] <= f_[3] + 1 for f_ in cfp) for r_ in rs):
+            cv = cv + [(f_[0] - 1, f_[1] - 1, f_[2] + 1, f_[3] + 1, 1e9) for f_ in cfp]      # 柱內橫隔板（在柱翼板間）以虛線表示，柱 H 形清楚
+        for loop in rectsLoops(rs):
+            NPL += 1
+            for a_, b_ in zip(loop, loop[1:] + loop[:1]):
+                horiz = abs(a_[1] - b_[1]) < 1e-9
+                t0, t1 = (a_[0], b_[0]) if horiz else (a_[1], b_[1])
+                lo, hi = min(t0, t1), max(t0, t1)
+                cuts = {lo, hi}
+                for c in cv:
+                    for q in ((c[0], c[2]) if horiz else (c[1], c[3])):
+                        if lo < q < hi: cuts.add(q)
+                cuts = sorted(cuts); sg = []
+                for q0, q1 in zip(cuts, cuts[1:]):
+                    qm = (q0 + q1) / 2
+                    _CV = cv; sg.append([q0, q1, _covered(qm, a_[1], yt) if horiz else _covered(a_[0], qm, yt)])
+                for z_ in sg:       # 外露段紙面 < 1 mm → 併入虛線（不出現零碎短實線）
+                    if not z_[2] and z_[1] - z_[0] < 1 * S and any(o[2] for o in sg): z_[2] = True
+                mg = []
+                for z_ in sg:
+                    if mg and mg[-1][2] == z_[2] and abs(mg[-1][1] - z_[0]) < 1e-6: mg[-1][1] = z_[1]
+                    else: mg.append(list(z_))
+                for q0, q1, hid in mg:
+                    p0, p1 = ((q0, a_[1]), (q1, a_[1])) if horiz else ((a_[0], q0), (a_[0], q1))
+                    if q1 - q0 > .02 * S: msp.add_line(p0, p1, dxfattribs={'layer': '接合板隱藏' if hid else '接合板'})
+    # ---- 偏軸梁：由最近軸線至梁中心線之定位尺寸（整數 mm），優先置於梁近起點 1/6 跨處
+    for m in bm:
+        G = GZ if m.ax == 'x' else GX
+        lab, g = min(G, key=lambda t: abs(t[1] - m.pc))
+        if abs(m.pc - g) < .03: continue
+        a_, b_ = sorted((g, m.pc)); tw_ = _tw(f'{abs(m.pc - g) * 1000:.0f}', th) + 1 * S
+        cands = []; skip_ = {band0 + (bm + pbm).index(m)} | {GOCC[lab]}   # 尺寸文字不得壓到其他梁
+        for fr_ in (.15, .85, .25, .75, .1, .9, .5, .35, .65):
+            ud = m.u0 + fr_ * (m.u1 - m.u0)
+            if m.ax == 'x': r = (X(ud) - th - 1.3 * S, Y(b_) - .5 * S, X(ud) + .5 * S, Y(a_) + .5 * S)
+            else: r = (X(a_) - .5 * S, Y(ud) - .5 * S, X(b_) + .5 * S, Y(ud) + th + 1.3 * S)
+            # 短尺寸（文字放不下時移到外側）：佔位加大
+            if abs(m.pc - g) * 1000 < tw_:
+                r = (r[0], r[1] - tw_, r[2], r[3] + tw_) if m.ax == 'x' else (r[0] - tw_, r[1], r[2] + tw_, r[3])
+            cands.append((r, ud))
+        r, ud = pick(cands, skip_)
+        if m.ax == 'x': _gdim(msp, [Y(g), Y(m.pc)], X(ud), False, S)
+        else: _gdim(msp, [X(g), X(m.pc)], Y(ud), True, S)
+        occ(r)
+    # ---- 柱編號：一律優先置於柱右上角（字底齊柱頂外 1.2 mm），被佔用時依右下、左上、左下順序
+    for m in cm:
+        lab = m.mark + ('(頂)' if m.fl != fi and m.y1 <= FL[fi]['y'] + .3 else ''); w = _tw(lab, th); hx = (m.bb[3] - m.bb[0]) * 500; hz = (m.bb[5] - m.bb[2]) * 500
+        cx, cy = X(m.x), Y(m.z)
+        cands = []
+        for dx, dy in ((1, 1), (1, -1), (-1, 1), (-1, -1), (1, 2.4), (-1, 2.4), (1, -2.4), (-1, -2.4)):
+            tx = cx + dx * (hx + 1.2 * S); ty = cy + dy * (hz + 1.2 * S)
+            r = (tx if dx > 0 else tx - w, ty - th if dy < 0 else ty, tx + w if dx > 0 else tx, ty if dy < 0 else ty + th)
+            cands.append((r, (tx, ty, dx, dy)))
+        r, (tx, ty, dx, dy) = pick(cands, (), 1.5)
+        txt(msp, lab, tx, ty, th, (TA.TOP_LEFT if dy < 0 else TA.BOTTOM_LEFT) if dx > 0 else (TA.TOP_RIGHT if dy < 0 else TA.BOTTOM_RIGHT)); occ(r)
+    # ---- 梁編號：沿梁方向書寫，置梁線上方（Y 向梁置左方、字頭朝左）中段；避讓時改跨內其他位置/下方，離梁較遠者加引線
+    for bi, m in enumerate(bm + pbm):
+        d, bw, tw, tf = m.sz
+        ev = f'▽{MM(m.yT):+.0f}' if abs(m.yT - flTop) > .005 else ''
+        span = abs(m.u1 - m.u0) * 1000
+        lines = [m.mark + (f'（{ev}）' if ev else '')]
+        if ev and _tw(lines[0], th) > .8 * span: lines = [m.mark, ev]   # 短梁：編號／高程分兩行（皆平行梁軸）
+        w = max(_tw(t, th) for t in lines); hb = th * (1 + 1.4 * (len(lines) - 1)); own = {band0 + bi}; cands = []
+        for gap in (.8, 3.5, 6.5, 10, 14):
+            for fr_ in (.5, .4, .6, 1 / 3, 2 / 3, .25, .75):
+                u = m.u0 + fr_ * (m.u1 - m.u0)
+                for sd in (1, -1):
+                    if m.ax == 'x':
+                        cx = X(u); cy = Y(m.pc) + sd * (bw / 2 + gap * S)
+                        r = (cx - w / 2, cy if sd > 0 else cy - hb, cx + w / 2, cy + hb if sd > 0 else cy)
+                        al, rot = (TA.BOTTOM_CENTER if sd > 0 else TA.TOP_CENTER), 0
+                        lead = ((cx, Y(m.pc)), (cx, cy))
+                    else:
+                        cx = X(m.pc) - sd * (bw / 2 + gap * S); cy = Y(u)
+                        r = (cx - hb if sd > 0 else cx, cy - w / 2, cx if sd > 0 else cx + hb, cy + w / 2)
+                        al, rot = (TA.BOTTOM_CENTER if sd > 0 else TA.TOP_CENTER), 90
+                        lead = ((X(m.pc), cy), (cx, cy))
+                    cands.append((r, (cx, cy, al, rot, lead, gap, sd)))
+        r, (cx, cy, al, rot, lead, gap, sd) = pick(cands, own)
+        nx_, ny_ = (0, 1) if rot == 0 else (-1, 0)     # 字頭方向
+        for k, t in enumerate(lines):                   # 編號在上（字頭側），高程在下
+            o = (len(lines) - 1 - k) * 1.4 * th if sd > 0 else -k * 1.4 * th
+            txt(msp, t, cx + nx_ * o, cy + ny_ * o, th, al, rot=rot)
+        occ(r)
+        if gap > 1: msp.add_line(*lead, dxfattribs={'layer': '引線'})
+    if fi == 1:
+        for b in bolts:
+            if '基礎錨錠' in b['info']: msp.add_circle((X(b['p'][0]), Y(b['p'][2])), holeD(b['info']) / 2, dxfattribs={'layer': '孔'})
+    for p in pls + [p for m in cm for p in m.parts if p['nm'].startswith(('柱座板', '梁上柱座板'))]:    # 鉛直向孔（頂板、座板、承壓板螺栓）依實際位置畫圓
+        for hh in p['holes']:
+            if hh['ax'] == 'y' and '基礎錨錠' not in hh['info']: msp.add_circle((X(hh['p'][0]), Y(hh['p'][2])), holeD(hh['info']) / 2, dxfattribs={'layer': '孔'})
+    for m in bm + pbm:
+        for hh, _ in m.holes:
+            if hh['ax'] == 'y': msp.add_circle((X(hh['p'][0]), Y(hh['p'][2])), holeD(hh['info']) / 2, dxfattribs={'layer': '孔'})
+    # ---- 圖名＋比例：平面下方中央，雙底線（粗＋細）
+    pt_ = f'{f["id"]} 鋼構平面圖' + (f'（{part}）' if part else ''); ps_ = f'比例 1:{S:g}'
+    w1, w2 = _tw(pt_, 5 * S), _tw(ps_, 3.5 * S); gx0 = (X(px0) + X(px1)) / 2 - (w1 + 4 * S + w2) / 2; gy = 22 * S
+    txt(msp, pt_, gx0, gy, 5 * S); txt(msp, ps_, gx0 + w1 + 4 * S, gy, 3.5 * S)
+    msp.add_line((gx0, gy - 1.5 * S), (gx0 + w1 + 4 * S + w2, gy - 1.5 * S), dxfattribs={'layer': '外框'})
+    msp.add_line((gx0, gy - 2.6 * S), (gx0 + w1 + 4 * S + w2, gy - 2.6 * S), dxfattribs={'layer': '詳圖框'})
+    # ---- 指北針（右欄右上）
+    nx, ny, nr = 572 * S, 393 * S, 8 * S
+    msp.add_circle((nx, ny), nr, dxfattribs={'layer': '外框'})
+    msp.add_solid([(nx, ny + nr), (nx - 2.8 * S, ny - nr * .7), (nx, ny - nr * .35)], dxfattribs={'layer': '輪廓'})
+    msp.add_lwpolyline([(nx, ny + nr), (nx + 2.8 * S, ny - nr * .7), (nx, ny - nr * .35)], close=True, dxfattribs={'layer': '輪廓'})
+    txt(msp, 'N', nx, ny + nr + 1 * S, 4 * S, TA.BOTTOM_CENTER)
+    # ---- 圖例（右欄左上）
+    lx, ly = RC * S, 402 * S; th3 = 3.0 * S
+    txt(msp, '圖例', lx, ly, 4 * S, TA.MIDDLE_LEFT)
+    sy = ly - 7 * S
+    for o in (.9, -.9): msp.add_line((lx, sy + o * S), (lx + 14 * S, sy + o * S), dxfattribs={'layer': '輪廓'})
+    txt(msp, '樓板高程之梁：外側實線＝翼板邊，內側虛線＝腹板（在上翼板下）', lx + 18 * S, sy, th3, TA.MIDDLE_LEFT)
+    sy -= 6 * S
+    for o in (.9, -.9): msp.add_line((lx, sy + o * S), (lx + 14 * S, sy + o * S), dxfattribs={'layer': '局部梁'})
+    txt(msp, '非樓板高程之梁（樓梯平台等，二點鏈線，編號後註 ▽ 梁頂高程）', lx + 18 * S, sy, th3, TA.MIDDLE_LEFT)
+    sy -= 6 * S
+    msp.add_line((lx, sy + .5 * S), (lx + 6 * S, sy + .5 * S), dxfattribs={'layer': '接合板'}); msp.add_line((lx, sy - .5 * S), (lx + 6 * S, sy - .5 * S), dxfattribs={'layer': '接合板'})
+    msp.add_line((lx + 8 * S, sy + .5 * S), (lx + 14 * S, sy + .5 * S), dxfattribs={'layer': '接合板隱藏'}); msp.add_line((lx + 8 * S, sy - .5 * S), (lx + 14 * S, sy - .5 * S), dxfattribs={'layer': '接合板隱藏'})
+    txt(msp, '接合板（依實際板厚）：實線＝由上可見，短虛線＝在梁翼板／柱下被遮蔽', lx + 18 * S, sy, th3, TA.MIDDLE_LEFT)
+    sy -= 6 * S
+    txt(msp, 'SC1-01(頂)', lx, sy, th3, TA.MIDDLE_LEFT); txt(msp, '＝柱頂止於本層梁下；柱依實際 H 斷面外形，柱內橫隔板以虛線表示', lx + 24 * S, sy, th3, TA.MIDDLE_LEFT)
+    # ---- 表格工具
+    def table(tx, ty, title, rows, cw, ctr, rh=5.5):
+        tw_ = sum(cw) * S; yb = ty - len(rows) * rh * S
+        txt(msp, title, tx, ty + 1.5 * S, 4 * S)
+        for k, row in enumerate(rows):
+            yy = ty - (k + 1) * rh * S; xx = tx
+            for ci, (c, s_) in enumerate(zip(cw, row)):
+                h = min(3.0 * S, (c - 1.6) * S / max(.1, _tw(str(s_), 1)))
+                if k == 0 or ci in ctr: txt(msp, str(s_), xx + c * S / 2, yy + rh * S / 2, h, TA.MIDDLE_CENTER)
+                else: txt(msp, str(s_), xx + .8 * S, yy + rh * S / 2, h, TA.MIDDLE_LEFT)
+                xx += c * S
+            if 0 < k + 1 < len(rows): msp.add_line((tx, yy), (tx + tw_, yy), dxfattribs={'layer': '外框' if k == 0 else '詳圖框'})
+        xx = tx
+        for c in cw[:-1]:
+            xx += c * S; msp.add_line((xx, ty), (xx, yb), dxfattribs={'layer': '詳圖框'})
+        rect(msp, tx, yb, tx + tw_, ty, '外框')
+        return yb
+    # ---- 本層構件表（編號｜斷面｜數量｜圖號＝構件組立圖張次）
+    nb = collections.Counter(m.mark for m in bm + pbm); nc = collections.Counter(m.mark for m in cm)
+    secB = {m.mark: m for m in bm + pbm}; secC = {m.mark: m for m in cm}
+    pgm = lambda k: '#PG:' + (k[:-1] if k.endswith('R') else k) + '#'
+    rb = [('梁編號', '斷面', '數', '梁頂', '圖號')] + [(k, secB[k].sec, v, f'{MM(secB[k].yT):+.0f}', pgm(k)) for k, v in sorted(nb.items())]
+    rc = [('柱編號', '斷面', '數', '備註', '圖號')] + [(k + ('(頂)' if secC[k].fl != fi and secC[k].y1 <= FL[fi]['y'] + .3 else ''), secC[k].sec, v, '本層起' if secC[k].fl == fi else (f'{FL[secC[k].fl]["id"]}起・頂止本層' if secC[k].y1 <= FL[fi]['y'] + .3 else f'{FL[secC[k].fl]["id"]}起・貫穿'), pgm(k)) for k, v in sorted(nc.items())]
+    TT = 366 * S; ybB = ybC = TT
+    if len(rb) > 1: ybB = table(RC * S, TT, '本層梁表', rb, [24, 42, 8, 17, 30], {2, 3, 4}, min(5.5, 250 / len(rb)))
+    if len(rc) > 1: ybC = table((RC + 128) * S, TT, '本層柱表', rc, [26, 36, 8, 30, 28], {2, 3, 4}, min(5.5, 250 / len(rc)))
+    yNext = min(ybB, ybC) - 12 * S
+    # ---- 本層現場螺栓表（依構件所屬樓層；長度＝夾厚＋2 墊圈＋螺帽＋3 牙，進位 5 mm）
+    bs = collections.Counter(); anc = collections.Counter(); seenB = set()
+    for m in bm + pbm + [c_ for c_ in cm if c_.fl == fi]:
+        for hh, _ in m.holes:
+            if id(hh) in seenB: continue
+            seenB.add(id(hh))
+            if '基礎錨錠' in hh['info']: anc[re.split('[・（]', hh['info'])[0]] += 1; continue
+            bl = boltLen(hh); bs[(boltName(hh['info']).replace('F10T-', 'F10T '), bl[0] if bl else MM(hh['len']))] += 1
+        for p in m.parts:
+            for hh in p['holes']:
+                if id(hh) in seenB: continue
+                seenB.add(id(hh))
+                if '基礎錨錠' in hh['info']: anc[re.split('[・（]', hh['info'])[0]] += 1; continue
+                bl = boltLen(hh); bs[(boltName(hh['info']).replace('F10T-', 'F10T '), bl[0] if bl else MM(hh['len']))] += 1
+    if bs:
+        rows_ = [('螺栓規格', '採用長度 L', '數量（組）')] + [(k[0], f'{k[1]:g}', v) for k, v in sorted(bs.items())]
+        yNext = table(RC * S, yNext, '本層現場螺栓表（高強度螺栓，含 2 墊圈 1 螺帽）', rows_, [45, 30, 25], {1, 2}) - 12 * S
+    if anc:
+        rows_ = [('錨栓規格', '數量（支）', '備註')] + [(k, v, '雙螺帽，預埋於基礎（S3-05）') for k, v in sorted(anc.items())]
+        yNext = table(RC * S, yNext, '錨栓表（本圖圓圈＝錨栓位置）', rows_, [80, 22, 60], {1}) - 12 * S
+    NOTES = ['註：1. 尺寸單位 mm，軸線依結構圖 S1；本圖依實際尺寸 1:%g 繪製，可直接量測。' % S,
+             f'　　2. 梁頂高程未註明者＝{MM(flTop):+.0f}；另註「▽」者為該梁梁頂高程。',
+             '　　3. 偏軸梁之定位尺寸為最近軸線至梁中心線之距離。',
+             '　　4. 「圖號」欄＝構件組立圖於全套之張次；零件詳零件圖。']
+    for k, s_ in enumerate(NOTES): txt(msp, s_, RC * S, (90 - 5.5 * k) * S, 3.0 * S)
+    frame(msp, S, f'{f["id"]} 鋼構平面圖（{f["nm"]}）', f'比例 1:{S:g}　單位 mm', sid, [], topdown=True, size='A2')
+    fn = f'{sid}_{f["id"]}_鋼構平面圖.dxf'
+    doc.saveas(os.path.join(OUT, '01_平面圖', fn)); PLANS.append(fn)
+
+# ======================================================================
+# 0. 總說明、圖目錄（目錄內容於合併後依張次填入）
+# ======================================================================
+tw = TW0_   # 平面圖迴圈中 tw 被梁腹板厚覆寫，還原文字寬函式
+doc = newdoc(); msp = doc.modelspace()
+GN = ['一、一般',
+      '1. 尺寸單位 mm，高程單位 mm（▽ 為高程，±0＝1F 樓板面）。所有圖面依實際尺寸按所註比例繪製，可直接量測。',
+      '2. 本套圖依結構圖 S1～S4、建築圖 A2～A8 及 3D 模型產生；放樣前請與結構圖說核對，如有不符以結構圖為準並通知設計單位。',
+      '3. 投影法：第三角法。構件編號後加 R 者為該編號之左右鏡像件（反手件），與原構件同圖。',
+      '二、材料',
+      '4. 鋼板、型鋼：SN400B（另註者除外）；高強度螺栓：F10T（摩阻型，接合面不塗裝），孔徑＝螺栓徑＋1.5 mm。',
+      '5. 螺栓採用長度＝夾厚＋2 墊圈＋螺帽＋3 牙，進位至 5 mm（構件圖零件表及各層平面圖螺栓表已列）。',
+      '6. 錨栓：依 S3-05 詳02／詳03，雙螺帽，預埋於基礎；位置及數量詳 1F 平面圖錨栓表，不隨構件出貨。',
+      '三、焊接',
+      '7. 焊接以文字說明於構件圖零件表「說明」欄：雙面角焊／三邊角焊並註腳長（mm），全滲透焊註 CJP。',
+      '8. 全滲透焊（CJP）開槽依 S3-05 詳04；梁端註「現場 CJP」者，翼板於現場全滲透焊，腹板內縮並設 R35 扇形孔。',
+      '9. 角焊腳長依 S3-06 詳06～12：接合板取 0.8t（最小 6 mm），加勁板三邊角焊。',
+      '四、製作及檢驗',
+      '10. 未註公差依 CNS 4018（ISO 2768-m）；孔位公差 ±0.5 mm；切割面去毛邊。',
+      '11. 表面處理依塗裝規範；高強度螺栓摩擦接合面不得塗裝。',
+      '12. 零件：「免繪」者為矩形無孔板，依零件總表規格下料；另附 1:1 NC 下料檔（零件NC下料.dxf，僅外形與孔）。',
+      '五、圖面編排',
+      '13. 平面圖（A2）每層一張；構件組立圖一構件一張，同一構件之剖面全部同張（放不下改 A2／A1）；6 m 以下同斷面短構件兩支合併一張 A3（上下各半）。',
+      '14. 構件立面比例 1:10～1:30（實際比例，不截斷）；剖面比例一律為立面比例之 2 倍。板片位置尺寸一律標至板片左側邊緣。',
+      '15. 零件以長圓泡泡標註編號，規格詳零件表；外形、孔位相同（差 ≤ 1 mm）之板片同一編號。零件詳圖多片合排；零件總表 PL-00。']
+y = 280
+txt(msp, '鋼構施工圖總說明', 22, 270, 7); y = 258
+for l_ in GN:
+    for k, w_ in enumerate(wrapw(l_, 3.5 if not l_[0].isdigit() else 3.2, 370, '　　')):
+        txt(msp, w_, 22 if not l_[0].isdigit() else 26, y, 3.8 if not l_[0].isdigit() else 3.2); y -= 5.6
+    if not l_[0].isdigit(): y -= 1
+frameAt(msp, 1, 0, '總說明', '', 'G-01')
+doc.saveas(os.path.join(OUT, '00_總說明', 'G-01.dxf'))
+doc = newdoc(); msp = doc.modelspace()
+txt(msp, '圖目錄', 22, 276, 6)
+frameAt(msp, 1, 0, '圖目錄', '', 'G-02')
+doc.saveas(os.path.join(OUT, '00_總說明', 'G-02.dxf'))
+
+# ======================================================================
+# 3b. 合併為單一 DXF：依類別分區，區內依序排列（每張圖保持 1:1 模型尺寸）
+# ======================================================================
+from ezdxf import bbox as _bbox
+msp = MASTER.modelspace()
+CATN = {'00_總說明': '〇、總說明及圖目錄', '01_平面圖': '一、各層鋼構平面圖', '02_構件組立圖': '二、構件組立圖', '03_零件詳圖': '三、零件板片詳圖'}
+GAPX, ROWW = 3000, 240000
+cy = 0; INDEX = []; VIEWS = []
+for cat in ('00_總說明', '01_平面圖', '02_構件組立圖', '03_零件詳圖'):
+    items = [(nm, blk) for c, nm, blk in SHEETREG if c == cat]
+    if not items: continue
+    rows, cur, w = [], [], 0
+    for nm, blk in items:
+        e = _bbox.extents(blk, fast=True); bw, bh = e.size.x, e.size.y
+        if cur and w + bw > ROWW: rows.append(cur); cur, w = [], 0
+        cur.append((nm, blk, e)); w += bw + GAPX
+    if cur: rows.append(cur)
+    txt(msp, CATN[cat], 0, cy, 2500, layer='文字'); cy -= 4000
+    for r in rows:
+        hmax = max(e.size.y for *_, e in r); x = 0
+        for nm, blk, e in r:
+            ix, iy = x - e.extmin.x, cy - hmax - e.extmin.y
+            fr = FRAMES[blk.name]; S0 = fr[0][1] if fr else 1
+            for ent in blk:
+                if ent.dxf.layer in ('隱藏線', '中心線', '軸線', '局部梁', '接合板隱藏'):
+                    ent.dxf.ltscale = 0.25 * S0
+                    if ent.dxftype() == 'LINE' and ent.dxf.layer in ('隱藏線', '接合板隱藏'):   # 短虛線：至少 2 個虛線週期，避免看成實線
+                        ent.dxf.ltscale = min(0.25 * S0, max(ent.dxf.start.distance(ent.dxf.end) / 30, 0.02 * S0))
+            msp.add_blockref(blk.name, (ix, iy)).explode()
+            for k, (OX, S1, ti, su, PW_, PH_) in enumerate(sorted(fr)):
+                pg = f'（{k + 1}/{len(fr)}）' if len(fr) > 1 else ''
+                VIEWS.append((cat, nm + pg, ti, S1, ix + OX, iy, PW_ * S1, PH_ * S1, nm + (f'_{k + 1}of{len(fr)}' if len(fr) > 1 else '')))
+            txt(msp, nm, x, cy - hmax + e.size.y + 300, 500, layer='文字')
+            INDEX.append((cat, nm, round(x), round(cy - hmax)))
+            x += e.size.x + GAPX
+        cy -= hmax + 2500
+    cy -= 5000
+for c, nm, blk in SHEETREG: MASTER.blocks.delete_block(blk.name, safe=False)
+# 張次：依全套排列順序（平面圖 → 構件組立圖 → 零件詳圖）填入「第 n 張／共 N 張」
+_ph = [e for e in msp.query('TEXT') if '#SHN#' in e.dxf.text]
+for k, v in enumerate(VIEWS):
+    x, y, w, h = v[4], v[5], v[6], v[7]
+    for e in _ph:
+        px, py = e.dxf.insert[0], e.dxf.insert[1]
+        if x <= px <= x + w and y <= py <= y + h:
+            e.dxf.text = e.dxf.text.replace('#SHN#', str(k + 1)).replace('#SHT#', str(len(VIEWS)))
+PGOF = {}
+for k, v in enumerate(VIEWS):
+    for k2 in v[1].split('（')[0].split('＋'): PGOF.setdefault(k2, k + 1)
+_gi = next(v for v in VIEWS if v[1] == 'G-02'); gx0, gy0 = _gi[4] + 7, _gi[5]
+_rh = 3.2; _slots = [(x0_, 268 - r_ * _rh) for x0_, ybot_ in ((22, 14), (150, 14), (278, 68)) for r_ in range(int((268 - ybot_) / _rh) + 1)]
+for k, v in enumerate(VIEWS):
+    x_, y_ = _slots[min(k, len(_slots) - 1)]
+    txt(msp, f'{k + 1:>3}　{v[1].split("_")[0]}', gx0 + x_, gy0 + y_, 2.3); txt(msp, re.sub(r'^(構件組立圖|零件詳圖)　', '', v[2])[:26], gx0 + x_ + 36, gy0 + y_, 2.3)
+for e in msp.query('TEXT'):
+    if '#PG:' in e.dxf.text:
+        e.dxf.text = re.sub(r'#PG:(.*?)#', lambda mm_: f'第 {PGOF[mm_.group(1)]} 張' if mm_.group(1) in PGOF else '—', e.dxf.text)
+for e in _ph:
+    if '#SHN#' in e.dxf.text: e.dxf.text = '第　　張／共　　張'
+# 圖面索引（置於左方）＋具名視圖（VIEW 指令可直接跳到每張圖）
+ix0, iy0 = -75000, 0
+txt(msp, '圖面索引', ix0, iy0, 1500)
+txt(msp, '圖號　　圖名　　比例　　圖框左下角座標 X, Y（在 AutoCAD 可用 VIEW 指令以圖號直接跳至該圖）', ix0, iy0 - 1300, 500)
+used = set()
+for k, (cat, nm, ti, S1, x, y, w, h, vnm) in enumerate(VIEWS):
+    col, row = divmod(k, 120)
+    txt(msp, f'{nm}　{ti}　1:{S1:g}　({x:.0f}, {y:.0f})', ix0 + col * 24000, iy0 - 2500 - row * 650, 420)
+    vn = vnm; i = 2
+    while vn.upper() in used: vn = f'{vnm}_{i}'; i += 1
+    used.add(vn.upper())
+    MASTER.views.new(vn, dxfattribs={'center': (x + w / 2, y + h / 2), 'width': w, 'height': h})
+INDEX_X = ix0
+MASTER.header['$INSUNITS'] = 4
+MASTER.set_modelspace_vport(height=60000, center=(100000, -60000))
+MASTER.saveas(os.path.join(OUT, '獅甲段住宅_鋼構施工圖.dxf'))
+
+# ======================================================================
+# 4. 材料表
+# ======================================================================
+from openpyxl import Workbook
+from openpyxl.styles import Font, Alignment, PatternFill
+wb = Workbook(); ws = wb.active; ws.title = '構件表'
+ws.append(['構件編號', '類別', '代號', '斷面', '長度(mm)', '數量', '單重(kg)', '總重(kg)', '位置'])
+for r in AST: ws.append(r)
+ws2 = wb.create_sheet('零件表')
+ws2.append(['零件編號', '名稱', '板厚', '寬', '高', '孔', '數量', '單重(kg)', '總重(kg)', '用於', '疑同件'])
+def _same(a, b):   # 同板厚、同孔數，寬高差 ≤ 1 mm（0.5 mm 捨入分號）且孔位差 ≤ 1 mm
+    if a is b or a['t'] != b['t'] or len(a['hs']) != len(b['hs']) or a['loose'] != b['loose']: return False
+    if abs(a['W'] - b['W']) > 1 or abs(a['H'] - b['H']) > 1: return False
+    return all(abs(p[0] - r[0]) <= 1 and abs(p[1] - r[1]) <= 1 and p[2] == r[2] for p, r in zip(sorted(a['hs']), sorted(b['hs'])))
+for q in plist:
+    w1 = q['t'] * q['A'] * 1e-9 * RHO; hc = collections.Counter(d for *_, d in q['hs'])
+    sim = [r['mark'] for r in plist if _same(q, r)]
+    ws2.append([q['mark'], q['nm'], q['t'], q['W'], q['H'], '、'.join(f'{v}-φ{k:g}' for k, v in sorted(hc.items())), q['n'], round(w1, 2), round(w1 * q['n'], 1),
+                '、'.join(f'{k}×{v}' for k, v in sorted(q['used'].items())) or '散件',
+                ('疑與 ' + '、'.join(sim) + ' 同件（尺寸差 ≤1 mm，0.5 mm 捨入分號，待合併）') if sim else ''])
+ws3 = wb.create_sheet('螺栓及剪力釘')
+ws3.append(['名稱', '數量'])
+for k, v in sorted(collections.Counter(re.split('[・（]', b['info'])[0] for b in bolts).items()): ws3.append([k, v])
+ws3.append(['（螺栓為接頭處每支計 1 組；以上依 3D 模型實際配置計數）', ''])
+for k, v in sorted(collections.Counter(re.split('[・（]', b['info'])[0] for b in studs).items()): ws3.append([k, v])
+ws4 = wb.create_sheet('圖面目錄')
+ws4.append(['序', '視圖名（VIEW，可直接跳圖）', '類別', '圖名', '比例', '圖框左下 X', '圖框左下 Y'])
+for k, (cat, nm, ti, S1, x, y, w, h, vnm) in enumerate(VIEWS):
+    ws4.append([k + 1, vnm, CATN.get(cat, cat), ti, f'1:{S1:g}', round(x), round(y)])
+ws4.append(['', f'以上皆位於單一合併檔 獅甲段住宅_鋼構施工圖.dxf（共 {len(VIEWS)} 張）', '', '', '', '', ''])
+for s in wb.worksheets:
+    for c in s[1]: c.font = Font(bold=True, color='FFFFFF'); c.fill = PatternFill('solid', fgColor='3A4047')
+    for col in s.columns:
+        s.column_dimensions[col[0].column_letter].width = min(60, max(8, max(len(str(c.value or '')) for c in col) * 1.6))
+wb.properties.creator = ''
+wb.save(os.path.join(OUT, '鋼構材料表.xlsx'))
+
+tw = sum(r[7] for r in AST) + sum(q['t'] * q['A'] * 1e-9 * RHO * q['n'] for q in plist if q['loose'])
+print('平面圖', len(PLANS), '構件編號', len(AST), '構件支數', sum(r[5] for r in AST), '零件編號', len(plist), '零件片數', sum(q['n'] for q in plist), '總重 %.0f kg' % tw)
+print('略過：', dict(skipped))
+</script>
+<script type="text/plain" id="dxfWk">self.onmessage=async e=>{const P=m=>postMessage({p:m});
+try{
+ P('載入 Python 執行環境（第一次約需 30 秒，之後瀏覽器會快取）…');
+ importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');
+ const py=await loadPyodide({stdout:s=>{if(s.startsWith('平面圖'))postMessage({o:'統計：'+s})},stderr:()=>{}});
+ P('載入 DXF 函式庫（ezdxf、openpyxl）…');
+ await py.loadPackage(['numpy','fonttools','pyparsing','typing_extensions','micropip']);
+ await py.pyimport('micropip').install(['ezdxf==1.4.5','openpyxl']);
+ P('繪製施工圖中：平面圖、構件組立圖、零件詳圖（電腦約 1～3 分鐘）…');
+ py.FS.writeFile('/model.json',e.data.model);py.FS.writeFile('/gen.py',e.data.gen);
+ await py.runPythonAsync(["import sys,runpy,os,zipfile","sys.argv=['gen.py','/model.json','/out']","runpy.run_path('/gen.py',run_name='__main__')",
+  "with zipfile.ZipFile('/o.zip','w',zipfile.ZIP_DEFLATED) as z:","  for f in sorted(os.listdir('/out')): z.write('/out/'+f,'獅甲段住宅_鋼構施工圖DXF/'+f)"].join('\n'));
+ const z=py.FS.readFile('/o.zip');postMessage({zip:z},[z.buffer]);
+}catch(err){postMessage({err:String(err&&err.message||err).slice(-600)})}};
+</script>
+<script>(()=>{const btn=document.getElementById('dxfBtn'),ov=document.getElementById('dxfOv'),st=document.getElementById('dxfSt'),tm=document.getElementById('dxfTm'),lg=document.getElementById('dxfLg'),cl=document.getElementById('dxfCl');
+let busy=false,tk;
+function extract(){const T=THREE,{F,G}=window.__FG();const R=v=>+v.toFixed(4);
+ const bb=o=>{const b=new T.Box3().setFromObject(o);return [b.min.x,b.min.y,b.min.z,b.max.x,b.max.y,b.max.z].map(R)};
+ const fl=F.map(f=>({id:f.id,nm:f.nm,lv:f.lv,y:f.y}));
+ const beams=window.__BR.map(B=>({fl:G.indexOf(B.g),info:B.info,sz:B.sz,x1:B.x1,z1:B.z1,x2:B.x2,z2:B.z2,yTop:B.yTop,ax:B.ax,a1:B.a1,a2:B.a2,pc:B.pc,bb:B.o?bb(B.o):null}));
+ const cols=window.__CR.map(C=>({fl:G.indexOf(C.g),info:C.info,sz:C.sz,x:C.x,z:C.z,y1:C.y1,y2:C.y2,rot:!!C.rot,bb:C.o?bb(C.o):null}));
+ const parts=[],bolts=[],cat={};
+ G.forEach((g,gi)=>g.traverse(o=>{if(!o.isMesh)return;const c=o.userData.cat;cat[c]=(cat[c]||0)+1;
+  if(c=='conn'&&!o.isInstancedMesh)parts.push({fl:gi,info:o.userData.info,bb:bb(o),col:o.material.color?o.material.color.getHexString():''});
+  if(o.isInstancedMesh&&c=='conn'){const m=new T.Matrix4(),pp=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3();
+   for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);m.decompose(pp,q,s);const ax=new T.Vector3(0,1,0).applyQuaternion(q);
+    bolts.push({fl:gi,info:o.userData.info,p:[R(pp.x),R(pp.y),R(pp.z)],ax:Math.abs(ax.x)>.5?'x':Math.abs(ax.z)>.5?'z':'y',r:R(s.x),len:R(s.y)})}}}));
+ return JSON.stringify({fl,beams,cols,parts,bolts,cat})}
+function done(){busy=false;clearInterval(tk);cl.hidden=false;btn.disabled=false}
+cl.onclick=()=>{ov.hidden=true};
+btn.onclick=()=>{if(busy)return;busy=true;btn.disabled=true;ov.hidden=false;cl.hidden=true;lg.textContent='';
+ const t0=Date.now();tm.textContent='0:00';tk=setInterval(()=>{const s=(Date.now()-t0)/1000|0;tm.textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')},1000);
+ st.textContent='由 3D 模型擷取構件、接合板與螺栓…';
+ let model;try{model=extract()}catch(err){st.textContent='擷取失敗：'+err.message;return done()}
+ const w=new Worker(URL.createObjectURL(new Blob([document.getElementById('dxfWk').textContent],{type:'text/javascript'})));
+ w.onmessage=e=>{const d=e.data;
+  if(d.p)st.textContent=d.p;
+  if(d.o)lg.textContent=d.o;
+  if(d.err){st.textContent='產生失敗（請確認網路可連線後重試）';lg.textContent=d.err;w.terminate();done()}
+  if(d.zip){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d.zip],{type:'application/zip'}));
+   a.download='獅甲段住宅_鋼構施工圖DXF.zip';document.body.appendChild(a);a.click();a.remove();
+   st.textContent='完成，已下載「獅甲段住宅_鋼構施工圖DXF.zip」（施工圖 DXF＋鋼構材料表 xlsx）。';w.terminate();done()}};
+ w.onerror=e=>{st.textContent='產生失敗';lg.textContent=e.message||'';done()};
+ w.postMessage({model:new TextEncoder().encode(model),gen:new TextEncoder().encode(document.getElementById('dxfPy').textContent)})}})();
+</script>
+<!--/DXFGEN-->
 </body>
 </html>
