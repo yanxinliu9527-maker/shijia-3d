@@ -373,7 +373,7 @@ function buildJoints(){
   gk.forEach(L=>{L.sort((a,b)=>a.lo-b.lo);const M=[];L.forEach(P=>{const c=M[M.length-1];if(c&&P.lo<c.hi+.02){c.lo=Math.min(c.lo,P.lo);c.hi=Math.max(c.hi,P.hi);c.t=Math.max(c.t,P.t);c.tx+='＋'+P.tx;c.n++}else M.push({...P,n:1})});
    M.forEach(P=>{let lo=P.lo,hi=P.hi,t=P.t;if(P.n>1){const need=hi-lo;t=STDT.find(v=>v>=need-1e-4)||need;const ym=(lo+hi)/2;lo=ym-t/2;hi=ym+t/2}
     if(P.C.isTop&&hi>P.C.jTop-(P.C.capT||.012)-.002){P.C.capT=Math.max(P.C.capT||0,P.C.jTop-lo);return}   // 碰到柱頂蓋板：併入蓋板
-    CSM.push([lb(P.g,P.dAx,P.a0,P.a1,P.p0,P.p1,lo,hi,MS,`柱內加勁板 PL-${Math.round(t*1000)}T(B.S)・${P.tx}${P.n>1?`（${P.n} 片高程相近已合併為一片，干涉修正）`:''}・${P.ref}`),P.C])})})}
+    CSM.push([lb(P.g,P.dAx,P.a0,P.a1,P.p0,P.p1,lo,hi,MS,`柱內加勁板 PL-${Math.round(t*1000)}T(B.S)・${P.tx}${P.n>1?`（${P.n} 片高程相近已合併為一片，干涉修正）`:''}・${P.ref}`),P.C,P])})})}
  // 主梁另一側加勁板（單側接頭）
  for(const J of gsides){if(gsides.some(K=>K!==J&&K.Gd===J.Gd&&K.s!=J.s&&Math.abs(K.pc-J.pc)<.06))continue;
   lb(J.g,J.Gd.ax=='x'?'z':'x',J.ag-J.s*J.gtw/2,J.ag-J.s*J.gb/2,J.P0,J.P0+J.S.st,J.yi0,J.yi1,MS,`主梁加勁板 PL-${J.S.st*1000}T（${J.nm} 單側接頭，焊於主梁腹板另一側）・${J.S.ref}`)}
@@ -399,7 +399,14 @@ function buildJoints(){
  // 柱翼內直立板（弱軸剪力板內段、背面直立加勁板）切至柱內加勁板／柱頂蓋板板面，不穿過水平板（干涉修正）
  {const bx=o=>new T.Box3().setFromObject(o);
   const caps=[];CR.forEach(C=>{if(C.isTop&&C.capT){const [cd,cb]=C.sz,hx=(C.rot?cd:cb)/2,hz=(C.rot?cb:cd)/2;caps.push([new T.Box3(new T.Vector3(C.x-hx,C.jTop-C.capT,C.z-hz),new T.Vector3(C.x+hx,C.jTop,C.z+hz)),C])}});
-  const HZ=CSM.map(([o,C])=>[bx(o),C]).concat(caps);
+  const HZ=CSM.map(e=>[bx(e[0]),e[1],e]).concat(caps);
+  // 直立板（剪力板／背面加勁板）一體做到梁全深（S3-05 詳05）；高度落在板中間的柱內水平加勁板改由直立板隔成左右兩段
+  VPL.forEach(([o,C])=>{const b=bx(o);HZ.slice().forEach(e=>{const [h,C2,src]=e;if(C2!==C||!src)return;
+   if(h.max.x<=b.min.x+.001||h.min.x>=b.max.x-.001||h.max.z<=b.min.z+.001||h.min.z>=b.max.z-.001)return;
+   if(h.min.y<b.min.y+.02||h.max.y>b.max.y-.02)return;
+   const P=src[2],dx=P.dAx=='x',v0=dx?b.min.x:b.min.z,v1=dx?b.max.x:b.max.z,inf=src[0].userData.info+'（直立板一體通過，本片隔成左右兩段，三邊焊柱腹板、柱翼板及直立板）';
+   src[0].visible=false;src[0].userData.cat='void';HZ.splice(HZ.indexOf(e),1);
+   for(const [a0,a1] of [[P.a0,v0],[v1,P.a1]]){const n=[lb(P.g,P.dAx,a0,a1,P.p0,P.p1,h.min.y,h.max.y,MS,inf),C,P];HZ.push([bx(n[0]),C,n])}})});
   VPL.forEach(([o,C])=>{let b=bx(o),lo=b.min.y,hi=b.max.y;const ym=(lo+hi)/2;
    HZ.forEach(([h,C2])=>{if(C2!==C)return;if(h.max.x<=b.min.x+.001||h.min.x>=b.max.x-.001||h.max.z<=b.min.z+.001||h.min.z>=b.max.z-.001)return;
     if(h.max.y<=lo+.0005||h.min.y>=hi-.0005)return;if((h.min.y+h.max.y)/2>ym)hi=Math.min(hi,h.min.y);else lo=Math.max(lo,h.max.y)});
@@ -2816,12 +2823,19 @@ def detail(msp, S, cx, cy, cw, ch, Dt, C, measure=False):
         if c1 <= c0 and b[h + 3] - b[h] > .1: continue
         e0, e1 = (b[v], b[v + 3]) if vclip is None else (max(b[v], vclip[0]), min(b[v + 3], vclip[1]))
         tgt = (X((c0 + c1) / 2), Y(e1))
+        if '隔成左右兩段' in _p['info']: tgt = (tgt[0], Y((e0 + e1) / 2))      # 分段加勁板：指在該段板面中央，與直立板分開
         if isHP(C['parts'][i]): continue      # 水平板編號見俯視詳圖
         mk_ = C['marks'][i]
         key = next((k_ for k_ in items if abs(k_[0] - tgt[0]) < 6 * S and (abs(k_[1] - tgt[1]) < 2 * S or mk_ in items[k_][1])), None)
         if key is None: items[(tgt[0], tgt[1])] = [tgt, []]; key = (tgt[0], tgt[1])     # 同一目標點（或同號鄰近）合併為一個標籤
         if mk_ not in items[key][1]: items[key][1].append(mk_)
     lab = [((t_[0] + (k - (len(ms__) - 1) / 2) * 0.01, t_[1]), mk__) for t_, ms__ in items.values() for k, mk__ in enumerate(sorted(ms__))]
+    if kind == 'sect' and len(lab) > 8:      # 剖面標籤過多：腹板兩側同號之加勁板只標一次
+        nm_ = {C['marks'][i]: C['parts'][i]['info'] for i, _ in PBv}; seen_ = set(); L_ = []
+        for t_ in lab:
+            if t_[1] in seen_ and '接合板' not in nm_.get(t_[1], ''): continue
+            seen_.add(t_[1]); L_.append(t_)
+        lab = L_
     _hl = collections.OrderedDict()     # 同規格孔群只標一次，註「共 n 處」（減少重複標籤）
     for own, hs in grpv.items():
         H0 = max(hs, key=lambda H: (H['p'][v], -H['p'][h]))
@@ -3501,7 +3515,7 @@ def clipEdges(p, q, F, ax):
     if na not in ax: return []
     b = p['bb']; ins = m.sz[0] - 2 * m.sz[3]
     other = ax[1] if na == ax[0] else ax[0]
-    if abs((b[other + 3] - b[other]) - ins) > .004: return []
+    if abs((b[other + 3] - b[other]) - ins) > .004 and '隔成左右兩段' not in p['info']: return []      # 被剪力板隔開的分段加勁板：腹板側兩角同樣截角（避開型鋼圓角與直立板焊道）
     if abs(b[na] - web[na + 3]) < .004: e = b[na]
     elif abs(b[na + 3] - web[na]) < .004: e = b[na + 3]
     else: return []
@@ -3629,7 +3643,7 @@ def partInfo(q):
         return out, corners, cs
     if not corners and q['nm'].startswith('背面直立加勁板'): corners = [(0.0, 0.0), (W, 0.0)]
     if hp_: corners = [(0.0, 0.0)]
-    cs = float(min(22 if H > 150 else 15, math.floor(min(W, H) * .45 * 10) / 10)) if not q['nm'].startswith('柱腳加勁板') else float(math.floor(min(CLIP, W / 4, H / 4)))
+    cs = float(min(22 if (max(W, H) if any('隔成左右兩段' in p['info'] for p in insts) else H) > 150 else 15, math.floor(min(W, H) * .45 * 10) / 10)) if not q['nm'].startswith('柱腳加勁板') else float(math.floor(min(CLIP, W / 4, H / 4)))
     poly = []
     for (cx_, cy_) in [(0, 0), (W, 0), (W, H), (0, H)]:
         if any(abs(cx_ - a) < 1 and abs(cy_ - b_) < 1 for a, b_ in corners):
