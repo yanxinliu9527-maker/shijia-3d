@@ -225,11 +225,16 @@ const isHJC=B=>HJC.some(q=>q[0]==B.ax&&Math.abs(q[1]-B.pc)<.02&&Math.abs(q[2]-B.
 const jsOf=d=>JS[Math.round(d*1000)]||null;
 const HOLE=d=>(d*1000+1.5).toFixed(1);   // 摩阻型高強度螺栓孔徑 d+1.5 (S3-04 表3.6-1)
 const BOLTS=new Map();   // group -> {key:{r,info,list:[[x,y,z,ax,len]]}}
+const FIXN=[];   // 側接合板後方的主梁腹板螺栓：螺帽先固定於腹板（側接合板側），六角頭由剪力板側鎖緊
+function fixNuts(){FIXN.forEach(F=>{const m=BOLTS.get(F.g);if(!m)return;Object.keys(m).forEach(k=>{const b=m[k];if(!/F10T-M2[24]/.test(b.info)||b.info.includes('螺帽先固定'))return;const mv=[];
+ b.list=b.list.filter(q=>{const [x,y,z,ax]=q,al=F.ax=='x'?x:z,pp=F.ax=='x'?z:x;if(ax!=F.ax||Math.abs(al-F.ag)>.03||Math.abs(pp-F.pc)>=F.hw||Math.abs(y-F.yc)>F.hh)return true;mv.push(q);return false});
+ if(!b.list.length)delete m[k];if(!mv.length)return;const M24=b.info.includes('M24'),nu=M24?.027:.0225,hd=M24?.021:.020,face=F.ag+F.s*F.gtw/2,gp=M24?.022:F.gtw+.010,c=face+F.s*(nu-gp-hd)/2,info=b.info+'・螺帽先固定於主梁腹板（側接合板側），六角頭由剪力板側鎖緊';
+ mv.forEach(([x,y,z,ax])=>bolt(F.g,'FN',info,b.r,F.ax=='x'?c:x,y,F.ax=='x'?z:c,ax,gp+nu+hd))})})}
 function bolt(g,key,info,r,x,y,z,ax,len){let m=BOLTS.get(g);if(!m)BOLTS.set(g,m={});key+='|'+info;(m[key]=m[key]||{r,info,list:[]}).list.push([x,y,z,ax,len])}
 function flushBolts(){
  const geo=new T.CylinderGeometry(1,1,1,6),mat=mat0(0x1d2226),q=new T.Quaternion(),e=new T.Matrix4(),sc=new T.Vector3(),p=new T.Vector3();
  const AX={x:new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),Math.PI/2),y:new T.Quaternion(),z:new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.PI/2)};
- BOLTS.forEach((m,g)=>Object.values(m).forEach(b=>{
+ fixNuts();BOLTS.forEach((m,g)=>Object.values(m).forEach(b=>{
   const im=new T.InstancedMesh(geo,mat,b.list.length);
   b.list.forEach(([x,y,z,ax,len],i)=>{p.set(x,y,z);sc.set(b.r,len,b.r);e.compose(p,AX[ax],sc);im.setMatrixAt(i,e)});
   im.userData={cat:'conn',info:b.info};g.add(im)}));
@@ -338,10 +343,11 @@ function buildJoints(){
    if(Gd&&Z){
     const [gd,gb,gtw,gtf]=Gd.sz,ag=Gd.pc,t=EPT[Math.round(d*1000)]||.012,f0=ag+s*gb/2,f1=f0+s*t,fi=f0-s*t;setBeamEnd(B,end,f1);
     const yi0=Gd.yTop-gd+gtf,yi1=Gd.yTop-gtf,Hg=Math.round((yi1-yi0)*1000),Wp=Math.round(bw*1000),g=Math.max(tw/2+.03,bw/2-.035);
-    const yc=(Math.max(yi0,yT-d+tf)+Math.min(yi1,yT-tf))/2,bI=`高強度螺栓 ${S.n*2}N-CNS-F10T-M${S.d*1000}・孔徑 φ${HOLE(S.d)}（小梁端板↔主梁側接合板 兩板對鎖，干涉修正）`;
+    const yc=(Math.max(yi0,yT-d+tf)+Math.min(yi1,yT-tf))/2,bI=`高強度螺栓 ${S.n*2}N-CNS-F10T-M${S.d*1000}・孔徑 φ${HOLE(S.d)}（小梁端板↔主梁側接合板 兩板對鎖，干涉修正）・螺帽先固定於側接合板後（六角頭，由小梁側鎖緊）`;
     lb(B.g,B.ax,Math.min(f0,f1),Math.max(f0,f1),B.pc-bw/2,B.pc+bw/2,yT-d,yT,MJ,`小梁端板 PL-${t*1000}×${Wp}×${Math.round(d*1000)}（${nm} 端部，工廠四周角焊；與主梁側接合板面對面 ${S.n*2}-M${S.d*1000} 對鎖；取代大肚板／主梁加勁板，干涉修正）`);
     lb(B.g,B.ax,Math.min(fi,f0),Math.max(fi,f0),B.pc-bw/2,B.pc+bw/2,yi0,yi1,MJ,`主梁側接合板 PL-${t*1000}×${Wp}×${Hg}（與主梁腹板平行、外面貼齊主梁翼板外緣，工廠焊於主梁上下翼板內側；與小梁端板 ${S.n*2}-M${S.d*1000} 對鎖，干涉修正）`);
-    for(const q of [-1,1])for(let i=0;i<S.n;i++){const [x,z]=AT(B.ax,f0,B.pc+q*g);bolt(B.g,'M'+S.d*1000,bI,S.d*.85,x,yc+(i-(S.n-1)/2)*S.p,z,B.ax,2*t+S.d*1.4)}
+    for(const q of [-1,1])for(let i=0;i<S.n;i++){const [x,z]=AT(B.ax,f0-s*.0025,B.pc+q*g);bolt(B.g,'M'+S.d*1000,bI,S.d*.85,x,yc+(i-(S.n-1)/2)*S.p,z,B.ax,.069)}
+    FIXN.push({g:B.g,ax:B.ax,s,pc:B.pc,hw:bw/2,ag,gtw,yc,hh:Hg/2000});
     cnt.ep=(cnt.ep||0)+1;
    }
    else if(Gd){
@@ -2914,11 +2920,13 @@ def gripOf(bo):
     if cur: tot += cur[1] - cur[0]
     return MM(tot)
 BSPEC = {16: (4.5, 16, 2), 20: (4.5, 20, 2.5), 22: (6, 22, 2.5), 24: (6, 24, 3)}   # 墊圈厚、螺帽高、牙距（JIS B1186）
+isFix = lambda b: '螺帽先固定' in b['info']
 def boltLen(bo):
     m_ = re.search(r'M(\d\d)', bo['info'])
     if not m_ or '基礎錨錠' in bo['info']: return None
     d_ = int(m_.group(1)); w_, n_, p_ = BSPEC.get(d_, (6, d_, 3))
     g_ = gripOf(bo) or MM(bo['len'])
+    if isFix(bo): return int(math.ceil((g_ + w_ + n_) / 5 - 1e-9) * 5), g_   # 螺帽先固定於板後：只有頭側 1 墊圈，螺桿與螺帽齊平
     return int(math.ceil((g_ + 2 * w_ + n_ + 3 * p_) / 5 - 1e-9) * 5), g_
 def weldText(spec):
     """焊接白話說明（取代焊接符號）"""
@@ -3168,9 +3176,9 @@ def drawAssembly(mk, ms_, mir=None, paper='A3', Sfix=None, half=None):
     for H in HS:
         if '基礎錨錠' in H['info']: continue
         bl = boltLen(H['bo'])
-        bt[(H['bn'], bl[0] if bl else H['len'])] += 1
-    for (bn, ln), n_ in sorted(bt.items()):
-        rows.append(('—', f'{bn} 螺栓組', f'L={ln:g}', str(n_), '現場鎖固（含 2 墊圈 1 螺帽）'))
+        bt[(H['bn'], bl[0] if bl else H['len'], isFix(H['bo']))] += 1
+    for (bn, ln, fx_), n_ in sorted(bt.items()):
+        rows.append(('—', f'{bn} 螺栓組', f'L={ln:g}', str(n_), '六角頭；螺帽先固定於板後' if fx_ else '現場鎖固（含 2 墊圈 1 螺帽）'))
     if any('基礎錨錠' in H['info'] for H in HS): rows.append(('—', '錨栓', '詳 1F 平面圖', '—', '預埋於基礎，不隨構件'))
     CW = [14, 26, 32, 9, 50]; TW = sum(CW); TX = XR - TW; RH_ = 4.5; TY = PH - 12
     for r_, row in enumerate(rows):
@@ -3753,6 +3761,7 @@ def drawPart(msp, q, S, ox, oy):
     wt1 = T * q['A'] * 1e-9 * RHO; hp_x = q['nm'].startswith('剛接水平加勁板')
     extra = used + dirl + (['截角：腹板側 %d 處 C%.0f' % polySnip(q)[:2]] if polySnip(q) else []) + ([f'截角：{"柱身與座板交角" if q.get("tri") else "腹板側" if not hp_x else "腹板與直立板交角"} {len(corners)} 處 C{cs:g}（避開 H 型鋼圓角／焊道）'] if corners else []) + \
             ['鑽孔：' + ('、'.join(f'{v}-φ{k:g} 貫穿' for k, v in sorted(hc.items())) if hc else '無'), f'單重 {wt1:.2f} kg　總重 {wt1 * q["n"]:.1f} kg']
+    if q['nm'].startswith('主梁側接合板'): extra.append('螺帽先固定於本板內側面（向主梁腹板側），固定方式須經技師核可')
     if '全滲透焊背墊' in q['info']: extra.append('用途：梁翼板現場全滲透開槽焊之背墊板（坡口依 S3-05 詳04）')
     # 孔座標表：在圖框內找不與正視圖／側視圖／標題欄／附註重疊的位置（紙面 mm），優先放在側視圖右方
     if useTab:
@@ -4192,7 +4201,7 @@ for si, (fi, f, bm, cm, pbm, flTop) in enumerate(SHEETS):
     for bid, (f_, hh) in BFLOOR.items():
         if f_ != fi: continue
         if '基礎錨錠' in hh['info']: anc[re.split('[・（]', hh['info'])[0]] += 1; continue
-        bl = boltLen(hh); bs[(boltName(hh['info']).replace('F10T-', 'F10T '), bl[0] if bl else MM(hh['len']))] += 1
+        bl = boltLen(hh); bs[(boltName(hh['info']).replace('F10T-', 'F10T ') + ('（螺帽先固定）' if isFix(hh) else ''), bl[0] if bl else MM(hh['len']))] += 1
     if bs:
         rows_ = [('螺栓規格', '採用長度 L', '數量（組）')] + [(k[0], f'{k[1]:g}', v) for k, v in sorted(bs.items())]
         yNext = table(RC * S, yNext, '本層現場螺栓表（高強度螺栓，含 2 墊圈 1 螺帽）', rows_, [45, 30, 25], {1, 2}) - 12 * S
@@ -4220,7 +4229,7 @@ GN = ['一、一般',
       '3. 投影法：第三角法。構件編號後加 R 者為該編號之左右鏡像件（反手件），與原構件同圖。',
       '二、材料',
       '4. 鋼板、型鋼：SN400B（另註者除外）；高強度螺栓：F10T（摩阻型，接合面不塗裝），孔徑＝螺栓徑＋1.5 mm。',
-      '5. 螺栓採用長度＝夾厚＋2 墊圈＋螺帽＋3 牙，進位至 5 mm（構件圖零件表及各層平面圖螺栓表已列）。',
+      '5. 螺栓採用長度＝夾厚＋2 墊圈＋螺帽＋3 牙，進位至 5 mm（構件圖零件表及各層平面圖螺栓表已列）。註「螺帽先固定」者（兩板對鎖 4 處，共 42 支）用六角頭，不用扭剪型；螺帽固定方式須經技師核可。',
       '6. 錨栓：依 S3-05 詳02／詳03，雙螺帽，預埋於基礎；位置及數量詳 1F 平面圖錨栓表，不隨構件出貨。',
       '三、焊接',
       '7. 焊接以文字說明於構件圖零件表「說明」欄：雙面角焊／三邊角焊並註腳長（mm），全滲透焊註 CJP。',
